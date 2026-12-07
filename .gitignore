@@ -1,0 +1,64 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# local env files
+.env*.local
+
+# typescript
+*.tsbuildinfo
+
+# generated native folders
+/ios
+/android
+
+# sensitive / local tools / non-source artifacts
+debug.keystore
+*.keystore
+*.exe
+*.jar
+*.apk
+*.ipa
+*.ps1
+*.bat
+settings.json
+index.android.bundle
+_expo/
+test_*.js
+check_*.js
+repack*.js
+download_*.js
+get_*.js
+fetch_*.js
+zipalign.*
+inject.js
+decompress_log.js
+V10_PREBUILD_SHA256.txt

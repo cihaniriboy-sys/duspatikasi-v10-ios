@@ -1,0 +1,73 @@
+{
+  "expo": {
+    "name": "Düş Patikası v10 Test",
+    "slug": "duspatikasimobil",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "duspatikasi-v10",
+    "icon": "./assets/logo.png",
+    "splash": {
+      "image": "./assets/logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0F172A"
+    },
+    "userInterfaceStyle": "light",
+    "newArchEnabled": false,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.duspatikasi.rehber.v10",
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "audio"
+        ],
+        "NSMicrophoneUsageDescription": "Rehberin canlı ses yayını yapabilmesi için mikrofon erişimi gereklidir.",
+        "NSLocalNetworkUsageDescription": "İnternet olmadan yerel tur sunucusunu bulmak ve rehber sesini dinlemek için yerel ağ erişimi gereklidir.",
+        "NSBonjourServices": [
+          "_duspatikasi._tcp",
+          "_http._tcp"
+        ],
+        "NSAppTransportSecurity": {
+          "NSAllowsLocalNetworking": true
+        }
+      }
+    },
+    "android": {
+      "package": "com.duspatikasi.rehber.v10",
+      "permissions": [
+        "RECORD_AUDIO",
+        "MODIFY_AUDIO_SETTINGS",
+        "WAKE_LOCK",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_MICROPHONE",
+        "FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "BLUETOOTH_CONNECT",
+        "ACCESS_WIFI_STATE",
+        "CHANGE_WIFI_MULTICAST_STATE",
+        "NEARBY_WIFI_DEVICES",
+        "android.permission.ACCESS_LOCAL_NETWORK"
+      ]
+    },
+    "owner": "destek9000s-team",
+    "plugins": [
+      "./withLiveKitSetup",
+      "./withDeviceKeyModule",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "kotlinVersion": "1.9.25",
+            "usesCleartextTraffic": true
+          },
+          "ios": {
+            "deploymentTarget": "15.1"
+          }
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "d33dec0f-e000-4086-a482-105c72a1c9b8"
+      }
+    }
+  }
+}
