@@ -178,12 +178,16 @@ export default function App() {
     setBookingTour(null);
   };
 
+  useEffect(() => {
+    if (!authReady || Platform.OS !== 'android') return;
+    const id = requestAnimationFrame(() => {
+      try { NativeModules?.LocalAudioHost?.setSystemBarsWhite?.(); } catch {}
+    });
+    return () => cancelAnimationFrame(id);
+  }, [authReady]);
+
   if (!authReady) {
     return null;
-  }
-
-  if (Platform.OS === 'android') {
-    try { NativeModules?.LocalAudioHost?.setSystemBarsWhite?.(); } catch {}
   }
 
   if (showWelcome) {
