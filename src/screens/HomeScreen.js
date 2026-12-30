@@ -8,7 +8,7 @@ import {
   TextInput,
   ActivityIndicator,
   RefreshControl,
-  Modal,
+  BackHandler,
   StyleSheet,
   Dimensions,
   Platform,
@@ -53,10 +53,99 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
     loadHome(false).finally(() => setLoading(false));
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      setMenuOpen(false);
+      return true;
+    });
+    return () => sub.remove();
+  }, [menuOpen]);
+
   if (loading) {
     return (
       <View style={styles.center}>
         <ActivityIndicator size="large" color={COLORS.primary} />
+      </View>
+    );
+  }
+
+  if (menuOpen) {
+    return (
+      <View style={styles.drawerPanel}>
+        <View style={styles.drawerHeader}>
+          <Text style={styles.drawerHeaderTitle}>Kategoriler</Text>
+          <TouchableOpacity
+            onPress={() => setMenuOpen(false)}
+            style={styles.drawerCloseBtn}
+            activeOpacity={0.75}
+          >
+            <Ionicons name="close" size={18} color="#141518" />
+          </TouchableOpacity>
+        </View>
+        <ScrollView showsVerticalScrollIndicator={false}>
+          {(data.menu || data.categories)
+            ?.filter((c) => {
+              const title = String(c.baslik || '').trim().toLowerCase();
+              const sef = String(c.sef || c.seflink || '').trim().toLowerCase();
+              return !title.includes('bize ulaş') && !title.includes('iletişim') && sef !== 'iletisim';
+            })
+            .map((c) => {
+              const hasKids = c.children && c.children.length > 0;
+              const isExp = expandedCatId === c.id;
+              return (
+                <View key={c.id}>
+                  <TouchableOpacity
+                    style={styles.drawerItem}
+                    onPress={() => {
+                      if (hasKids) {
+                        setExpandedCatId(isExp ? null : c.id);
+                      } else {
+                        setMenuOpen(false);
+                        onSelectCategory && onSelectCategory(c);
+                      }
+                    }}
+                  >
+                    <Text style={styles.drawerItemText}>{c.baslik}</Text>
+                    {hasKids ? (
+                      <Ionicons
+                        name={isExp ? 'chevron-down' : 'chevron-forward'}
+                        size={16}
+                        color={COLORS.textMuted}
+                      />
+                    ) : null}
+                  </TouchableOpacity>
+                  {hasKids && isExp && (
+                    <View style={styles.drawerSubWrap}>
+                      <TouchableOpacity
+                        style={styles.drawerSubItem}
+                        onPress={() => {
+                          setMenuOpen(false);
+                          onSelectCategory && onSelectCategory(c);
+                        }}
+                      >
+                        <Text style={[styles.drawerSubText, { color: COLORS.primary, fontWeight: '700' }]}>
+                          Tüm {c.baslik}
+                        </Text>
+                      </TouchableOpacity>
+                      {c.children.map((sub) => (
+                        <TouchableOpacity
+                          key={sub.id}
+                          style={styles.drawerSubItem}
+                          onPress={() => {
+                            setMenuOpen(false);
+                            onSelectCategory && onSelectCategory(sub);
+                          }}
+                        >
+                          <Text style={styles.drawerSubText}>{sub.baslik}</Text>
+                        </TouchableOpacity>
+                      ))}
+                    </View>
+                  )}
+                </View>
+              );
+            })}
+        </ScrollView>
       </View>
     );
   }
@@ -106,87 +195,6 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
           <Ionicons name="options-outline" size={19} color="#141518" />
         </TouchableOpacity>
       </View>
-
-      {/* Tam Ekran Kategori Menüsü */}
-      <Modal visible={menuOpen} transparent animationType="fade" onRequestClose={() => setMenuOpen(false)}>
-        <View style={styles.drawerBackdrop}>
-          <View style={styles.drawerPanel}>
-            <View style={styles.drawerHeader}>
-              <Text style={styles.drawerHeaderTitle}>Kategoriler</Text>
-              <TouchableOpacity
-                onPress={() => setMenuOpen(false)}
-                style={styles.drawerCloseBtn}
-                activeOpacity={0.75}
-              >
-                <Ionicons name="close" size={18} color="#141518" />
-              </TouchableOpacity>
-            </View>
-            <ScrollView showsVerticalScrollIndicator={false}>
-              {(data.menu || data.categories)
-                ?.filter((c) => {
-                  const title = String(c.baslik || '').trim().toLowerCase();
-                  const sef = String(c.sef || c.seflink || '').trim().toLowerCase();
-                  return !title.includes('bize ulaş') && !title.includes('iletişim') && sef !== 'iletisim';
-                })
-                .map((c) => {
-                const hasKids = c.children && c.children.length > 0;
-                const isExp = expandedCatId === c.id;
-                return (
-                  <View key={c.id}>
-                    <TouchableOpacity
-                      style={styles.drawerItem}
-                      onPress={() => {
-                        if (hasKids) {
-                          setExpandedCatId(isExp ? null : c.id);
-                        } else {
-                          setMenuOpen(false);
-                          onSelectCategory && onSelectCategory(c);
-                        }
-                      }}
-                    >
-                      <Text style={styles.drawerItemText}>{c.baslik}</Text>
-                      {hasKids ? (
-                        <Ionicons
-                          name={isExp ? 'chevron-down' : 'chevron-forward'}
-                          size={16}
-                          color={COLORS.textMuted}
-                        />
-                      ) : null}
-                    </TouchableOpacity>
-                    {hasKids && isExp && (
-                      <View style={styles.drawerSubWrap}>
-                        <TouchableOpacity
-                          style={styles.drawerSubItem}
-                          onPress={() => {
-                            setMenuOpen(false);
-                            onSelectCategory && onSelectCategory(c);
-                          }}
-                        >
-                          <Text style={[styles.drawerSubText, { color: COLORS.primary, fontWeight: '700' }]}>
-                            Tüm {c.baslik}
-                          </Text>
-                        </TouchableOpacity>
-                        {c.children.map((sub) => (
-                          <TouchableOpacity
-                            key={sub.id}
-                            style={styles.drawerSubItem}
-                            onPress={() => {
-                              setMenuOpen(false);
-                              onSelectCategory && onSelectCategory(sub);
-                            }}
-                          >
-                            <Text style={styles.drawerSubText}>{sub.baslik}</Text>
-                          </TouchableOpacity>
-                        ))}
-                      </View>
-                    )}
-                  </View>
-                );
-              })}
-            </ScrollView>
-          </View>
-        </View>
-      </Modal>
 
       {/* Hero Sliders (Şimdilik Gizli) */}
       {false && data.sliders?.length > 0 && (
