@@ -85,39 +85,6 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
   const [paymentPaid, setPaymentPaid] = useState(false);
   const [voucherOpen, setVoucherOpen] = useState(false);
 
-  if (voucherOpen && resultData) {
-    return (
-      <VoucherModal
-        useSafeArea
-        voucher={{
-          reservation_code: resultData.reservation_code,
-          durum: paymentPaid ? 1 : 0,
-          tur_adi: tour?.baslik || '',
-          tur_id: tour?.id || '',
-          tur_tarihi: tour?.tarih_metin || '',
-          otel_adi: tour?.otel_adi || '',
-          kisi_sayisi: Array.isArray(guests) ? guests.length : 1,
-          payment_gateway:
-            gateway === 'beni_arayin'
-              ? 'Beni Arayın'
-              : gateway === 'havale'
-              ? 'Havale / EFT'
-              : gateway === 'ofis'
-              ? 'Ofiste Ödeme'
-              : 'Online Kart',
-          adsoyad: (adsoyad || '').trim() || (guests?.[0] ? `${guests[0].ad || ''} ${guests[0].soyad || ''}`.trim() : '-'),
-          telefon: telefon || guests?.[0]?.telefon || '-',
-          email: email || '',
-          toplamtutar: Number(resultData?.toplamtutar ?? resultData?.tutar ?? 0).toFixed(2),
-          para_amblem: tour?.para_birimi || 'TRY',
-          misafirler: Array.isArray(guests) ? guests : [],
-          notlar: notlar || '',
-        }}
-        onClose={() => setVoucherOpen(false)}
-      />
-    );
-  }
-
   useEffect(() => {
     fetch(`${BASE_URL}/api/reservation/payment-methods`)
       .then((r) => r.json())
@@ -589,6 +556,39 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
       setSubmitting(false);
     }
   };
+
+  if (voucherOpen && resultData) {
+    return (
+      <VoucherModal
+        useSafeArea
+        voucher={{
+          reservation_code: resultData.reservation_code,
+          durum: paymentPaid ? 1 : 0,
+          tur_adi: tour?.baslik || '',
+          tur_id: tour?.id || '',
+          tur_tarihi: tour?.tarih_metin || '',
+          otel_adi: tour?.otel_adi || '',
+          kisi_sayisi: Array.isArray(guests) ? guests.length : 1,
+          payment_gateway:
+            gateway === 'beni_arayin'
+              ? 'Beni Arayın'
+              : gateway === 'havale'
+              ? 'Havale / EFT'
+              : gateway === 'ofis'
+              ? 'Ofiste Ödeme'
+              : 'Online Kart',
+          adsoyad: (adsoyad || '').trim() || (guests?.[0] ? `${guests[0].ad || ''} ${guests[0].soyad || ''}`.trim() : '-'),
+          telefon: telefon || guests?.[0]?.telefon || '-',
+          email: email || '',
+          toplamtutar: Number(resultData?.toplamtutar ?? resultData?.tutar ?? 0).toFixed(2),
+          para_amblem: tour?.para_birimi || 'TRY',
+          misafirler: Array.isArray(guests) ? guests : [],
+          notlar: notlar || '',
+        }}
+        onClose={() => setVoucherOpen(false)}
+      />
+    );
+  }
 
   return (
     <View style={styles.root}>
