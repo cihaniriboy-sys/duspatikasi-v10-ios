@@ -68,6 +68,8 @@ function renderFormattedText(raw, limit = 0) {
 
 export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, onBook }) {
   const [loading, setLoading] = useState(true);
+  const [activeSlideIdx, setActiveSlideIdx] = useState(0);
+  const [galleryOpen, setGalleryOpen] = useState(false);
   const [tour, setTour] = useState(null);
   const [isOfflineCache, setIsOfflineCache] = useState(false);
   const [activeTab, setActiveTab] = useState('fiyatlar');
@@ -210,9 +212,6 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
       )
     );
   };
-
-  const [activeSlideIdx, setActiveSlideIdx] = useState(0);
-  const [galleryOpen, setGalleryOpen] = useState(false);
 
   const tabs = [
     { key: 'fiyatlar', label: 'Tarihler ve Fiyatlar' },
