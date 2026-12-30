@@ -576,10 +576,10 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
       durum: paymentPaid ? 1 : 0,
       tur_adi: tour?.baslik || '',
       tur_id: tour?.id || '',
-      tur_tarihi: selectedDate?.tarih_metin || selectedDate?.baslangic_tarihi || '-',
+      tur_tarihi: activeDate?.tarih_metin || activeDate?.baslangic_tarihi || '-',
       tur_gun: tour?.gunkonaklama || '',
       tur_ulasim: tour?.ulasim || '-',
-      otel_adi: selectedHotel?.otel_adi || '-',
+      otel_adi: activeHotel?.otel_adi || '-',
       kisi_sayisi: Array.isArray(guests) ? guests.length : 1,
       payment_gateway:
         gateway === 'beni_arayin'
@@ -597,7 +597,7 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
       para_amblem: tour?.para_amblem || tour?.para_birimi || 'TRY',
       kupon_kodu: kuponKod || '',
       kupon_indirim: Number(kuponDiscount || 0),
-      kullanilan_puan: usePoints ? Number(pointsUsed || 0) : 0,
+      kullanilan_puan: usePoints ? Number(usedPointsCount || 0) : 0,
       puan_indirim: usePoints ? Number(pointsDiscount || 0) : 0,
       fatura_farkli: !!faturaFarkli,
       fatura_unvan: faturaUnvan || '',
