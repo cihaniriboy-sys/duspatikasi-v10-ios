@@ -18,6 +18,7 @@ import { COLORS, SHADOWS } from '../theme';
 import TourDatePills from '../components/TourDatePills';
 import { api, LOGO_URL } from '../api';
 import { getStoredItem, setStoredItem } from '../storage';
+import ShimmerImage from '../components/ShimmerImage';
 
 const { width } = Dimensions.get('window');
 
@@ -198,7 +199,7 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
           {data.sliders.map((s) => (
             <View key={s.id} style={styles.sliderCard}>
               {s.resim ? (
-                <Image source={{ uri: s.resim }} style={styles.sliderImg} />
+                <ShimmerImage source={{ uri: s.resim }} style={styles.sliderImg} />
               ) : null}
             </View>
           ))}
@@ -250,7 +251,7 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
           >
             <View style={styles.catCircleWrap}>
               {c.resim ? (
-                <Image source={{ uri: c.resim }} style={styles.catCircleImg} />
+                <ShimmerImage source={{ uri: c.resim }} style={styles.catCircleImg} />
               ) : (
                 <View style={[styles.catCircleImg, { backgroundColor: '#F1F5F9', alignItems: 'center', justifyContent: 'center' }]}>
                   <Ionicons name="compass-outline" size={26} color="#94A3B8" />
@@ -283,7 +284,7 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
               >
                 <View style={styles.tourImgWrap}>
                   {t.resim ? (
-                    <Image source={{ uri: t.resim }} style={styles.tourImg} />
+                    <ShimmerImage source={{ uri: t.resim }} style={styles.tourImg} />
                   ) : (
                     <View style={[styles.tourImg, { backgroundColor: COLORS.border }]} />
                   )}

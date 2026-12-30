@@ -16,6 +16,7 @@ import { COLORS, SHADOWS } from '../theme';
 import TourDatePills from '../components/TourDatePills';
 import { api } from '../api';
 import { getStoredItem, setStoredItem } from '../storage';
+import ShimmerImage from '../components/ShimmerImage';
 
 export default function ToursScreen({ initialCategory, initialQuery, onSelectTour, onBack }) {
   const [loading, setLoading] = useState(true);
@@ -209,7 +210,7 @@ export default function ToursScreen({ initialCategory, initialQuery, onSelectTou
             >
               <View style={styles.imgWrap}>
                 {item.resim ? (
-                  <Image source={{ uri: item.resim }} style={styles.img} />
+                  <ShimmerImage source={{ uri: item.resim }} style={styles.img} />
                 ) : (
                   <View style={[styles.img, { backgroundColor: COLORS.border }]} />
                 )}
