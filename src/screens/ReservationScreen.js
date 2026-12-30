@@ -33,7 +33,15 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
   const [selectedDateIdx, setSelectedDateIdx] = useState(initialDateIdx);
   const activeDate = dates[selectedDateIdx] || null;
   const hotels = activeDate?.oteller || [];
-  const [selectedHotelIdx, setSelectedHotelIdx] = useState(0);
+  const initialHotelIdx = Math.max(
+    0,
+    hotels.findIndex(
+      (h) =>
+        (tour?.selectedHotelId && Number(h.id) === Number(tour.selectedHotelId)) ||
+        (tour?.selectedHotel && h.otel_adi === tour.selectedHotel)
+    )
+  );
+  const [selectedHotelIdx, setSelectedHotelIdx] = useState(initialHotelIdx);
   const activeHotel = hotels[selectedHotelIdx] || null;
 
   const isDayTrip = dates.length === 0 && hotels.length === 0;

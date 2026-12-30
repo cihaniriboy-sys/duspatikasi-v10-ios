@@ -425,9 +425,11 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
                           setSelectedDateIdx(idx);
                           setSelectedHotelIdx(0);
                           onBook?.({
-                            tour,
-                            date: d,
-                            hotel: dHotel,
+                            ...tour,
+                            fiyat: baseP || unitPrice,
+                            selectedDate: d?.baslangic_tarihi || '',
+                            selectedHotel: dHotel?.otel_adi || '',
+                            selectedHotelId: dHotel?.id || 0,
                             adults: totalAdults,
                             rooms: roomList.length,
                             totalPrice: totalAdults === 1 ? singleP : baseP * totalAdults,
