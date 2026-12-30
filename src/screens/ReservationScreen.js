@@ -1457,17 +1457,17 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                                       onPress={() => {
                                         const c = serverTestCards?.vakifbank || {};
                                         fillTestCard(
-                                          c.pan || '6501700122153568',
+                                          c.pan || '5521010140829928',
                                           c.name || 'Test Gezgin',
-                                          c.month || '11',
-                                          c.year || '28',
-                                          c.cvv || '488'
+                                          c.month || '12',
+                                          c.year || '29',
+                                          c.cvv || '961'
                                         );
                                       }}
                                       style={{ backgroundColor: '#FEF3C7', borderWidth: 1, borderColor: '#F59E0B', borderRadius: 8, paddingHorizontal: 10, paddingVertical: 6 }}
                                     >
                                       <Text style={[{ fontSize: 11.5, color: '#78350F' }, FONTS.bold]}>
-                                        {serverTestCards?.vakifbank?.label || 'VakıfBank (TROY)'}
+                                        {serverTestCards?.vakifbank?.label || 'VakıfBank (World)'}
                                       </Text>
                                     </TouchableOpacity>
                                   ) : null}
