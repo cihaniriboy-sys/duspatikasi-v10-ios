@@ -557,34 +557,60 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
     }
   };
 
+  useEffect(() => {
+    if (step === 3 && resultData?.reservation_code && !resultData?.voucher) {
+      fetch(`${BASE_URL}/api/reservation/query?code=${encodeURIComponent(resultData.reservation_code)}`)
+        .then((r) => r.json())
+        .then((res) => {
+          if (res?.ok && (res.voucher || res.reservation)) {
+            setResultData((prev) => (prev ? { ...prev, voucher: res.voucher || res.reservation } : prev));
+          }
+        })
+        .catch(() => {});
+    }
+  }, [step, resultData?.reservation_code, resultData?.voucher]);
+
   if (voucherOpen && resultData) {
+    const fallbackVoucher = {
+      reservation_code: resultData.reservation_code,
+      durum: paymentPaid ? 1 : 0,
+      tur_adi: tour?.baslik || '',
+      tur_id: tour?.id || '',
+      tur_tarihi: selectedDate?.tarih_metin || selectedDate?.baslangic_tarihi || '-',
+      tur_gun: tour?.gunkonaklama || '',
+      tur_ulasim: tour?.ulasim || '-',
+      otel_adi: selectedHotel?.otel_adi || '-',
+      kisi_sayisi: Array.isArray(guests) ? guests.length : 1,
+      payment_gateway:
+        gateway === 'beni_arayin'
+          ? 'Beni Arayın (Müşteri Temsilcisi)'
+          : gateway === 'havale'
+          ? 'Banka Havalesi / EFT'
+          : gateway === 'ofis'
+          ? 'Acente Ofisinde Ödeme'
+          : 'Kredi Kartı (3D Secure)',
+      adsoyad: (adsoyad || '').trim() || (guests?.[0] ? `${guests[0].ad || ''} ${guests[0].soyad || ''}`.trim() : '-'),
+      telefon: telefon || guests?.[0]?.telefon || '-',
+      email: email || '',
+      adres: [adres, [ulke, sehir].filter(Boolean).join(' / ')].filter(Boolean).join(' ') || '-',
+      toplamtutar: Number(finalTotal || 0),
+      para_amblem: tour?.para_amblem || tour?.para_birimi || 'TRY',
+      kupon_kodu: kuponKod || '',
+      kupon_indirim: Number(kuponDiscount || 0),
+      kullanilan_puan: usePoints ? Number(pointsUsed || 0) : 0,
+      puan_indirim: usePoints ? Number(pointsDiscount || 0) : 0,
+      fatura_farkli: !!faturaFarkli,
+      fatura_unvan: faturaUnvan || '',
+      fatura_vergi_dairesi: faturaVd || '',
+      fatura_vergi_no: faturaVno || '',
+      fatura_adres: faturaAdres || '',
+      misafirler: Array.isArray(guests) ? guests : [],
+      notlar: notlar || '',
+    };
     return (
       <VoucherModal
         useSafeArea
-        voucher={{
-          reservation_code: resultData.reservation_code,
-          durum: paymentPaid ? 1 : 0,
-          tur_adi: tour?.baslik || '',
-          tur_id: tour?.id || '',
-          tur_tarihi: tour?.tarih_metin || '',
-          otel_adi: tour?.otel_adi || '',
-          kisi_sayisi: Array.isArray(guests) ? guests.length : 1,
-          payment_gateway:
-            gateway === 'beni_arayin'
-              ? 'Beni Arayın'
-              : gateway === 'havale'
-              ? 'Havale / EFT'
-              : gateway === 'ofis'
-              ? 'Ofiste Ödeme'
-              : 'Online Kart',
-          adsoyad: (adsoyad || '').trim() || (guests?.[0] ? `${guests[0].ad || ''} ${guests[0].soyad || ''}`.trim() : '-'),
-          telefon: telefon || guests?.[0]?.telefon || '-',
-          email: email || '',
-          toplamtutar: Number(resultData?.toplamtutar ?? resultData?.tutar ?? 0).toFixed(2),
-          para_amblem: tour?.para_birimi || 'TRY',
-          misafirler: Array.isArray(guests) ? guests : [],
-          notlar: notlar || '',
-        }}
+        voucher={resultData.voucher || fallbackVoucher}
         onClose={() => setVoucherOpen(false)}
       />
     );
@@ -1832,7 +1858,7 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
               .then((stRes) => {
                 if (stRes?.ok && Number(stRes.durum) === 1 && stRes.reservation_code) {
                   setPaymentPaid(true);
-                  setResultData({ ok: true, reservation_code: stRes.reservation_code, payment_gateway: 'kredi_karti' });
+                  setResultData({ ok: true, reservation_code: stRes.reservation_code, payment_gateway: 'kredi_karti', voucher: stRes.voucher || null });
                   setStep(3);
                 } else {
                   const msg = stRes?.hata_mesaji || '3D Secure ödeme işlemi tamamlanmadan kapatıldı.';
@@ -1860,7 +1886,7 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                     .then((stRes) => {
                       if (stRes?.ok && Number(stRes.durum) === 1 && stRes.reservation_code) {
                         setPaymentPaid(true);
-                        setResultData({ ok: true, reservation_code: stRes.reservation_code, payment_gateway: 'kredi_karti' });
+                        setResultData({ ok: true, reservation_code: stRes.reservation_code, payment_gateway: 'kredi_karti', voucher: stRes.voucher || null });
                         setStep(3);
                       } else {
                         const msg = stRes?.hata_mesaji || '3D Secure ödeme işlemi tamamlanmadan kapatıldı.';

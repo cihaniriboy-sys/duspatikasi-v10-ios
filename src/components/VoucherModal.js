@@ -22,8 +22,14 @@ function getStatusBadge(durum) {
   return { label: 'Beklemede', bg: '#FEF9C3', fg: '#A16207' };
 }
 
+function formatMoney(val) {
+  const num = Number(val || 0);
+  if (!Number.isFinite(num)) return '0,00';
+  return num.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
 /**
- * Tek tip Seyahat Voucher tam sayfa görünümü (Modal kullanmadan doğrudan sayfa).
+ * Tek tip Seyahat Voucher tam sayfa görünümü (Web / Admin voucher ile birebir veri).
  */
 export default function VoucherModal({ voucher, onClose, useSafeArea = false }) {
   if (!voucher) return null;
@@ -32,6 +38,13 @@ export default function VoucherModal({ voucher, onClose, useSafeArea = false }) 
   const code = String(voucher.reservation_code || '');
   const cur = voucher.para_amblem || 'TRY';
   const guests = Array.isArray(voucher.misafirler) ? voucher.misafirler : [];
+  const firstBinis =
+    (voucher.binis_noktasi && voucher.binis_noktasi !== '-')
+      ? voucher.binis_noktasi
+      : (guests[0]?.binisyeri ? String(guests[0].binisyeri).replace(/^[•·\-\s]+/u, '') : '-');
+  const todayStr = voucher.duzenleme_tarihi || new Date().toLocaleDateString('tr-TR');
+  const tarihVeSure = [voucher.tur_tarihi || '-', voucher.tur_gun || ''].filter((x) => x && x !== '-').join(' • ') || '-';
+  const kisiText = voucher.kisi_text || `${voucher.yetiskin_sayi || voucher.kisi_sayisi || guests.length || 1} Yetişkin`;
   const Wrapper = useSafeArea ? SafeAreaView : View;
 
   return (
@@ -99,11 +112,16 @@ export default function VoucherModal({ voucher, onClose, useSafeArea = false }) 
             </View>
 
             {/* 2. Koyu Başlık Şeridi */}
-            <View style={{ backgroundColor: '#1E293B', paddingHorizontal: 14, paddingVertical: 11, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-              <Text style={[{ fontSize: 11.5, color: '#FFFFFF', letterSpacing: 0.5, flex: 1 }, FONTS.bold]}>
-                TUR REZERVASYON BELGESİ / VOUCHER
-              </Text>
-              <Text style={[{ fontSize: 12, color: '#F8FAFC' }, FONTS.bold]}>
+            <View style={{ backgroundColor: '#1E293B', paddingHorizontal: 14, paddingVertical: 11, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
+              <View style={{ flex: 1 }}>
+                <Text style={[{ fontSize: 11.5, color: '#FFFFFF', letterSpacing: 0.5 }, FONTS.bold]}>
+                  TUR REZERVASYON BELGESİ / VOUCHER
+                </Text>
+                <Text style={[{ fontSize: 10.5, color: '#CBD5E1', marginTop: 2 }, FONTS.regular]}>
+                  Düzenleme Tarihi: {todayStr}
+                </Text>
+              </View>
+              <Text style={[{ fontSize: 12.5, color: '#F8FAFC' }, FONTS.bold]}>
                 #{code}
               </Text>
             </View>
@@ -118,10 +136,10 @@ export default function VoucherModal({ voucher, onClose, useSafeArea = false }) 
               </Text>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10, backgroundColor: '#F8FAFC', borderRadius: 10, padding: 10, borderWidth: 1, borderColor: '#E2E8F0' }}>
                 {[
-                  ['Hareket Tarihi', voucher.tur_tarihi || '-'],
+                  ['Tur Tarihi / Süre', tarihVeSure],
                   ['Konaklama / Otel', voucher.otel_adi || '-'],
-                  ['Katılımcı', `${voucher.kisi_sayisi || 1} Kişi`],
-                  ['Ödeme Yöntemi', voucher.payment_gateway || 'Online'],
+                  ['Ulaşım', voucher.tur_ulasim || '-'],
+                  ['Biniş Noktası', firstBinis || '-'],
                 ].map(([lbl, val]) => (
                   <View key={lbl} style={{ width: '47%' }}>
                     <Text style={[{ fontSize: 10.5, color: '#64748B' }, FONTS.medium]}>{lbl}</Text>
@@ -138,15 +156,18 @@ export default function VoucherModal({ voucher, onClose, useSafeArea = false }) 
               </Text>
               {[
                 ['Müşteri Adı Soyadı', voucher.adsoyad || '-'],
+                ['Kişi Sayısı', kisiText],
                 ['Telefon', voucher.telefon || '-'],
                 ...(voucher.email ? [['E-Posta', voucher.email]] : []),
+                ['Ödeme Yöntemi', voucher.payment_gateway || '-'],
+                ...(voucher.adres && voucher.adres !== '-' ? [['Adres / Şehir', voucher.adres]] : []),
                 ...(Number(voucher.kupon_indirim || 0) > 0
-                  ? [[`Kupon (${voucher.kupon_kodu || 'İndirim'})`, `-${Number(voucher.kupon_indirim).toFixed(2)} ${cur}`]]
+                  ? [[`Kupon İndirimi (${voucher.kupon_kodu || 'İndirim'})`, `-${formatMoney(voucher.kupon_indirim)} ${cur}`]]
                   : []),
                 ...(Number(voucher.kullanilan_puan || 0) > 0 || Number(voucher.puan_indirim || 0) > 0
-                  ? [[`Düş Puan (${voucher.kullanilan_puan || 0} Puan)`, `-${Number(voucher.puan_indirim || voucher.kullanilan_puan || 0).toFixed(2)} ${cur}`]]
+                  ? [[`Düş Puan İndirimi (${voucher.kullanilan_puan || 0} Puan)`, `-${formatMoney(voucher.puan_indirim || voucher.kullanilan_puan || 0)} ${cur}`]]
                   : []),
-                ['Toplam Tutar', `${voucher.toplamtutar} ${cur}`],
+                ['Toplam Tutar', `${formatMoney(voucher.toplamtutar)} ${cur}`],
               ].map(([k, v]) => (
                 <View key={k} style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 12, paddingVertical: 2 }}>
                   <Text style={[{ fontSize: 12.5, color: '#64748B' }, FONTS.medium]}>{k}</Text>
@@ -183,11 +204,12 @@ export default function VoucherModal({ voucher, onClose, useSafeArea = false }) 
                         </Text>
                       </View>
                     </View>
-                    {(m.tc || m.dogum || m.telefon || m.binisyeri) ? (
+                    {(m.cinsiyet || m.tc || m.dogumtarihi || m.dogum || m.telefon || m.binisyeri) ? (
                       <Text style={[{ fontSize: 11.5, color: '#475569', lineHeight: 17 }, FONTS.regular]}>
                         {[
+                          m.cinsiyet ? `Cinsiyet: ${m.cinsiyet}` : '',
+                          (m.dogumtarihi || m.dogum) ? `Doğum: ${m.dogumtarihi || m.dogum}` : '',
                           m.tc ? `T.C.: ${m.tc}` : '',
-                          m.dogum ? `Doğum: ${m.dogum}` : '',
                           m.telefon ? `Tel: ${m.telefon}` : '',
                           m.binisyeri ? `Biniş: ${String(m.binisyeri).replace(/^[•\s]+/, '')}` : '',
                         ].filter(Boolean).join(' · ')}
