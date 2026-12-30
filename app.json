@@ -1,72 +1,94 @@
 {
   "expo": {
-    "name": "Düş Patikası v10 Test",
-    "slug": "duspatikasimobil",
+    "name": "Düş Patikası Rehber",
+    "slug": "dus-patikasi",
+    "scheme": "duspatikasi",
     "version": "1.0.0",
     "orientation": "portrait",
-    "scheme": "duspatikasi-v10",
-    "icon": "./assets/logo.png",
+    "icon": "./assets/icon.png",
     "splash": {
-      "image": "./assets/logo.png",
+      "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#0F172A"
+      "backgroundColor": "#E51B20"
     },
     "userInterfaceStyle": "light",
     "newArchEnabled": false,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.duspatikasi.rehber.v10",
+      "bundleIdentifier": "com.duspatikasi.rehber",
       "infoPlist": {
         "UIBackgroundModes": [
           "audio"
         ],
         "NSMicrophoneUsageDescription": "Rehberin canlı ses yayını yapabilmesi için mikrofon erişimi gereklidir.",
-        "NSLocalNetworkUsageDescription": "İnternet olmadan yerel tur sunucusunu bulmak ve rehber sesini dinlemek için yerel ağ erişimi gereklidir.",
-        "NSBonjourServices": [
-          "_duspatikasi._tcp",
-          "_http._tcp"
-        ],
+        "NSCameraUsageDescription": "Rehber yayın odasına QR kod ile katılmak için kamera erişimi gereklidir.",
+        "NSLocationWhenInUseUsageDescription": "Tur sırasında buluşma noktası ve konum paylaşımı için konum izni gereklidir.",
+        "NSLocalNetworkUsageDescription": "Yakındaki rehber ses yayınlarını bulmak ve yerel Wi-Fi üzerinden dinlemek için yerel ağ izni gereklidir.",
         "NSAppTransportSecurity": {
           "NSAllowsLocalNetworking": true
         }
       }
     },
     "android": {
-      "package": "com.duspatikasi.rehber.v10",
+      "googleServicesFile": "./google-services.json",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "monochromeImage": "./assets/monochrome-icon.png",
+        "backgroundColor": "#E51B20"
+      },
+      "package": "com.duspatikasi.rehber",
       "permissions": [
         "RECORD_AUDIO",
+        "CAMERA",
         "MODIFY_AUDIO_SETTINGS",
         "WAKE_LOCK",
         "FOREGROUND_SERVICE",
         "FOREGROUND_SERVICE_MICROPHONE",
         "FOREGROUND_SERVICE_MEDIA_PLAYBACK",
-        "BLUETOOTH_CONNECT",
-        "ACCESS_WIFI_STATE",
-        "CHANGE_WIFI_MULTICAST_STATE",
-        "NEARBY_WIFI_DEVICES",
-        "android.permission.ACCESS_LOCAL_NETWORK"
+        "BLUETOOTH_CONNECT"
       ]
     },
-    "owner": "destek9000s-team",
+    "owner": "zelter26",
     "plugins": [
-      "./withLiveKitSetup",
-      "./withDeviceKeyModule",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#E51B20"
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Rehber yayın odasına QR kod ile katılmak için kamera erişimi gereklidir."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Tur sırasında buluşma noktası ve konum paylaşımı için konum izni gereklidir."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Sohbette fotoğraf paylaşmak için galeri erişimi gereklidir.",
+          "cameraPermission": "Sohbette fotoğraf çekip göndermek için kamera erişimi gereklidir."
+        }
+      ],
       [
         "expo-build-properties",
         {
           "android": {
             "kotlinVersion": "1.9.25",
             "usesCleartextTraffic": true
-          },
-          "ios": {
-            "deploymentTarget": "15.1"
           }
         }
       ]
     ],
     "extra": {
       "eas": {
-        "projectId": "d33dec0f-e000-4086-a482-105c72a1c9b8"
+        "projectId": "9ad7a8a0-8136-4623-8af3-3d4ccac9580e"
       }
     }
   }

@@ -1,0 +1,550 @@
+import React, { useEffect, useState } from 'react';
+import {
+  View,
+  Text,
+  ScrollView,
+  Image,
+  TouchableOpacity,
+  TextInput,
+  ActivityIndicator,
+  RefreshControl,
+  Modal,
+  StyleSheet,
+  Dimensions,
+  Platform,
+} from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { COLORS, SHADOWS } from '../theme';
+import TourDatePills from '../components/TourDatePills';
+import { api, LOGO_URL } from '../api';
+import { getStoredItem, setStoredItem } from '../storage';
+
+const { width } = Dimensions.get('window');
+
+export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, onOpenAccount, onOpenFilter }) {
+  const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const [data, setData] = useState({ categories: [], sliders: [], sections: [] });
+  const [isOffline, setIsOffline] = useState(false);
+  const [searchText, setSearchText] = useState('');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [expandedCatId, setExpandedCatId] = useState(null);
+
+  const loadHome = async (isRefresh = false) => {
+    if (isRefresh) setRefreshing(true);
+    try {
+      const res = await api.home();
+      if (res?.ok) {
+        setData(res);
+        setIsOffline(false);
+        setStoredItem('dp_home_cache', res);
+        return;
+      }
+    } catch {}
+    const cached = await getStoredItem('dp_home_cache');
+    if (cached?.ok) {
+      setData(cached);
+    }
+    setIsOffline(true);
+  };
+
+  useEffect(() => {
+    loadHome(false).finally(() => setLoading(false));
+  }, []);
+
+  if (loading) {
+    return (
+      <View style={styles.center}>
+        <ActivityIndicator size="large" color={COLORS.primary} />
+      </View>
+    );
+  }
+
+  return (
+    <ScrollView
+      style={styles.container}
+      showsVerticalScrollIndicator={false}
+      refreshControl={
+        <RefreshControl
+          refreshing={refreshing}
+          onRefresh={() => loadHome(true).finally(() => setRefreshing(false))}
+          colors={[COLORS.primary]}
+          tintColor={COLORS.primary}
+        />
+      }
+    >
+      {/* Header: Logo + Sağ Üst Modern Staggered Menü */}
+      <View style={styles.header}>
+        <Image source={{ uri: LOGO_URL }} style={styles.logo} />
+        <TouchableOpacity style={styles.menuBtn} activeOpacity={0.7} onPress={() => setMenuOpen(true)}>
+          <View style={styles.hamWrap}>
+            <View style={styles.hamLineFull} />
+            <View style={styles.hamLineMid} />
+            <View style={styles.hamLineFull} />
+          </View>
+        </TouchableOpacity>
+      </View>
+
+      {/* Search Bar (Filtre İçinde) */}
+      <View style={styles.searchWrap}>
+        <Ionicons name="search-outline" size={18} color={COLORS.textMuted} style={{ marginLeft: 12 }} />
+        <TextInput
+          style={styles.searchInput}
+          placeholder="Nereye gitmek istersiniz?"
+          placeholderTextColor={COLORS.textMuted}
+          value={searchText}
+          onChangeText={setSearchText}
+          onSubmitEditing={() => onSearch && onSearch(searchText)}
+          returnKeyType="search"
+        />
+        <TouchableOpacity
+          style={styles.filterIconBtn}
+          activeOpacity={0.75}
+          onPress={() => (onOpenFilter ? onOpenFilter(searchText) : onSearch && onSearch(searchText))}
+        >
+          <Ionicons name="options-outline" size={19} color="#141518" />
+        </TouchableOpacity>
+      </View>
+
+      {/* Tam Ekran Kategori Menüsü */}
+      <Modal visible={menuOpen} transparent animationType="fade" onRequestClose={() => setMenuOpen(false)}>
+        <View style={styles.drawerBackdrop}>
+          <View style={styles.drawerPanel}>
+            <View style={styles.drawerHeader}>
+              <Text style={styles.drawerHeaderTitle}>Kategoriler</Text>
+              <TouchableOpacity
+                onPress={() => setMenuOpen(false)}
+                style={styles.drawerCloseBtn}
+                activeOpacity={0.75}
+              >
+                <Ionicons name="close" size={18} color="#141518" />
+              </TouchableOpacity>
+            </View>
+            <ScrollView showsVerticalScrollIndicator={false}>
+              {(data.menu || data.categories)
+                ?.filter((c) => {
+                  const title = String(c.baslik || '').trim().toLowerCase();
+                  const sef = String(c.sef || c.seflink || '').trim().toLowerCase();
+                  return !title.includes('bize ulaş') && !title.includes('iletişim') && sef !== 'iletisim';
+                })
+                .map((c) => {
+                const hasKids = c.children && c.children.length > 0;
+                const isExp = expandedCatId === c.id;
+                return (
+                  <View key={c.id}>
+                    <TouchableOpacity
+                      style={styles.drawerItem}
+                      onPress={() => {
+                        if (hasKids) {
+                          setExpandedCatId(isExp ? null : c.id);
+                        } else {
+                          setMenuOpen(false);
+                          onSelectCategory && onSelectCategory(c);
+                        }
+                      }}
+                    >
+                      <Text style={styles.drawerItemText}>{c.baslik}</Text>
+                      {hasKids ? (
+                        <Ionicons
+                          name={isExp ? 'chevron-down' : 'chevron-forward'}
+                          size={16}
+                          color={COLORS.textMuted}
+                        />
+                      ) : null}
+                    </TouchableOpacity>
+                    {hasKids && isExp && (
+                      <View style={styles.drawerSubWrap}>
+                        <TouchableOpacity
+                          style={styles.drawerSubItem}
+                          onPress={() => {
+                            setMenuOpen(false);
+                            onSelectCategory && onSelectCategory(c);
+                          }}
+                        >
+                          <Text style={[styles.drawerSubText, { color: COLORS.primary, fontWeight: '700' }]}>
+                            Tüm {c.baslik}
+                          </Text>
+                        </TouchableOpacity>
+                        {c.children.map((sub) => (
+                          <TouchableOpacity
+                            key={sub.id}
+                            style={styles.drawerSubItem}
+                            onPress={() => {
+                              setMenuOpen(false);
+                              onSelectCategory && onSelectCategory(sub);
+                            }}
+                          >
+                            <Text style={styles.drawerSubText}>{sub.baslik}</Text>
+                          </TouchableOpacity>
+                        ))}
+                      </View>
+                    )}
+                  </View>
+                );
+              })}
+            </ScrollView>
+          </View>
+        </View>
+      </Modal>
+
+      {/* Hero Sliders (Şimdilik Gizli) */}
+      {false && data.sliders?.length > 0 && (
+        <ScrollView
+          horizontal
+          pagingEnabled
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.sliderRow}
+        >
+          {data.sliders.map((s) => (
+            <View key={s.id} style={styles.sliderCard}>
+              {s.resim ? (
+                <Image source={{ uri: s.resim }} style={styles.sliderImg} />
+              ) : null}
+            </View>
+          ))}
+        </ScrollView>
+      )}
+
+      {/* Categories / Öne Çıkan Rotalar (Yuvarlak Flat Tasarım) */}
+      {isOffline && (
+        <View style={{ marginHorizontal: 16, marginTop: 8, marginBottom: 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, backgroundColor: '#FFFBEB', borderWidth: 1, borderColor: '#FDE68A', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 9 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flex: 1 }}>
+            <Ionicons name="cloud-offline-outline" size={16} color="#B45309" />
+            <Text style={{ flex: 1, fontSize: 12, fontWeight: '600', color: '#92400E' }}>
+              İnternet yok · {data.sections?.length ? 'Çevrimdışı önizleme gösteriliyor' : 'Turlar yüklenemedi'}
+            </Text>
+          </View>
+          <TouchableOpacity onPress={() => loadHome(true).finally(() => setRefreshing(false))}>
+            <Text style={{ fontSize: 12, fontWeight: '800', color: COLORS.primary }}>Tekrar Dene</Text>
+          </TouchableOpacity>
+        </View>
+      )}
+      {isOffline && !(data.categories?.length) && !(data.sections?.length) ? (
+        <View style={{ margin: 16, backgroundColor: '#FFFFFF', borderRadius: 16, borderWidth: 1, borderColor: '#E2E8F0', padding: 24, alignItems: 'center', gap: 10 }}>
+          <Ionicons name="wifi-outline" size={34} color="#94A3B8" />
+          <Text style={{ fontSize: 16, fontWeight: '800', color: '#141518', textAlign: 'center' }}>İnternet Bağlantınız Yok</Text>
+          <Text style={{ fontSize: 13, color: '#64748B', textAlign: 'center', lineHeight: 19 }}>
+            Turları ve güncel fiyatları incelemek için internete bağlanın. Turdaysanız alt menüden Rehberim sekmesine geçip Wi-Fi ile dinleyebilirsiniz.
+          </Text>
+          <TouchableOpacity
+            style={{ marginTop: 4, backgroundColor: COLORS.primary, borderRadius: 10, paddingHorizontal: 18, paddingVertical: 10 }}
+            activeOpacity={0.85}
+            onPress={() => loadHome(true).finally(() => setRefreshing(false))}
+          >
+            <Text style={{ color: '#FFFFFF', fontWeight: '700', fontSize: 13 }}>Tekrar Dene</Text>
+          </TouchableOpacity>
+        </View>
+      ) : null}
+      <Text style={styles.sectionTitle}>Öne Çıkan Rotalar</Text>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.catRow}
+      >
+        {data.categories?.map((c) => (
+          <TouchableOpacity
+            key={c.id}
+            style={styles.catCircleItem}
+            activeOpacity={0.82}
+            onPress={() => onSelectCategory && onSelectCategory(c)}
+          >
+            <View style={styles.catCircleWrap}>
+              {c.resim ? (
+                <Image source={{ uri: c.resim }} style={styles.catCircleImg} />
+              ) : (
+                <View style={[styles.catCircleImg, { backgroundColor: '#F1F5F9', alignItems: 'center', justifyContent: 'center' }]}>
+                  <Ionicons name="compass-outline" size={26} color="#94A3B8" />
+                </View>
+              )}
+            </View>
+            <Text style={styles.catCircleText} numberOfLines={2}>
+              {c.baslik}
+            </Text>
+          </TouchableOpacity>
+        ))}
+      </ScrollView>
+
+      {/* Category Tour Sections */}
+      {data.sections?.map((sec) => (
+        <View key={sec.category_id} style={{ marginTop: 10 }}>
+          <View style={styles.secHeader}>
+            <Text style={styles.sectionTitle}>{sec.title}</Text>
+            <TouchableOpacity onPress={() => onSelectCategory && onSelectCategory({ id: sec.category_id, baslik: sec.title })}>
+              <Text style={styles.seeAll}>Tümü →</Text>
+            </TouchableOpacity>
+          </View>
+          <View style={styles.tourList}>
+            {sec.tours?.map((t) => (
+              <TouchableOpacity
+                key={t.id}
+                style={[styles.tourCard, SHADOWS.card]}
+                activeOpacity={0.9}
+                onPress={() => onSelectTour && onSelectTour(t)}
+              >
+                <View style={styles.tourImgWrap}>
+                  {t.resim ? (
+                    <Image source={{ uri: t.resim }} style={styles.tourImg} />
+                  ) : (
+                    <View style={[styles.tourImg, { backgroundColor: COLORS.border }]} />
+                  )}
+                  {t.gunkonaklama ? (
+                    <View style={styles.imgDurationPill}>
+                      <Text style={styles.imgDurationText} numberOfLines={1}>{t.gunkonaklama}</Text>
+                    </View>
+                  ) : null}
+                </View>
+
+                <View style={styles.tourBody}>
+                  {t.kampanya ? (
+                    <View style={styles.badgeRow}>
+                      <View style={styles.kampanyaBadge}>
+                        <Text style={styles.kampanyaText}>{t.kampanya}</Text>
+                      </View>
+                    </View>
+                  ) : null}
+
+                  <Text style={styles.tourTitle} numberOfLines={2}>{t.baslik}</Text>
+
+                  {(t.cikislar || t.ulasim) ? (
+                    <View style={styles.metaRow}>
+                      <Ionicons name="location" size={12} color={COLORS.primary} />
+                      <Text style={styles.tourMeta} numberOfLines={1}>
+                        {[t.cikislar, t.ulasim].filter(Boolean).join(' • ')}
+                      </Text>
+                    </View>
+                  ) : null}
+
+                  <TourDatePills dates={t.tarihler} />
+
+                  <Text style={styles.tourPrice}>
+                    {Number(t.grup_talebi) === 1
+                      ? 'Özel Grup Talebi'
+                      : t.fiyat > 0
+                      ? `${Number(t.fiyat).toLocaleString('tr-TR')} ${t.parabirim}`
+                      : 'Fiyat Alınız'}
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            ))}
+          </View>
+        </View>
+      ))}
+      <View style={{ height: 28 }} />
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: '#FFFFFF' },
+  center: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#FFFFFF' },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 18,
+    paddingTop: 14,
+    paddingBottom: 10,
+    backgroundColor: '#FFFFFF',
+  },
+  menuBtn: {
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  hamWrap: {
+    width: 22,
+    gap: 5,
+    alignItems: 'flex-end',
+  },
+  hamLineFull: {
+    width: 22,
+    height: 2,
+    borderRadius: 2,
+    backgroundColor: '#141518',
+  },
+  hamLineMid: {
+    width: 15,
+    height: 2,
+    borderRadius: 2,
+    backgroundColor: '#141518',
+    marginRight: 3,
+  },
+  logo: { width: 220, height: 54, resizeMode: 'contain', marginLeft: -34 },
+  searchWrap: {
+    flexDirection: 'row',
+    marginHorizontal: 16,
+    marginBottom: 16,
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1,
+    borderColor: '#E8ECF1',
+    borderRadius: 14,
+    paddingHorizontal: 6,
+    height: 46,
+    alignItems: 'center',
+  },
+  searchInput: {
+    flex: 1,
+    paddingHorizontal: 10,
+    height: '100%',
+    fontSize: 13.5,
+    color: COLORS.text,
+    ...(Platform.OS === 'web' ? { outlineStyle: 'none', outlineWidth: 0 } : {}),
+  },
+  filterIconBtn: {
+    paddingHorizontal: 11,
+    height: 38,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  drawerBackdrop: {
+    flex: 1,
+    flexDirection: 'row',
+    backgroundColor: 'rgba(15, 23, 42, 0.45)',
+  },
+  drawerPanel: {
+    flex: 1,
+    width: '100%',
+    backgroundColor: '#FFFFFF',
+    paddingTop: 24,
+    paddingHorizontal: 20,
+    paddingBottom: 24,
+  },
+  drawerHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 16,
+    paddingBottom: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F1F5F9',
+  },
+  drawerHeaderTitle: { fontSize: 17, fontWeight: '800', color: '#141518' },
+  drawerCloseBtn: {
+    width: 34,
+    height: 34,
+    borderRadius: 10,
+    backgroundColor: '#F1F5F9',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  drawerTitle: { fontSize: 12, fontWeight: '700', color: COLORS.textMuted, marginBottom: 8, textTransform: 'uppercase' },
+  drawerItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 13,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F8FAFC',
+  },
+  drawerItemText: { fontSize: 14, fontWeight: '600', color: COLORS.text },
+  drawerSubWrap: { backgroundColor: '#F8FAFC', paddingLeft: 12, borderRadius: 10, marginBottom: 4 },
+  drawerSubItem: { paddingVertical: 10, paddingHorizontal: 8, borderBottomWidth: 1, borderBottomColor: '#F1F5F9' },
+  drawerSubText: { fontSize: 13, color: COLORS.textMuted, fontWeight: '500' },
+  sliderRow: { paddingHorizontal: 16, gap: 12, marginBottom: 6 },
+  sliderCard: {
+    width: width - 32,
+    aspectRatio: 18 / 9,
+    borderRadius: 16,
+    overflow: 'hidden',
+    backgroundColor: '#FFFFFF',
+    marginRight: 12,
+  },
+  sliderImg: { width: '100%', height: '100%', resizeMode: 'cover' },
+  sliderOverlay: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    padding: 12,
+    backgroundColor: 'rgba(15, 23, 42, 0.58)',
+  },
+  sliderTitle: { color: '#FFF', fontSize: 14.5, fontWeight: '700' },
+  secHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingRight: 16,
+  },
+  sectionTitle: {
+    fontSize: 17,
+    fontWeight: '700',
+    color: COLORS.text,
+    marginHorizontal: 16,
+    marginTop: 14,
+    marginBottom: 10,
+  },
+  seeAll: { fontSize: 12.5, fontWeight: '700', color: COLORS.primary, marginTop: 6 },
+  catRow: { paddingHorizontal: 16, paddingBottom: 8, gap: 14 },
+  catCircleItem: {
+    width: 86,
+    alignItems: 'center',
+    gap: 8,
+  },
+  catCircleWrap: {
+    width: 82,
+    height: 82,
+    borderRadius: 41,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: '#E8ECF1',
+    backgroundColor: '#F8FAFC',
+  },
+  catCircleImg: {
+    width: '100%',
+    height: '100%',
+    resizeMode: 'cover',
+  },
+  catCircleText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#141518',
+    textAlign: 'center',
+    lineHeight: 16,
+  },
+  tourList: { paddingHorizontal: 16, gap: 12 },
+  tourCard: {
+    flexDirection: 'row',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    padding: 10,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    gap: 12,
+    alignItems: 'center',
+  },
+  tourImgWrap: { position: 'relative', width: 112, height: 112 },
+  tourImg: { width: 112, height: 112, borderRadius: 12, resizeMode: 'cover' },
+  imgDurationPill: {
+    position: 'absolute',
+    top: 6,
+    left: 6,
+    maxWidth: 100,
+    backgroundColor: 'rgba(255,255,255,0.94)',
+    paddingHorizontal: 7,
+    paddingVertical: 3,
+    borderRadius: 6,
+  },
+  imgDurationText: { fontSize: 9.5, fontWeight: '800', color: '#0F172A' },
+  tourBody: { flex: 1, justifyContent: 'space-between' },
+  badgeRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 6 },
+  durationBadge: {
+    backgroundColor: '#F1F5F9',
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 6,
+  },
+  durationText: { fontSize: 10.5, fontWeight: '700', color: COLORS.text },
+  kampanyaBadge: {
+    backgroundColor: COLORS.primarySoft,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 6,
+  },
+  kampanyaText: { fontSize: 10.5, fontWeight: '700', color: COLORS.primary },
+  tourTitle: { fontSize: 14, fontWeight: '700', color: COLORS.text, marginBottom: 4, lineHeight: 19 },
+  metaRow: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 6 },
+  tourMeta: { fontSize: 11.5, color: COLORS.textMuted, flex: 1 },
+  tourPrice: { fontSize: 15.5, fontWeight: '800', color: '#059669' },
+});

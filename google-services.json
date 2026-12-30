@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "241076140251",
+    "project_id": "dus-patikasi",
+    "storage_bucket": "dus-patikasi.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:241076140251:android:e21d0759e819cd80a374fe",
+        "android_client_info": {
+          "package_name": "com.duspatikasi.rehber"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDhcuFhMuoIMuS_ziTd5Nwl9R1Lhfhj9Ds"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
