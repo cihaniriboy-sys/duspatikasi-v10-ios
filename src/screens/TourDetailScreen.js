@@ -16,6 +16,7 @@ import { COLORS, SHADOWS } from '../theme';
 import { api } from '../api';
 import { getStoredItem, setStoredItem } from '../storage';
 import TourReviewsSection from '../components/TourReviewsSection';
+import ImageGalleryModal from '../components/ImageGalleryModal';
 
 const { width } = Dimensions.get('window');
 
@@ -210,6 +211,9 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
     );
   };
 
+  const [activeSlideIdx, setActiveSlideIdx] = useState(0);
+  const [galleryOpen, setGalleryOpen] = useState(false);
+
   const tabs = [
     { key: 'fiyatlar', label: 'Tarihler ve Fiyatlar' },
     { key: 'program', label: 'Tur Programı' },
@@ -222,10 +226,27 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
       <ScrollView style={styles.scroll} showsVerticalScrollIndicator={false}>
         {/* Gallery */}
         <View style={styles.galleryWrap}>
-          <ScrollView horizontal pagingEnabled showsHorizontalScrollIndicator={false}>
+          <ScrollView
+            horizontal
+            pagingEnabled
+            showsHorizontalScrollIndicator={false}
+            onMomentumScrollEnd={(e) => {
+              const idx = Math.round(e.nativeEvent.contentOffset.x / width);
+              if (idx >= 0) setActiveSlideIdx(idx);
+            }}
+          >
             {(tour.images?.length ? tour.images : ['']).map((img, idx) =>
               img ? (
-                <Image key={idx} source={{ uri: img }} style={styles.heroImg} />
+                <TouchableOpacity
+                  key={idx}
+                  activeOpacity={0.95}
+                  onPress={() => {
+                    setActiveSlideIdx(idx);
+                    setGalleryOpen(true);
+                  }}
+                >
+                  <Image source={{ uri: img }} style={styles.heroImg} />
+                </TouchableOpacity>
               ) : (
                 <View key={idx} style={[styles.heroImg, { backgroundColor: COLORS.navy }]} />
               )
@@ -248,11 +269,19 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
               <Ionicons name="share-outline" size={20} color={COLORS.text} />
             </TouchableOpacity>
           </View>
-          {tour.images?.length > 1 && (
-            <View style={styles.photoCount}>
+          {tour.images?.length > 0 && (
+            <TouchableOpacity
+              activeOpacity={0.85}
+              style={styles.photoCount}
+              onPress={() => setGalleryOpen(true)}
+            >
               <Ionicons name="images-outline" size={12} color="#FFF" />
-              <Text style={styles.photoCountText}>{tour.images.length} Fotoğraf</Text>
-            </View>
+              <Text style={styles.photoCountText}>
+                {tour.images.length > 1
+                  ? `${Math.min(activeSlideIdx + 1, tour.images.length)} / ${tour.images.length} Fotoğraf`
+                  : 'Tam Ekran'}
+              </Text>
+            </TouchableOpacity>
           )}
         </View>
 
@@ -787,6 +816,14 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
           <Ionicons name="heart" size={16} color={COLORS.primary} />
           <Text style={{ color: '#FFFFFF', fontSize: 12.5, fontWeight: '600' }}>{favNotice}</Text>
         </View>
+      ) : null}
+      {galleryOpen && tour.images?.length > 0 ? (
+        <ImageGalleryModal
+          images={tour.images}
+          initialIndex={activeSlideIdx}
+          title={tour.baslik}
+          onClose={() => setGalleryOpen(false)}
+        />
       ) : null}
     </View>
   );
