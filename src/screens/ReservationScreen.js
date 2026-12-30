@@ -105,7 +105,7 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
               : gateway === 'ofis'
               ? 'Ofiste Ödeme'
               : 'Online Kart',
-          adsoyad: `${ad || ''} ${soyad || ''}`.trim() || (guests?.[0] ? `${guests[0].ad || ''} ${guests[0].soyad || ''}`.trim() : '-'),
+          adsoyad: (adsoyad || '').trim() || (guests?.[0] ? `${guests[0].ad || ''} ${guests[0].soyad || ''}`.trim() : '-'),
           telefon: telefon || guests?.[0]?.telefon || '-',
           email: email || '',
           toplamtutar: Number(resultData?.toplamtutar ?? resultData?.tutar ?? 0).toFixed(2),
