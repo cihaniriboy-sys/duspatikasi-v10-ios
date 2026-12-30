@@ -179,11 +179,7 @@ export default function App() {
   };
 
   if (!authReady) {
-    return (
-      <SafeAreaView style={[styles.root, { backgroundColor: '#E51B20' }]}>
-        <StatusBar barStyle="light-content" backgroundColor="#E51B20" translucent={false} />
-      </SafeAreaView>
-    );
+    return null;
   }
 
   if (Platform.OS === 'android') {
