@@ -1354,7 +1354,7 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                   );
                 })}
                 <TouchableOpacity style={styles.accNextLink} onPress={() => setOpenSection('payment')}>
-                  <Text style={styles.accNextText}>İndirim & Ödeme Adımına Geç →</Text>
+                  <Text style={styles.accNextText}>Ödeme Bilgileri Adımına Geç →</Text>
                 </TouchableOpacity>
               </View>
             )}
@@ -1371,7 +1371,7 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                 <Ionicons name="card-outline" size={18} color={COLORS.primary} />
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={styles.accTitle}>İndirim & Ödeme Yöntemi</Text>
+                <Text style={styles.accTitle}>Ödeme Bilgileri</Text>
                 <Text style={styles.accSub}>
                   {payMethods.find((p) => p.key === gateway)?.label || 'Ödeme yöntemi seçiniz'}
                 </Text>
