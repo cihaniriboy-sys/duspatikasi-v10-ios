@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { SafeAreaView, StatusBar, View, TouchableOpacity, Text, TextInput, StyleSheet, Alert, Platform, AppState } from 'react-native';
+import { SafeAreaView, StatusBar, View, TouchableOpacity, Text, TextInput, StyleSheet, Alert, Platform, AppState, NativeModules } from 'react-native';
 
 if (Platform.OS === 'web') {
   Text.defaultProps = Text.defaultProps || {};
@@ -180,10 +180,14 @@ export default function App() {
 
   if (!authReady) {
     return (
-      <SafeAreaView style={[styles.root, { backgroundColor: '#FFFFFF' }]}>
-        <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" translucent={false} />
+      <SafeAreaView style={[styles.root, { backgroundColor: '#E51B20' }]}>
+        <StatusBar barStyle="light-content" backgroundColor="#E51B20" translucent={false} />
       </SafeAreaView>
     );
+  }
+
+  if (Platform.OS === 'android') {
+    try { NativeModules?.LocalAudioHost?.setSystemBarsWhite?.(); } catch {}
   }
 
   if (showWelcome) {
