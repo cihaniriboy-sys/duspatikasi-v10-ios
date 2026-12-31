@@ -3,6 +3,7 @@ import {
   View,
   Text,
   FlatList,
+  ScrollView,
   Image,
   TouchableOpacity,
   TextInput,
@@ -355,6 +356,11 @@ export default function ToursScreen({ initialCategory, initialQuery, filterTrigg
               </View>
             </View>
 
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              keyboardShouldPersistTaps="handled"
+              bounces={false}
+            >
             <Text style={styles.sheetLabel}>Bölge veya Tur Ara</Text>
             <View style={styles.modalSearchWrap}>
               <TextInput
@@ -491,6 +497,7 @@ export default function ToursScreen({ initialCategory, initialQuery, filterTrigg
                 </TouchableOpacity>
               ))}
             </View>
+            </ScrollView>
 
             <View style={styles.sheetActions}>
               <TouchableOpacity
@@ -593,7 +600,7 @@ const styles = StyleSheet.create({
   price: { fontSize: 15.5, fontWeight: '800', color: '#059669' },
   empty: { textAlign: 'center', color: COLORS.textMuted, marginTop: 40, fontSize: 14 },
   sheetBackdrop: { flex: 1, backgroundColor: 'rgba(15,23,42,0.45)', justifyContent: 'flex-end' },
-  sheetCard: { backgroundColor: '#FFFFFF', borderTopLeftRadius: 22, borderTopRightRadius: 22, padding: 20, paddingBottom: 28 },
+  sheetCard: { backgroundColor: '#FFFFFF', borderTopLeftRadius: 22, borderTopRightRadius: 22, padding: 20, paddingBottom: 24, maxHeight: '82%' },
   sheetHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
   sheetTitle: { fontSize: 17, fontWeight: '800', color: COLORS.text },
   sheetLabel: { fontSize: 13, fontWeight: '700', color: COLORS.text, marginBottom: 8, marginTop: 6 },

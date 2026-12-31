@@ -248,7 +248,10 @@ export default function GuideHomeScreen({
             setNotifOpen(true);
             setNotifLoading(true);
             try {
-              const res = await api.guideNotifications(user?.token || '');
+              const [res] = await Promise.all([
+                api.guideNotifications(user?.token || ''),
+                new Promise((resolve) => setTimeout(resolve, 260)),
+              ]);
               if (res?.ok) {
                 setNotifList(Array.isArray(res.notifications) ? res.notifications : []);
                 if ((res.unread || 0) > 0) {
