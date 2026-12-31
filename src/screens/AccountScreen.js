@@ -849,7 +849,6 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
               </View>
             )}
           </ScrollView>
-          )}
         </View>
       );
     }
