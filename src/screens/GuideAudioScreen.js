@@ -49,6 +49,13 @@ function shortRoomCode(raw) {
   return 'DP-' + Math.floor(1000 + Math.random() * 9000);
 }
 
+const DEFAULT_GUIDE_QUICK_TEMPLATES = [
+  'Toplanıyoruz',
+  'Otobüse geçiyoruz',
+  'Serbest zaman bitti',
+  'Buluşma noktasındayım',
+];
+
 export default function GuideAudioScreen({ user, selectedTour, resumeSession, initialStep, onLiveStateChange, onJoinRoom, onGuideLogin, onAuthSuccess, onGoSessions, onBack }) {
   const [step, setStep] = useState(() => {
     if (resumeSession) return resumeSession.oda_kodu === 'HOTSPOT' ? 'broadcast_offline' : 'broadcast_online';
@@ -129,7 +136,9 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
   const [pinnedNotice, setPinnedNotice] = useState('');
   const [pinnedDraft, setPinnedDraft] = useState('');
   const [lostAlert, setLostAlert] = useState(null);
-  const [customTemplates, setCustomTemplates] = useState([]);
+  const [quickTemplates, setQuickTemplates] = useState(() =>
+    DEFAULT_GUIDE_QUICK_TEMPLATES.map((text) => ({ text, enabled: true }))
+  );
   const [templateDraft, setTemplateDraft] = useState('');
   const [quickRepliesEnabled, setQuickRepliesEnabled] = useState(true);
   const allowSpeakRequestsRef = useRef(true);
@@ -138,8 +147,27 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
   const wasMutedBeforeRecRef = useRef(false);
 
   useEffect(() => {
-    getStoredItem('dp_guide_custom_templates').then((saved) => {
-      if (Array.isArray(saved)) setCustomTemplates(saved);
+    Promise.all([
+      getStoredItem('dp_guide_quick_templates_v2'),
+      getStoredItem('dp_guide_custom_templates'),
+    ]).then(([savedV2, legacyCustom]) => {
+      if (Array.isArray(savedV2)) {
+        const normalized = savedV2
+          .filter((item) => item && typeof item.text === 'string' && item.text.trim())
+          .map((item) => ({ text: item.text.trim(), enabled: item.enabled !== false }));
+        setQuickTemplates(normalized);
+      } else {
+        const legacyArr = Array.isArray(legacyCustom)
+          ? legacyCustom.map((t) => String(t || '').trim()).filter(Boolean)
+          : [];
+        const merged = [...legacyArr];
+        DEFAULT_GUIDE_QUICK_TEMPLATES.forEach((d) => {
+          if (!merged.includes(d)) merged.push(d);
+        });
+        const initialList = merged.map((text) => ({ text, enabled: true }));
+        setQuickTemplates(initialList);
+        setStoredItem('dp_guide_quick_templates_v2', initialList);
+      }
     });
     getStoredItem('dp_guide_quick_replies').then((val) => {
       if (val === false) setQuickRepliesEnabled(false);
@@ -1103,19 +1131,44 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
     }
   };
 
+  const activeQuickTemplates = quickTemplates.filter((t) => t.enabled).map((t) => t.text);
+  const hasMissingDefaults = DEFAULT_GUIDE_QUICK_TEMPLATES.some(
+    (d) => !quickTemplates.some((t) => t.text === d)
+  );
+
   const handleAddCustomTemplate = () => {
     const clean = templateDraft.trim();
     if (!clean) return;
-    const next = [clean, ...customTemplates.filter((t) => t !== clean)].slice(0, 12);
-    setCustomTemplates(next);
-    setStoredItem('dp_guide_custom_templates', next);
+    const filtered = quickTemplates.filter((t) => t.text.toLowerCase() !== clean.toLowerCase());
+    const next = [{ text: clean, enabled: true }, ...filtered].slice(0, 16);
+    setQuickTemplates(next);
+    setStoredItem('dp_guide_quick_templates_v2', next);
     setTemplateDraft('');
   };
 
-  const handleRemoveCustomTemplate = (tpl) => {
-    const next = customTemplates.filter((t) => t !== tpl);
-    setCustomTemplates(next);
-    setStoredItem('dp_guide_custom_templates', next);
+  const handleToggleQuickTemplate = (tplText) => {
+    const next = quickTemplates.map((t) =>
+      t.text === tplText ? { ...t, enabled: !t.enabled } : t
+    );
+    setQuickTemplates(next);
+    setStoredItem('dp_guide_quick_templates_v2', next);
+  };
+
+  const handleRemoveCustomTemplate = (tplText) => {
+    const next = quickTemplates.filter((t) => t.text !== tplText);
+    setQuickTemplates(next);
+    setStoredItem('dp_guide_quick_templates_v2', next);
+  };
+
+  const handleRestoreDefaultTemplates = () => {
+    const next = [...quickTemplates];
+    DEFAULT_GUIDE_QUICK_TEMPLATES.forEach((d) => {
+      if (!next.some((t) => t.text === d)) {
+        next.push({ text: d, enabled: true });
+      }
+    });
+    setQuickTemplates(next);
+    setStoredItem('dp_guide_quick_templates_v2', next);
   };
 
   const isBroadcastView = step === 'broadcast_online' || step === 'broadcast_offline';
@@ -2016,7 +2069,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
           onSendVoice={handleSendChatVoice}
           onBeforeRecord={handleBeforeChatRecord}
           authToken={user?.token || guideUser?.token || ''}
-          customTemplates={customTemplates}
+          customTemplates={activeQuickTemplates}
           isGuide
           myIdentity="guide"
           chatLocked={chatLocked}
@@ -2031,13 +2084,15 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
             <View style={styles.qrModal}>
               <Text style={styles.qrTitle}>Gruba Duyuru Gönder</Text>
               <View style={{ width: '100%', gap: 8 }}>
-                {[
-                  ...customTemplates,
-                  '10 dakika mola veriyoruz.',
-                  'Otobüste toplanıyoruz.',
-                  'Müze girişi için biletleri hazırlayın.',
-                  'Lütfen gruba yaklaşın.',
-                ].slice(0, 7).map((tpl) => (
+                {(activeQuickTemplates.length > 0
+                  ? activeQuickTemplates
+                  : [
+                      '10 dakika mola veriyoruz.',
+                      'Otobüste toplanıyoruz.',
+                      'Müze girişi için biletleri hazırlayın.',
+                      'Lütfen gruba yaklaşın.',
+                    ]
+                ).slice(0, 8).map((tpl) => (
                   <TouchableOpacity
                     key={tpl}
                     style={styles.tplChip}
@@ -2421,7 +2476,22 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
               </View>
 
               <View style={styles.settingsCard}>
-                <Text style={styles.settingsSection}>ÖZEL DUYURU &amp; SOHBET ŞABLONLARI</Text>
+                <View style={styles.tplHeaderRow}>
+                  <Text style={styles.settingsSection}>HIZLI MESAJ &amp; DUYURU ŞABLONLARI</Text>
+                  {hasMissingDefaults && (
+                    <TouchableOpacity onPress={handleRestoreDefaultTemplates} activeOpacity={0.7}>
+                      <Text style={styles.tplRestoreText}>Varsayılanları Yükle</Text>
+                    </TouchableOpacity>
+                  )}
+                </View>
+                {!quickRepliesEnabled && (
+                  <View style={styles.tplHintBox}>
+                    <Ionicons name="information-circle-outline" size={14} color="#64748B" />
+                    <Text style={styles.tplHintText}>
+                      Sohbet kısayolları kapalı. Açtığınızda seçili şablonlar görünür.
+                    </Text>
+                  </View>
+                )}
                 <View style={{ flexDirection: 'row', gap: 8 }}>
                   <TextInput
                     style={[styles.settingsInput, { flex: 1 }]}
@@ -2432,26 +2502,53 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                     maxLength={80}
                   />
                   <TouchableOpacity
-                    style={[styles.primaryBtn, { flex: 0, paddingHorizontal: 16, height: 44, marginBottom: 0 }]}
+                    style={[
+                      styles.primaryBtn,
+                      { flex: 0, paddingHorizontal: 16, height: 44, marginBottom: 0 },
+                      !templateDraft.trim() && { opacity: 0.55 },
+                    ]}
+                    disabled={!templateDraft.trim()}
                     onPress={handleAddCustomTemplate}
                   >
                     <Text style={styles.primaryBtnText}>Ekle</Text>
                   </TouchableOpacity>
                 </View>
-                {customTemplates.length > 0 ? (
-                  <View style={{ gap: 6 }}>
-                    {customTemplates.map((tpl) => (
-                      <View key={tpl} style={styles.tplChip}>
-                        <Text style={styles.tplChipText} numberOfLines={1}>{tpl}</Text>
-                        <TouchableOpacity onPress={() => handleRemoveCustomTemplate(tpl)} style={{ padding: 4 }}>
-                          <Ionicons name="trash-outline" size={16} color="#DC2626" />
-                        </TouchableOpacity>
+                {quickTemplates.length > 0 ? (
+                  <View style={styles.tplListWrap}>
+                    {quickTemplates.map((tpl, idx) => (
+                      <View
+                        key={tpl.text}
+                        style={[
+                          styles.tplRow,
+                          idx === quickTemplates.length - 1 && { borderBottomWidth: 0, paddingBottom: 2 },
+                        ]}
+                      >
+                        <Text
+                          style={[styles.tplRowText, !tpl.enabled && styles.tplRowTextDisabled]}
+                          numberOfLines={2}
+                        >
+                          {tpl.text}
+                        </Text>
+                        <View style={styles.tplRowActions}>
+                          <FlatSwitch
+                            value={tpl.enabled}
+                            onValueChange={() => handleToggleQuickTemplate(tpl.text)}
+                            activeColor="#15804E"
+                          />
+                          <TouchableOpacity
+                            onPress={() => handleRemoveCustomTemplate(tpl.text)}
+                            style={styles.tplDeleteBtn}
+                            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                          >
+                            <Ionicons name="trash-outline" size={16} color="#94A3B8" />
+                          </TouchableOpacity>
+                        </View>
                       </View>
                     ))}
                   </View>
                 ) : (
-                  <Text style={{ fontSize: 12, color: '#64748B' }}>
-                    Henüz özel şablon eklemediniz. Eklediğiniz şablonlar Duyuru ve Sohbette tek tıkla çıkar.
+                  <Text style={{ fontSize: 12, color: '#64748B', lineHeight: 17 }}>
+                    Aktif hızlı şablon bulunmuyor. Yukarıdan yeni ekleyebilir veya varsayılanları yükleyebilirsiniz.
                   </Text>
                 )}
               </View>
@@ -3721,6 +3818,68 @@ const styles = StyleSheet.create({
     paddingVertical: 11,
   },
   tplChipText: { fontSize: 13, fontWeight: '600', color: '#141518', flex: 1, paddingRight: 8 },
+  tplHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
+  tplRestoreText: {
+    fontSize: 11.5,
+    fontWeight: '700',
+    color: COLORS.primary,
+  },
+  tplHintBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: '#F8FAFC',
+    borderRadius: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+  },
+  tplHintText: {
+    flex: 1,
+    fontSize: 11.5,
+    color: '#64748B',
+    lineHeight: 16,
+  },
+  tplListWrap: {
+    marginTop: 4,
+  },
+  tplRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F1F5F9',
+    gap: 10,
+  },
+  tplRowText: {
+    flex: 1,
+    fontSize: 13.5,
+    fontWeight: '600',
+    color: '#141518',
+    lineHeight: 18,
+  },
+  tplRowTextDisabled: {
+    color: '#94A3B8',
+    fontWeight: '500',
+  },
+  tplRowActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  tplDeleteBtn: {
+    width: 30,
+    height: 30,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#F8FAFC',
+  },
   fullPanelRoot: {
     flex: 1,
     backgroundColor: '#FFFFFF',

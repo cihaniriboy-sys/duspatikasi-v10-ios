@@ -14,6 +14,8 @@ import {
   Platform,
   Animated,
   PanResponder,
+  Easing,
+  BackHandler,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS } from '../theme';
@@ -43,23 +45,49 @@ export default function GuideHomeScreen({
   const [notifLoading, setNotifLoading] = useState(false);
   const [unreadNotif, setUnreadNotif] = useState(0);
   const notifDragY = useRef(new Animated.Value(600)).current;
+  const notifBackdropOpacity = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    if (notifOpen) {
-      const id = requestAnimationFrame(() => {
-        Animated.spring(notifDragY, {
-          toValue: 0,
+    if (!notifOpen) return;
+    const id = requestAnimationFrame(() => {
+      Animated.parallel([
+        Animated.timing(notifBackdropOpacity, {
+          toValue: 1,
+          duration: 200,
           useNativeDriver: true,
-          speed: 18,
-          bounciness: 3,
-        }).start();
-      });
-      return () => cancelAnimationFrame(id);
-    }
-  }, [notifOpen, notifDragY]);
+        }),
+        Animated.timing(notifDragY, {
+          toValue: 0,
+          duration: 240,
+          easing: Easing.out(Easing.cubic),
+          useNativeDriver: true,
+        }),
+      ]).start();
+    });
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      closeNotifSheet();
+      return true;
+    });
+    return () => {
+      cancelAnimationFrame(id);
+      sub.remove();
+    };
+  }, [notifOpen, notifDragY, notifBackdropOpacity]);
 
   const closeNotifSheet = () => {
-    Animated.timing(notifDragY, { toValue: 800, duration: 180, useNativeDriver: true }).start(() => {
+    Animated.parallel([
+      Animated.timing(notifBackdropOpacity, {
+        toValue: 0,
+        duration: 180,
+        useNativeDriver: true,
+      }),
+      Animated.timing(notifDragY, {
+        toValue: 800,
+        duration: 180,
+        easing: Easing.in(Easing.cubic),
+        useNativeDriver: true,
+      }),
+    ]).start(() => {
       setNotifOpen(false);
     });
   };
@@ -216,6 +244,7 @@ export default function GuideHomeScreen({
           activeOpacity={0.7}
           onPress={async () => {
             notifDragY.setValue(600);
+            notifBackdropOpacity.setValue(0);
             setNotifOpen(true);
             setNotifLoading(true);
             try {
@@ -560,16 +589,17 @@ export default function GuideHomeScreen({
       </ScrollView>
       )}
 
-      {/* Gerçek Bildirimler Alt Penceresi (FlatList - 50+ kayıt destekli) */}
-      <Modal
-        visible={notifOpen}
-        transparent
-        animationType="none"
-        statusBarTranslucent
-        onRequestClose={closeNotifSheet}
-      >
-        <View style={styles.notifSheetBackdrop}>
-          <Pressable style={StyleSheet.absoluteFill} onPress={closeNotifSheet} />
+      {/* Gerçek Bildirimler Alt Penceresi (In-app overlay — Dialog flash yok) */}
+      {notifOpen && (
+        <View style={[StyleSheet.absoluteFill, { zIndex: 999, justifyContent: 'flex-end' }]} pointerEvents="box-none">
+          <Animated.View
+            style={[
+              StyleSheet.absoluteFill,
+              { backgroundColor: 'rgba(15, 23, 42, 0.36)', opacity: notifBackdropOpacity },
+            ]}
+          >
+            <Pressable style={StyleSheet.absoluteFill} onPress={closeNotifSheet} />
+          </Animated.View>
           <Animated.View
             style={[styles.notifSheetCard, { transform: [{ translateY: notifDragY }] }]}
             {...notifSheetPan.panHandlers}
@@ -636,7 +666,7 @@ export default function GuideHomeScreen({
             )}
           </Animated.View>
         </View>
-      </Modal>
+      )}
 
       {/* Sade Bilgi Modalı */}
       <Modal

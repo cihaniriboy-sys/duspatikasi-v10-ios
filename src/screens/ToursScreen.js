@@ -7,9 +7,11 @@ import {
   TouchableOpacity,
   TextInput,
   ActivityIndicator,
-  Modal,
+  Pressable,
   PanResponder,
   Animated,
+  Easing,
+  BackHandler,
   StyleSheet,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -29,9 +31,18 @@ export default function ToursScreen({ initialCategory, initialQuery, filterTrigg
   const [q, setQ] = useState(initialQuery || '');
   const [filterOpen, setFilterOpen] = useState(false);
 
+  const sheetTranslateY = useRef(new Animated.Value(600)).current;
+  const sheetBackdropOpacity = useRef(new Animated.Value(0)).current;
+
+  const openFilterSheet = () => {
+    sheetTranslateY.setValue(600);
+    sheetBackdropOpacity.setValue(0);
+    setFilterOpen(true);
+  };
+
   useEffect(() => {
     if (filterTrigger > 0) {
-      setFilterOpen(true);
+      openFilterSheet();
       onFilterHandled && onFilterHandled();
     }
   }, [filterTrigger]);
@@ -40,20 +51,47 @@ export default function ToursScreen({ initialCategory, initialQuery, filterTrigg
   const [minPrice, setMinPrice] = useState('');
   const [maxPrice, setMaxPrice] = useState('');
 
-  const sheetTranslateY = useRef(new Animated.Value(0)).current;
-
   useEffect(() => {
-    if (filterOpen) {
-      sheetTranslateY.setValue(0);
-    }
-  }, [filterOpen, sheetTranslateY]);
+    if (!filterOpen) return;
+    const id = requestAnimationFrame(() => {
+      Animated.parallel([
+        Animated.timing(sheetBackdropOpacity, {
+          toValue: 1,
+          duration: 200,
+          useNativeDriver: true,
+        }),
+        Animated.timing(sheetTranslateY, {
+          toValue: 0,
+          duration: 240,
+          easing: Easing.out(Easing.cubic),
+          useNativeDriver: true,
+        }),
+      ]).start();
+    });
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      closeFilterSheet();
+      return true;
+    });
+    return () => {
+      cancelAnimationFrame(id);
+      sub.remove();
+    };
+  }, [filterOpen, sheetTranslateY, sheetBackdropOpacity]);
 
   const closeFilterSheet = () => {
-    Animated.timing(sheetTranslateY, {
-      toValue: 800,
-      duration: 180,
-      useNativeDriver: true,
-    }).start(() => {
+    Animated.parallel([
+      Animated.timing(sheetBackdropOpacity, {
+        toValue: 0,
+        duration: 180,
+        useNativeDriver: true,
+      }),
+      Animated.timing(sheetTranslateY, {
+        toValue: 800,
+        duration: 180,
+        easing: Easing.in(Easing.cubic),
+        useNativeDriver: true,
+      }),
+    ]).start(() => {
       setFilterOpen(false);
     });
   };
@@ -203,7 +241,7 @@ export default function ToursScreen({ initialCategory, initialQuery, filterTrigg
           />
           <TouchableOpacity
             style={styles.filterBtn}
-            onPress={() => setFilterOpen(true)}
+            onPress={openFilterSheet}
           >
             <Ionicons name="options-outline" size={19} color={COLORS.text} />
           </TouchableOpacity>
@@ -292,10 +330,17 @@ export default function ToursScreen({ initialCategory, initialQuery, filterTrigg
         />
       )}
 
-      {/* Filtreleme Bottom Sheet */}
-      <Modal visible={filterOpen} transparent animationType="none" onRequestClose={closeFilterSheet}>
-        <View style={styles.sheetBackdrop}>
-          <TouchableOpacity style={{ flex: 1 }} onPress={closeFilterSheet} />
+      {/* Filtreleme Bottom Sheet (In-app overlay — Android Dialog sıçraması yok) */}
+      {filterOpen && (
+        <View style={[StyleSheet.absoluteFill, { zIndex: 999, justifyContent: 'flex-end' }]} pointerEvents="box-none">
+          <Animated.View
+            style={[
+              StyleSheet.absoluteFill,
+              { backgroundColor: 'rgba(15,23,42,0.45)', opacity: sheetBackdropOpacity },
+            ]}
+          >
+            <Pressable style={StyleSheet.absoluteFill} onPress={closeFilterSheet} />
+          </Animated.View>
           <Animated.View
             style={[styles.sheetCard, { transform: [{ translateY: sheetTranslateY }] }]}
             {...sheetPanResponder.panHandlers}
@@ -473,7 +518,7 @@ export default function ToursScreen({ initialCategory, initialQuery, filterTrigg
             </View>
           </Animated.View>
         </View>
-      </Modal>
+      )}
     </View>
   );
 }

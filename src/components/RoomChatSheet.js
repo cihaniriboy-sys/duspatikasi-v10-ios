@@ -44,7 +44,7 @@ export default function RoomChatSheet({
   onSendVoice,
   onBeforeRecord,
   authToken = '',
-  customTemplates = [],
+  customTemplates = null,
   isGuide = false,
   myIdentity = '',
   chatLocked = false,
@@ -376,7 +376,9 @@ export default function RoomChatSheet({
               contentContainerStyle={{ gap: 6 }}
             >
               {(isGuide
-                ? [...customTemplates, 'Toplanıyoruz', 'Otobüse geçiyoruz', 'Serbest zaman bitti', 'Buluşma noktasındayım']
+                ? (Array.isArray(customTemplates)
+                    ? customTemplates
+                    : ['Toplanıyoruz', 'Otobüse geçiyoruz', 'Serbest zaman bitti', 'Buluşma noktasındayım'])
                 : ['Tamam 👍', 'Geliyorum', '5 dk bekler misiniz?', 'Teşekkürler']
               ).map((chip, cIdx) => (
                 <TouchableOpacity
