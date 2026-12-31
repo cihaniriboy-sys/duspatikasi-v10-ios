@@ -1138,6 +1138,7 @@ const styles = StyleSheet.create({
     paddingTop: 10,
     paddingHorizontal: 18,
     paddingBottom: 22,
+    minHeight: '58%',
     maxHeight: '78%',
   },
   notifHandle: {

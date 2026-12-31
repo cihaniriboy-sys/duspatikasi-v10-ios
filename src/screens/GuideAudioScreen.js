@@ -2445,33 +2445,46 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
               </View>
 
               <View style={styles.settingsCard}>
-                <Text style={styles.settingsSection}>SABİT BİLGİ ŞERİDİ</Text>
-                <TextInput
-                  style={styles.settingsInput}
-                  placeholder="Ör: Otobüs Plakası 34 DP 123 · Kapı B"
-                  placeholderTextColor="#94A3B8"
-                  value={pinnedDraft}
-                  onChangeText={setPinnedDraft}
-                  maxLength={110}
-                />
-                <View style={{ flexDirection: 'row', gap: 8 }}>
-                  <TouchableOpacity
-                    style={[styles.primaryBtn, { flex: 1, height: 44, marginBottom: 0 }]}
-                    onPress={() => handleSavePinnedNotice(pinnedDraft)}
-                  >
-                    <Text style={styles.primaryBtnText}>Sabitle</Text>
-                  </TouchableOpacity>
+                <View style={styles.tplHeaderRow}>
+                  <Text style={styles.settingsSection}>SABİT BİLGİ ŞERİDİ</Text>
                   {pinnedNotice ? (
                     <TouchableOpacity
-                      style={[styles.lobbyFlatBtn, { flex: 0, paddingHorizontal: 16, height: 44 }]}
                       onPress={() => {
                         setPinnedDraft('');
                         handleSavePinnedNotice('');
                       }}
+                      activeOpacity={0.7}
                     >
-                      <Text style={styles.lobbyFlatBtnText}>Kaldır</Text>
+                      <Text style={styles.tplRestoreText}>Şeridi Kaldır</Text>
                     </TouchableOpacity>
                   ) : null}
+                </View>
+                <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
+                  <TextInput
+                    style={[styles.settingsInput, styles.compactInput, { flex: 1 }]}
+                    placeholder="Ör: Otobüs Plakası 34 DP 123 · Kapı B"
+                    placeholderTextColor="#94A3B8"
+                    value={pinnedDraft}
+                    onChangeText={setPinnedDraft}
+                    maxLength={110}
+                  />
+                  <TouchableOpacity
+                    style={[
+                      styles.compactActionBtn,
+                      !pinnedDraft.trim() && styles.compactActionBtnDisabled,
+                    ]}
+                    disabled={!pinnedDraft.trim()}
+                    onPress={() => handleSavePinnedNotice(pinnedDraft)}
+                  >
+                    <Text
+                      style={[
+                        styles.compactActionBtnText,
+                        !pinnedDraft.trim() && styles.compactActionBtnTextDisabled,
+                      ]}
+                    >
+                      Sabitle
+                    </Text>
+                  </TouchableOpacity>
                 </View>
               </View>
 
@@ -2492,9 +2505,9 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                     </Text>
                   </View>
                 )}
-                <View style={{ flexDirection: 'row', gap: 8 }}>
+                <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
                   <TextInput
-                    style={[styles.settingsInput, { flex: 1 }]}
+                    style={[styles.settingsInput, styles.compactInput, { flex: 1 }]}
                     placeholder="Ör: Kahvaltı 07:30'da başlıyor"
                     placeholderTextColor="#94A3B8"
                     value={templateDraft}
@@ -2503,14 +2516,20 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                   />
                   <TouchableOpacity
                     style={[
-                      styles.primaryBtn,
-                      { flex: 0, paddingHorizontal: 16, height: 44, marginBottom: 0 },
-                      !templateDraft.trim() && { opacity: 0.55 },
+                      styles.compactActionBtn,
+                      !templateDraft.trim() && styles.compactActionBtnDisabled,
                     ]}
                     disabled={!templateDraft.trim()}
                     onPress={handleAddCustomTemplate}
                   >
-                    <Text style={styles.primaryBtnText}>Ekle</Text>
+                    <Text
+                      style={[
+                        styles.compactActionBtnText,
+                        !templateDraft.trim() && styles.compactActionBtnTextDisabled,
+                      ]}
+                    >
+                      Ekle
+                    </Text>
                   </TouchableOpacity>
                 </View>
                 {quickTemplates.length > 0 ? (
@@ -2531,6 +2550,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                         </Text>
                         <View style={styles.tplRowActions}>
                           <FlatSwitch
+                            compact
                             value={tpl.enabled}
                             onValueChange={() => handleToggleQuickTemplate(tpl.text)}
                             activeColor="#15804E"
@@ -2540,7 +2560,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                             style={styles.tplDeleteBtn}
                             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                           >
-                            <Ionicons name="trash-outline" size={16} color="#94A3B8" />
+                            <Ionicons name="trash-outline" size={18} color="#64748B" />
                           </TouchableOpacity>
                         </View>
                       </View>
@@ -3870,15 +3890,37 @@ const styles = StyleSheet.create({
   tplRowActions: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 12,
   },
   tplDeleteBtn: {
-    width: 30,
-    height: 30,
-    borderRadius: 8,
+    width: 28,
+    height: 28,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#F8FAFC',
+  },
+  compactInput: {
+    height: 40,
+    borderRadius: 10,
+    fontSize: 13,
+  },
+  compactActionBtn: {
+    height: 40,
+    paddingHorizontal: 15,
+    borderRadius: 10,
+    backgroundColor: COLORS.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  compactActionBtnDisabled: {
+    backgroundColor: '#E2E8F0',
+  },
+  compactActionBtnText: {
+    color: '#FFFFFF',
+    fontSize: 13.5,
+    fontWeight: '700',
+  },
+  compactActionBtnTextDisabled: {
+    color: '#94A3B8',
   },
   fullPanelRoot: {
     flex: 1,
