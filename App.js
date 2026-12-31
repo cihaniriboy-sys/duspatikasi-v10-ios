@@ -52,6 +52,7 @@ export default function App() {
   });
   const [selectedCat, setSelectedCat] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [filterTrigger, setFilterTrigger] = useState(0);
   const [activeTourId, setActiveTourId] = useState(null);
   const [bookingTour, setBookingTour] = useState(null);
   const [broadcastTour, setBroadcastTour] = useState(null);
@@ -334,13 +335,21 @@ export default function App() {
             onSelectCategory={handleSelectCategory}
             onSelectTour={handleSelectTour}
             onSearch={handleSearch}
-            onOpenFilter={(q) => handleSearch(q)}
+            onOpenFilter={(q) => {
+              setSelectedCat(null);
+              setSearchQuery(q || '');
+              setActiveTourId(null);
+              setBookingTour(null);
+              setFilterTrigger((n) => n + 1);
+              setTab('tours');
+            }}
           />
         )}
         {tab === 'tours' && (
           <ToursScreen
             initialCategory={selectedCat}
             initialQuery={searchQuery}
+            filterTrigger={filterTrigger}
             onSelectTour={handleSelectTour}
             onBack={() => setTab(user?.isGuide ? 'guide_home' : 'home')}
           />

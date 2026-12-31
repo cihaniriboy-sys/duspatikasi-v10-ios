@@ -19,7 +19,7 @@ import { api } from '../api';
 import { getStoredItem, setStoredItem } from '../storage';
 import ShimmerImage from '../components/ShimmerImage';
 
-export default function ToursScreen({ initialCategory, initialQuery, onSelectTour, onBack }) {
+export default function ToursScreen({ initialCategory, initialQuery, filterTrigger = 0, onSelectTour, onBack }) {
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [hasMore, setHasMore] = useState(true);
@@ -28,6 +28,12 @@ export default function ToursScreen({ initialCategory, initialQuery, onSelectTou
   const [isOffline, setIsOffline] = useState(false);
   const [q, setQ] = useState(initialQuery || '');
   const [filterOpen, setFilterOpen] = useState(false);
+
+  useEffect(() => {
+    if (filterTrigger > 0) {
+      setFilterOpen(true);
+    }
+  }, [filterTrigger]);
   const [sort, setSort] = useState('default'); // 'default' | 'price_asc' | 'price_desc'
   const [month, setMonth] = useState(0);
   const [minPrice, setMinPrice] = useState('');
