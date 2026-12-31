@@ -9,6 +9,7 @@ import {
   ActivityIndicator,
   Modal,
   PanResponder,
+  Animated,
   StyleSheet,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -32,12 +33,41 @@ export default function ToursScreen({ initialCategory, initialQuery, onSelectTou
   const [minPrice, setMinPrice] = useState('');
   const [maxPrice, setMaxPrice] = useState('');
 
+  const sheetTranslateY = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    if (filterOpen) {
+      sheetTranslateY.setValue(0);
+    }
+  }, [filterOpen, sheetTranslateY]);
+
+  const closeFilterSheet = () => {
+    Animated.timing(sheetTranslateY, {
+      toValue: 520,
+      duration: 180,
+      useNativeDriver: true,
+    }).start(() => {
+      setFilterOpen(false);
+      sheetTranslateY.setValue(0);
+    });
+  };
+
   const handlePanResponder = useRef(
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
-      onMoveShouldSetPanResponder: (_, gs) => gs.dy > 6 && Math.abs(gs.dy) > Math.abs(gs.dx),
+      onMoveShouldSetPanResponder: (_, gs) => gs.dy > 4 && Math.abs(gs.dy) > Math.abs(gs.dx),
+      onPanResponderMove: (_, gs) => {
+        if (gs.dy > 0) sheetTranslateY.setValue(gs.dy);
+      },
       onPanResponderRelease: (_, gs) => {
-        if (gs.dy > 35 || gs.vy > 0.4) setFilterOpen(false);
+        if (gs.dy > 90 || gs.vy > 0.6) {
+          closeFilterSheet();
+        } else {
+          Animated.spring(sheetTranslateY, { toValue: 0, useNativeDriver: true, bounciness: 6 }).start();
+        }
+      },
+      onPanResponderTerminate: () => {
+        Animated.spring(sheetTranslateY, { toValue: 0, useNativeDriver: true }).start();
       },
     })
   ).current;
@@ -45,9 +75,19 @@ export default function ToursScreen({ initialCategory, initialQuery, onSelectTou
   const sheetPanResponder = useRef(
     PanResponder.create({
       onStartShouldSetPanResponder: () => false,
-      onMoveShouldSetPanResponder: (_, gs) => gs.dy > 14 && Math.abs(gs.dy) > Math.abs(gs.dx) * 1.2,
+      onMoveShouldSetPanResponder: (_, gs) => gs.dy > 12 && Math.abs(gs.dy) > Math.abs(gs.dx) * 1.2,
+      onPanResponderMove: (_, gs) => {
+        if (gs.dy > 0) sheetTranslateY.setValue(gs.dy);
+      },
       onPanResponderRelease: (_, gs) => {
-        if (gs.dy > 45 || gs.vy > 0.5) setFilterOpen(false);
+        if (gs.dy > 100 || gs.vy > 0.6) {
+          closeFilterSheet();
+        } else {
+          Animated.spring(sheetTranslateY, { toValue: 0, useNativeDriver: true, bounciness: 6 }).start();
+        }
+      },
+      onPanResponderTerminate: () => {
+        Animated.spring(sheetTranslateY, { toValue: 0, useNativeDriver: true }).start();
       },
     })
   ).current;
@@ -247,15 +287,18 @@ export default function ToursScreen({ initialCategory, initialQuery, onSelectTou
       )}
 
       {/* Filtreleme Bottom Sheet */}
-      <Modal visible={filterOpen} transparent animationType="slide" onRequestClose={() => setFilterOpen(false)}>
+      <Modal visible={filterOpen} transparent animationType="fade" onRequestClose={closeFilterSheet}>
         <View style={styles.sheetBackdrop}>
-          <TouchableOpacity style={{ flex: 1 }} onPress={() => setFilterOpen(false)} />
-          <View style={styles.sheetCard} {...sheetPanResponder.panHandlers}>
+          <TouchableOpacity style={{ flex: 1 }} onPress={closeFilterSheet} />
+          <Animated.View
+            style={[styles.sheetCard, { transform: [{ translateY: sheetTranslateY }] }]}
+            {...sheetPanResponder.panHandlers}
+          >
             <View {...handlePanResponder.panHandlers} style={{ paddingTop: 6, paddingBottom: 8 }}>
               <View style={{ width: 44, height: 5, borderRadius: 3, backgroundColor: '#CBD5E1', alignSelf: 'center', marginBottom: 10 }} />
               <View style={styles.sheetHeader}>
                 <Text style={styles.sheetTitle}>Sırala & Filtrele</Text>
-                <TouchableOpacity onPress={() => setFilterOpen(false)}>
+                <TouchableOpacity onPress={closeFilterSheet}>
                   <Ionicons name="close" size={22} color={COLORS.text} />
                 </TouchableOpacity>
               </View>
@@ -422,7 +465,7 @@ export default function ToursScreen({ initialCategory, initialQuery, onSelectTou
                 <Text style={styles.applyBtnText}>Uygula</Text>
               </TouchableOpacity>
             </View>
-          </View>
+          </Animated.View>
         </View>
       </Modal>
     </View>

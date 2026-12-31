@@ -117,17 +117,6 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
                   </TouchableOpacity>
                   {hasKids && isExp && (
                     <View style={styles.drawerSubWrap}>
-                      <TouchableOpacity
-                        style={styles.drawerSubItem}
-                        onPress={() => {
-                          setMenuOpen(false);
-                          onSelectCategory && onSelectCategory(c);
-                        }}
-                      >
-                        <Text style={[styles.drawerSubText, { color: COLORS.primary, fontWeight: '700' }]}>
-                          Tüm {c.baslik}
-                        </Text>
-                      </TouchableOpacity>
                       {c.children.map((sub) => (
                         <TouchableOpacity
                           key={sub.id}

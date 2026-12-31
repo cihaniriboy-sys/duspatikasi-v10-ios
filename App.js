@@ -448,6 +448,10 @@ export default function App() {
                 if (item.key !== 'account') {
                   setPendingLiveMethod(null);
                 }
+                if (item.key === 'tours') {
+                  setSelectedCat(null);
+                  setSearchQuery('');
+                }
                 setTab(item.key);
               }}
             >
