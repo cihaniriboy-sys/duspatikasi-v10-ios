@@ -265,10 +265,9 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
               style={styles.floatingIconBtn}
               onPress={() => {
                 const shareUrl = tour.share_url || (tour.sef ? `${BASE_URL}/${String(tour.sef).replace(/^\/+/, '')}` : BASE_URL);
-                const metaPart = tour.gunkonaklama ? ` (${tour.gunkonaklama})` : '';
                 Share.share({
                   title: tour.baslik,
-                  message: `${tour.baslik}${metaPart}\nDüş Patikası Turizm ile inceleyin:\n${shareUrl}`,
+                  message: `${tour.baslik}\n${shareUrl}`,
                   url: shareUrl,
                 }).catch(() => {});
               }}
