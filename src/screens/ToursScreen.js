@@ -43,12 +43,11 @@ export default function ToursScreen({ initialCategory, initialQuery, onSelectTou
 
   const closeFilterSheet = () => {
     Animated.timing(sheetTranslateY, {
-      toValue: 520,
+      toValue: 800,
       duration: 180,
       useNativeDriver: true,
     }).start(() => {
       setFilterOpen(false);
-      sheetTranslateY.setValue(0);
     });
   };
 
@@ -287,7 +286,7 @@ export default function ToursScreen({ initialCategory, initialQuery, onSelectTou
       )}
 
       {/* Filtreleme Bottom Sheet */}
-      <Modal visible={filterOpen} transparent animationType="fade" onRequestClose={closeFilterSheet}>
+      <Modal visible={filterOpen} transparent animationType="none" onRequestClose={closeFilterSheet}>
         <View style={styles.sheetBackdrop}>
           <TouchableOpacity style={{ flex: 1 }} onPress={closeFilterSheet} />
           <Animated.View
