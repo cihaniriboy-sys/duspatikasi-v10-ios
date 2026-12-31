@@ -42,17 +42,19 @@ export default function GuideHomeScreen({
   const [notifList, setNotifList] = useState([]);
   const [notifLoading, setNotifLoading] = useState(false);
   const [unreadNotif, setUnreadNotif] = useState(0);
-  const notifDragY = useRef(new Animated.Value(0)).current;
+  const notifDragY = useRef(new Animated.Value(600)).current;
 
   useEffect(() => {
     if (notifOpen) {
-      notifDragY.setValue(420);
-      Animated.spring(notifDragY, {
-        toValue: 0,
-        useNativeDriver: true,
-        speed: 18,
-        bounciness: 3,
-      }).start();
+      const id = requestAnimationFrame(() => {
+        Animated.spring(notifDragY, {
+          toValue: 0,
+          useNativeDriver: true,
+          speed: 18,
+          bounciness: 3,
+        }).start();
+      });
+      return () => cancelAnimationFrame(id);
     }
   }, [notifOpen, notifDragY]);
 
@@ -213,6 +215,7 @@ export default function GuideHomeScreen({
           style={styles.headerActionBtn}
           activeOpacity={0.7}
           onPress={async () => {
+            notifDragY.setValue(600);
             setNotifOpen(true);
             setNotifLoading(true);
             try {

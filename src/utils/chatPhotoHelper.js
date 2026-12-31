@@ -1,4 +1,4 @@
-import { Alert, Platform } from 'react-native';
+import { Alert, NativeModules, PermissionsAndroid, Platform } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import { api } from '../api';
 
@@ -10,6 +10,30 @@ export async function pickAndUploadChatPhoto(token, onDone, setBusy) {
 
   const runPicker = async (useCamera) => {
     try {
+      if (Platform.OS === 'android' && NativeModules?.LocalAudioHost?.pickChatImage) {
+        if (useCamera) {
+          const camGranted = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.CAMERA);
+          if (camGranted !== PermissionsAndroid.RESULTS.GRANTED) {
+            Alert.alert('İzin Gerekli', 'Fotoğraf çekmek için kamera izni vermelisiniz.');
+            return;
+          }
+        }
+        const localUri = await NativeModules.LocalAudioHost.pickChatImage(useCamera);
+        if (!localUri) return;
+        if (setBusy) setBusy(true);
+        const up = await api.uploadChatImage(token, {
+          uri: localUri,
+          name: 'chat.jpg',
+          type: 'image/jpeg',
+        });
+        if (up?.ok && up.url) {
+          await onDone(up.url);
+        } else {
+          Alert.alert('Hata', up?.error || 'Fotoğraf yüklenemedi.');
+        }
+        return;
+      }
+
       const perm = useCamera
         ? await ImagePicker.requestCameraPermissionsAsync()
         : await ImagePicker.requestMediaLibraryPermissionsAsync();

@@ -12,6 +12,7 @@ import {
   Platform,
   Linking,
   ActivityIndicator,
+  BackHandler,
   Image,
   Alert,
 } from 'react-native';
@@ -257,12 +258,23 @@ export default function RoomChatSheet({
     );
   };
 
+  useEffect(() => {
+    if (!visible) return;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (previewImg) {
+        setPreviewImg(null);
+      } else {
+        onClose?.();
+      }
+      return true;
+    });
+    return () => sub.remove();
+  }, [visible, previewImg, onClose]);
+
+  if (!visible) return null;
+
   return (
-    <Modal
-      visible={visible}
-      animationType="slide"
-      onRequestClose={onClose}
-    >
+    <View style={[StyleSheet.absoluteFill, { zIndex: 999, backgroundColor: '#FFFFFF' }]}>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={styles.fullRoot}
@@ -485,7 +497,8 @@ export default function RoomChatSheet({
           ) : null}
         </View>
       </Modal>
-    </Modal>
+      </KeyboardAvoidingView>
+    </View>
   );
 }
 
@@ -493,7 +506,7 @@ const styles = StyleSheet.create({
   fullRoot: {
     flex: 1,
     backgroundColor: '#FFFFFF',
-    paddingTop: Platform.OS === 'android' ? 38 : 50,
+    paddingTop: Platform.OS === 'android' ? 12 : 50,
     paddingHorizontal: 16,
     paddingBottom: Platform.OS === 'ios' ? 24 : 12,
   },
