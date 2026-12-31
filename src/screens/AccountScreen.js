@@ -849,6 +849,7 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
               </View>
             )}
           </ScrollView>
+          )}
         </View>
       );
     }
@@ -1509,20 +1510,21 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
             )}
           </View>
 
+          {memberLoading ? (
+            <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#FFFFFF' }}>
+              <ActivityIndicator size="large" color={COLORS.primary} />
+            </View>
+          ) : (
           <ScrollView
             contentContainerStyle={styles.gpScroll}
             showsVerticalScrollIndicator={false}
             refreshControl={
               ['reservations', 'favorites', 'points', 'payments'].includes(memberTab) ? (
-                <RefreshControl refreshing={memberLoading} onRefresh={() => loadMemberTab(memberTab)} colors={[COLORS.primary]} tintColor={COLORS.primary} />
+                <RefreshControl refreshing={false} onRefresh={() => loadMemberTab(memberTab)} colors={[COLORS.primary]} tintColor={COLORS.primary} />
               ) : undefined
             }
           >
-            {memberLoading ? (
-              <View style={{ paddingVertical: 40, alignItems: 'center' }}>
-                <ActivityIndicator size="small" color={COLORS.primary} />
-              </View>
-            ) : memberTab === 'reservations' ? (() => {
+            {memberTab === 'reservations' ? (() => {
               const allRez = memberData.reservations || [];
               const normDurum = (d) => {
                 const s = String(d || '').toLowerCase();
@@ -2179,6 +2181,7 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
               </View>
             )}
           </ScrollView>
+          )}
         </View>
       );
     }

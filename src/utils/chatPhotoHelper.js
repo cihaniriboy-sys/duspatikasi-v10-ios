@@ -20,19 +20,22 @@ export async function pickAndUploadChatPhoto(token, onDone, setBusy) {
       const res = useCamera
         ? await ImagePicker.launchCameraAsync({
             mediaTypes: ['images'],
-            quality: 0.25,
-            exif: false,
-            base64: true,
+            quality: 1,
+            base64: false,
           })
         : await ImagePicker.launchImageLibraryAsync({
             mediaTypes: ['images'],
-            quality: 0.25,
-            exif: false,
-            base64: true,
+            quality: 1,
+            base64: false,
           });
-      if (res?.canceled || !res?.assets?.[0]?.base64) return;
+      if (res?.canceled || !res?.assets?.[0]?.uri) return;
       if (setBusy) setBusy(true);
-      const up = await api.uploadChatImage(token, res.assets[0].base64);
+      const asset = res.assets[0];
+      const up = await api.uploadChatImage(token, {
+        uri: asset.uri,
+        name: asset.fileName || 'chat.jpg',
+        type: asset.mimeType || 'image/jpeg',
+      });
       if (up?.ok && up.url) {
         await onDone(up.url);
       } else {

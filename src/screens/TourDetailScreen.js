@@ -67,6 +67,7 @@ function renderFormattedText(raw, limit = 0) {
 }
 
 export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, onBook }) {
+  const isGuideView = Boolean(user?.isGuide);
   const [loading, setLoading] = useState(true);
   const [activeSlideIdx, setActiveSlideIdx] = useState(0);
   const [galleryOpen, setGalleryOpen] = useState(false);
@@ -422,29 +423,31 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
                         </View>
                       </View>
 
-                      <TouchableOpacity
-                        style={styles.rezMiniBtn}
-                        onPress={() => {
-                          if (isOfflineCache) {
-                            Alert.alert('İnternet Bağlantısı Gerekli', 'Rezervasyon işlemi için internet bağlantısı gereklidir.');
-                            return;
-                          }
-                          setSelectedDateIdx(idx);
-                          setSelectedHotelIdx(0);
-                          onBook?.({
-                            ...tour,
-                            fiyat: baseP || unitPrice,
-                            selectedDate: d?.baslangic_tarihi || '',
-                            selectedHotel: dHotel?.otel_adi || '',
-                            selectedHotelId: dHotel?.id || 0,
-                            adults: totalAdults,
-                            rooms: roomList.length,
-                            totalPrice: totalAdults === 1 ? singleP : baseP * totalAdults,
-                          });
-                        }}
-                      >
-                        <Text style={styles.rezMiniBtnText}>Rezervasyon →</Text>
-                      </TouchableOpacity>
+                      {!isGuideView && (
+                        <TouchableOpacity
+                          style={styles.rezMiniBtn}
+                          onPress={() => {
+                            if (isOfflineCache) {
+                              Alert.alert('İnternet Bağlantısı Gerekli', 'Rezervasyon işlemi için internet bağlantısı gereklidir.');
+                              return;
+                            }
+                            setSelectedDateIdx(idx);
+                            setSelectedHotelIdx(0);
+                            onBook?.({
+                              ...tour,
+                              fiyat: baseP || unitPrice,
+                              selectedDate: d?.baslangic_tarihi || '',
+                              selectedHotel: dHotel?.otel_adi || '',
+                              selectedHotelId: dHotel?.id || 0,
+                              adults: totalAdults,
+                              rooms: roomList.length,
+                              totalPrice: totalAdults === 1 ? singleP : baseP * totalAdults,
+                            });
+                          }}
+                        >
+                          <Text style={styles.rezMiniBtnText}>Rezervasyon →</Text>
+                        </TouchableOpacity>
+                      )}
                     </TouchableOpacity>
 
                     {expanded && (
@@ -746,62 +749,64 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
         />
       </ScrollView>
 
-      {/* Bottom Sticky Bar */}
-      <View style={styles.bottomBar}>
-        {Number(tour.grup_talebi) === 1 || (tour.tur_tipi === 'gunubirlik' && dates.length === 0) ? (
-          <>
-            <View style={{ flex: 1, paddingRight: 10 }}>
-              <Text style={styles.priceLabel}>Özel Grup Talebi</Text>
-              <Text style={[styles.priceVal, { fontSize: 13 }]} numberOfLines={2}>
-                Özel grup talepleriniz için bizimle iletişime geçebilirsiniz.
-              </Text>
-            </View>
-            <TouchableOpacity
-              style={styles.bookBtn}
-              onPress={() => Linking.openURL('tel:02129750875')}
-            >
-              <Text style={styles.bookBtnText}>Bize Ulaşın →</Text>
-            </TouchableOpacity>
-          </>
-        ) : (
-          <>
-            <View>
-              <Text style={styles.priceLabel}>
-                {tour.tur_tipi === 'gunubirlik'
-                  ? `${totalAdults} Yetişkin${totalChildren > 0 ? ` • ${totalChildren} Çocuk` : ''}`
-                  : `${totalAdults} Yetişkin${totalChildren > 0 ? ` • ${totalChildren} Çocuk` : ''} • ${roomList.length} Oda Toplam`}
-              </Text>
-              <Text style={styles.priceVal}>
-                {totalPrice > 0
-                  ? `${Number(totalPrice).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${tour.parabirim}`
-                  : 'Fiyat Alınız'}
-              </Text>
-            </View>
-            <TouchableOpacity
-              style={styles.bookBtn}
-              onPress={() => {
-                if (isOfflineCache) {
-                  Alert.alert('İnternet Bağlantısı Gerekli', 'Rezervasyon işlemi için internet bağlantısı gereklidir.');
-                  return;
-                }
-                onBook &&
-                onBook({
-                  ...tour,
-                  fiyat: unitPrice,
-                  selectedDate: activeDate?.baslangic_tarihi || '',
-                  selectedHotel: activeHotel?.otel_adi || '',
-                  selectedHotelId: activeHotel?.id || 0,
-                  adults: totalAdults,
-                  rooms: roomList.length,
-                  totalPrice,
-                });
-              }}
-            >
-              <Text style={styles.bookBtnText}>Rezervasyon Yap →</Text>
-            </TouchableOpacity>
-          </>
-        )}
-      </View>
+      {/* Bottom Sticky Bar (Rehber modunda gizlenir) */}
+      {!isGuideView && (
+        <View style={styles.bottomBar}>
+          {Number(tour.grup_talebi) === 1 || (tour.tur_tipi === 'gunubirlik' && dates.length === 0) ? (
+            <>
+              <View style={{ flex: 1, paddingRight: 10 }}>
+                <Text style={styles.priceLabel}>Özel Grup Talebi</Text>
+                <Text style={[styles.priceVal, { fontSize: 13 }]} numberOfLines={2}>
+                  Özel grup talepleriniz için bizimle iletişime geçebilirsiniz.
+                </Text>
+              </View>
+              <TouchableOpacity
+                style={styles.bookBtn}
+                onPress={() => Linking.openURL('tel:02129750875')}
+              >
+                <Text style={styles.bookBtnText}>Bize Ulaşın →</Text>
+              </TouchableOpacity>
+            </>
+          ) : (
+            <>
+              <View>
+                <Text style={styles.priceLabel}>
+                  {tour.tur_tipi === 'gunubirlik'
+                    ? `${totalAdults} Yetişkin${totalChildren > 0 ? ` • ${totalChildren} Çocuk` : ''}`
+                    : `${totalAdults} Yetişkin${totalChildren > 0 ? ` • ${totalChildren} Çocuk` : ''} • ${roomList.length} Oda Toplam`}
+                </Text>
+                <Text style={styles.priceVal}>
+                  {totalPrice > 0
+                    ? `${Number(totalPrice).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${tour.parabirim}`
+                    : 'Fiyat Alınız'}
+                </Text>
+              </View>
+              <TouchableOpacity
+                style={styles.bookBtn}
+                onPress={() => {
+                  if (isOfflineCache) {
+                    Alert.alert('İnternet Bağlantısı Gerekli', 'Rezervasyon işlemi için internet bağlantısı gereklidir.');
+                    return;
+                  }
+                  onBook &&
+                  onBook({
+                    ...tour,
+                    fiyat: unitPrice,
+                    selectedDate: activeDate?.baslangic_tarihi || '',
+                    selectedHotel: activeHotel?.otel_adi || '',
+                    selectedHotelId: activeHotel?.id || 0,
+                    adults: totalAdults,
+                    rooms: roomList.length,
+                    totalPrice,
+                  });
+                }}
+              >
+                <Text style={styles.bookBtnText}>Rezervasyon Yap →</Text>
+              </TouchableOpacity>
+            </>
+          )}
+        </View>
+      )}
 
       {favNotice ? (
         <View

@@ -136,12 +136,32 @@ export const api = {
       headers: token ? { Authorization: `Bearer ${token}` } : {},
       body: JSON.stringify(payload),
     }),
-  uploadChatImage: (token, image_base64) =>
-    request('/api/guide/chat-image', {
+  uploadChatImage: async (token, fileOrBase64) => {
+    if (fileOrBase64 && typeof fileOrBase64 === 'object' && fileOrBase64.uri) {
+      const formData = new FormData();
+      formData.append('image', {
+        uri: fileOrBase64.uri,
+        name: fileOrBase64.name || 'chat.jpg',
+        type: fileOrBase64.type || 'image/jpeg',
+      });
+      const res = await fetch(`${BASE_URL}/api/guide/chat-image`, {
+        method: 'POST',
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+        body: formData,
+      });
+      const raw = await res.text();
+      try {
+        return JSON.parse(raw);
+      } catch {
+        return { ok: false, error: `Sunucu yanıtı okunamadı (${res.status})` };
+      }
+    }
+    return request('/api/guide/chat-image', {
       method: 'POST',
       headers: token ? { Authorization: `Bearer ${token}` } : {},
-      body: JSON.stringify({ image_base64 }),
-    }),
+      body: JSON.stringify({ image_base64: fileOrBase64 }),
+    });
+  },
   uploadChatAudio: (token, audio_base64) =>
     request('/api/guide/chat-audio', {
       method: 'POST',

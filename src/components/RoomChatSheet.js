@@ -261,7 +261,6 @@ export default function RoomChatSheet({
     <Modal
       visible={visible}
       animationType="slide"
-      statusBarTranslucent
       onRequestClose={onClose}
     >
       <KeyboardAvoidingView

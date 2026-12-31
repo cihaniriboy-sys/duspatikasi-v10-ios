@@ -35,6 +35,7 @@ export default function GuideHomeScreen({
 }) {
   const [isOnline, setIsOnline] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
+  const [dashLoading, setDashLoading] = useState(true);
   const [dashboard, setDashboard] = useState(null);
   const [infoModal, setInfoModal] = useState(null); // { title, items, emptyText }
   const [notifOpen, setNotifOpen] = useState(false);
@@ -45,7 +46,13 @@ export default function GuideHomeScreen({
 
   useEffect(() => {
     if (notifOpen) {
-      notifDragY.setValue(0);
+      notifDragY.setValue(420);
+      Animated.spring(notifDragY, {
+        toValue: 0,
+        useNativeDriver: true,
+        speed: 18,
+        bounciness: 3,
+      }).start();
     }
   }, [notifOpen, notifDragY]);
 
@@ -102,12 +109,6 @@ export default function GuideHomeScreen({
         ? arr.filter((t) => !pendingIds.includes(Number(t.atama_id)))
         : [];
     const cached = await getStoredItem('dp_guide_dashboard');
-    if (cached) {
-      setDashboard({
-        ...cached,
-        assigned_tours: filterTours(cached.assigned_tours),
-      });
-    }
     try {
       const res = await api.guideDashboard(user?.token || '', user?.email || '');
       if (res?.ok) {
@@ -131,7 +132,15 @@ export default function GuideHomeScreen({
         });
         return;
       }
-    } catch {}
+    } catch {} finally {
+      setDashLoading(false);
+    }
+    if (cached) {
+      setDashboard({
+        ...cached,
+        assigned_tours: filterTours(cached.assigned_tours),
+      });
+    }
   }, [user?.token, user?.email]);
 
   useEffect(() => {
@@ -224,6 +233,11 @@ export default function GuideHomeScreen({
         </TouchableOpacity>
       </View>
 
+      {dashLoading && !refreshing ? (
+        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#FFFFFF' }}>
+          <ActivityIndicator size="large" color={COLORS.primary} />
+        </View>
+      ) : (
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.scrollContent}
@@ -541,6 +555,7 @@ export default function GuideHomeScreen({
           </View>
         </View>
       </ScrollView>
+      )}
 
       {/* Gerçek Bildirimler Alt Penceresi (FlatList - 50+ kayıt destekli) */}
       <Modal
