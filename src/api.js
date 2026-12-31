@@ -24,7 +24,12 @@ async function request(path, options = {}) {
     ...options,
     headers,
   });
-  return res.json();
+  const raw = await res.text();
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return { ok: false, error: `Sunucu yanıtı okunamadı (${res.status})` };
+  }
 }
 
 export const api = {

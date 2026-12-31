@@ -331,7 +331,10 @@ export default function RoomChatSheet({
               keyExtractor={(item, idx) => item.id || `${item.ts}_${idx}`}
               renderItem={renderMessage}
               style={styles.list}
-              contentContainerStyle={styles.listContent}
+              contentContainerStyle={[
+                styles.listContent,
+                canWrite && showQuickReplies && !recordingObj && { paddingBottom: 22 },
+              ]}
               showsVerticalScrollIndicator={false}
               onContentSizeChange={() => {
                 if (messages.length > 2) {
@@ -358,7 +361,7 @@ export default function RoomChatSheet({
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
-              style={{ flexGrow: 0, marginBottom: 8 }}
+              style={{ flexGrow: 0, marginTop: 8, marginBottom: 8 }}
               contentContainerStyle={{ gap: 6 }}
             >
               {(isGuide

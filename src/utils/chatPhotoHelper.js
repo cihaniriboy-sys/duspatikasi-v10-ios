@@ -20,12 +20,14 @@ export async function pickAndUploadChatPhoto(token, onDone, setBusy) {
       const res = useCamera
         ? await ImagePicker.launchCameraAsync({
             mediaTypes: ['images'],
-            quality: 0.45,
+            quality: 0.25,
+            exif: false,
             base64: true,
           })
         : await ImagePicker.launchImageLibraryAsync({
             mediaTypes: ['images'],
-            quality: 0.45,
+            quality: 0.25,
+            exif: false,
             base64: true,
           });
       if (res?.canceled || !res?.assets?.[0]?.base64) return;
@@ -36,8 +38,8 @@ export async function pickAndUploadChatPhoto(token, onDone, setBusy) {
       } else {
         Alert.alert('Hata', up?.error || 'Fotoğraf yüklenemedi.');
       }
-    } catch {
-      Alert.alert('Hata', 'Fotoğraf gönderilirken bir sorun oluştu.');
+    } catch (err) {
+      Alert.alert('Hata', err?.message ? `Fotoğraf gönderilemedi: ${err.message}` : 'Fotoğraf gönderilirken bir sorun oluştu.');
     } finally {
       if (setBusy) setBusy(false);
     }

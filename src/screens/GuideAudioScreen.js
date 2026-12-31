@@ -905,6 +905,10 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
       if (res?.ok) {
         if (!allow) {
           setHandRequests((prev) => prev.filter((x) => x.identity !== identity));
+        } else {
+          setHandRequests((prev) =>
+            prev.map((x) => (x.identity === identity ? { ...x, granted: true } : x))
+          );
         }
         setRoomParticipants((prev) =>
           prev.map((p) => (p.identity === identity ? { ...p, canPublish: allow } : p))
@@ -1829,7 +1833,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                               style={styles.revokeBtn}
                               onPress={() => handleGrantSpeak(speaker.identity, false)}
                             >
-                              <Text style={styles.revokeBtnText}>Sözü Al</Text>
+                              <Text style={styles.revokeBtnText}>Sözü Geri Al</Text>
                             </TouchableOpacity>
                           </View>
                         ))}
@@ -1838,20 +1842,24 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                         .filter((req) => !roomParticipants.some((p) => p.identity === req.identity && p.canPublish))
                         .map((req) => (
                           <View key={`hr_${req.identity}`} style={styles.handRowCard}>
-                            <View style={[styles.stackCircle, { backgroundColor: '#FEF3C7', marginLeft: 0 }]}>
-                              <Text style={[styles.stackInitial, { color: '#B45309' }]}>
+                            <View style={[styles.stackCircle, { backgroundColor: req.granted ? '#E8F7EF' : '#FEF3C7', marginLeft: 0 }]}>
+                              <Text style={[styles.stackInitial, { color: req.granted ? '#15804E' : '#B45309' }]}>
                                 {req.name.slice(0, 2).toUpperCase()}
                               </Text>
                             </View>
                             <View style={{ flex: 1 }}>
                               <Text style={styles.handRowName}>{req.name}</Text>
-                              <Text style={styles.handRowSub}>Söz istiyor</Text>
+                              <Text style={[styles.handRowSub, req.granted && { color: '#15804E' }]}>
+                                {req.granted ? 'Şu an konuşuyor' : 'Söz istiyor'}
+                              </Text>
                             </View>
                             <TouchableOpacity
-                              style={styles.grantBtn}
-                              onPress={() => handleGrantSpeak(req.identity, true)}
+                              style={req.granted ? styles.revokeBtn : styles.grantBtn}
+                              onPress={() => handleGrantSpeak(req.identity, !req.granted)}
                             >
-                              <Text style={styles.grantBtnText}>Söz Ver</Text>
+                              <Text style={req.granted ? styles.revokeBtnText : styles.grantBtnText}>
+                                {req.granted ? 'Sözü Geri Al' : 'Söz Ver'}
+                              </Text>
                             </TouchableOpacity>
                           </View>
                         ))}
