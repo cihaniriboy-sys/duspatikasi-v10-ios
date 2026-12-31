@@ -13,7 +13,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, SHADOWS } from '../theme';
-import { api } from '../api';
+import { api, BASE_URL } from '../api';
 import { getStoredItem, setStoredItem } from '../storage';
 import TourReviewsSection from '../components/TourReviewsSection';
 import ImageGalleryModal from '../components/ImageGalleryModal';
@@ -263,7 +263,15 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
             </TouchableOpacity>
             <TouchableOpacity
               style={styles.floatingIconBtn}
-              onPress={() => Share.share({ message: `${tour.baslik} - Düş Patikası` })}
+              onPress={() => {
+                const shareUrl = tour.share_url || (tour.sef ? `${BASE_URL}/${String(tour.sef).replace(/^\/+/, '')}` : BASE_URL);
+                const metaPart = tour.gunkonaklama ? ` (${tour.gunkonaklama})` : '';
+                Share.share({
+                  title: tour.baslik,
+                  message: `${tour.baslik}${metaPart}\nDüş Patikası Turizm ile inceleyin:\n${shareUrl}`,
+                  url: shareUrl,
+                }).catch(() => {});
+              }}
             >
               <Ionicons name="share-outline" size={20} color={COLORS.text} />
             </TouchableOpacity>
