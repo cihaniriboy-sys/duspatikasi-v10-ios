@@ -161,6 +161,7 @@ export default function App() {
   const handleSelectCategory = (cat) => {
     setSelectedCat(cat);
     setSearchQuery('');
+    setFilterTrigger(0);
     setActiveTourId(null);
     setBookingTour(null);
     setTab('tours');
@@ -169,6 +170,7 @@ export default function App() {
   const handleSearch = (q) => {
     setSelectedCat(null);
     setSearchQuery(q);
+    setFilterTrigger(0);
     setActiveTourId(null);
     setBookingTour(null);
     setTab('tours');
@@ -350,6 +352,7 @@ export default function App() {
             initialCategory={selectedCat}
             initialQuery={searchQuery}
             filterTrigger={filterTrigger}
+            onFilterHandled={() => setFilterTrigger(0)}
             onSelectTour={handleSelectTour}
             onBack={() => setTab(user?.isGuide ? 'guide_home' : 'home')}
           />
@@ -460,13 +463,14 @@ export default function App() {
                 if (item.key === 'tours') {
                   setSelectedCat(null);
                   setSearchQuery('');
+                  setFilterTrigger(0);
                 }
                 setTab(item.key);
               }}
             >
               <Ionicons
                 name={active ? item.iconActive : item.icon}
-                size={22}
+                size={21}
                 color={active ? COLORS.primary : COLORS.textMuted}
               />
               <Text style={[styles.tabLabel, active && styles.tabLabelActive]}>
@@ -488,11 +492,11 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.card,
     borderTopWidth: 1,
     borderTopColor: COLORS.border,
-    paddingVertical: 10,
-    paddingBottom: 14,
+    paddingTop: 7,
+    paddingBottom: 9,
   },
   tabItem: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  tabLabel: { fontSize: 12.5, fontWeight: '600', color: COLORS.textMuted },
+  tabLabel: { fontSize: 11, fontWeight: '600', color: COLORS.textMuted, marginTop: 2 },
   tabLabelActive: { color: COLORS.primary, fontWeight: '800' },
   tabDot: {
     width: 18,
