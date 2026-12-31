@@ -42,22 +42,55 @@ export default function GuideHomeScreen({
   const [notifLoading, setNotifLoading] = useState(false);
   const [unreadNotif, setUnreadNotif] = useState(0);
   const notifDragY = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    if (notifOpen) {
+      notifDragY.setValue(0);
+    }
+  }, [notifOpen, notifDragY]);
+
+  const closeNotifSheet = () => {
+    Animated.timing(notifDragY, { toValue: 800, duration: 180, useNativeDriver: true }).start(() => {
+      setNotifOpen(false);
+    });
+  };
+
   const notifPan = useRef(
     PanResponder.create({
-      onStartShouldSetPanResponder: () => false,
-      onMoveShouldSetPanResponder: (_, gs) => gs.dy > 8 && Math.abs(gs.dy) > Math.abs(gs.dx),
+      onStartShouldSetPanResponder: () => true,
+      onMoveShouldSetPanResponder: (_, gs) => gs.dy > 4 && Math.abs(gs.dy) > Math.abs(gs.dx),
       onPanResponderMove: (_, gs) => {
         if (gs.dy > 0) notifDragY.setValue(gs.dy);
       },
       onPanResponderRelease: (_, gs) => {
-        if (gs.dy > 70 || gs.vy > 0.6) {
-          Animated.timing(notifDragY, { toValue: 400, duration: 160, useNativeDriver: true }).start(() => {
-            setNotifOpen(false);
-            notifDragY.setValue(0);
-          });
+        if (gs.dy > 80 || gs.vy > 0.55) {
+          closeNotifSheet();
         } else {
-          Animated.spring(notifDragY, { toValue: 0, useNativeDriver: true }).start();
+          Animated.spring(notifDragY, { toValue: 0, useNativeDriver: true, bounciness: 6 }).start();
         }
+      },
+      onPanResponderTerminate: () => {
+        Animated.spring(notifDragY, { toValue: 0, useNativeDriver: true }).start();
+      },
+    })
+  ).current;
+
+  const notifSheetPan = useRef(
+    PanResponder.create({
+      onStartShouldSetPanResponder: () => false,
+      onMoveShouldSetPanResponder: (_, gs) => gs.dy > 12 && Math.abs(gs.dy) > Math.abs(gs.dx) * 1.2,
+      onPanResponderMove: (_, gs) => {
+        if (gs.dy > 0) notifDragY.setValue(gs.dy);
+      },
+      onPanResponderRelease: (_, gs) => {
+        if (gs.dy > 90 || gs.vy > 0.6) {
+          closeNotifSheet();
+        } else {
+          Animated.spring(notifDragY, { toValue: 0, useNativeDriver: true, bounciness: 6 }).start();
+        }
+      },
+      onPanResponderTerminate: () => {
+        Animated.spring(notifDragY, { toValue: 0, useNativeDriver: true }).start();
       },
     })
   ).current;
@@ -513,18 +546,21 @@ export default function GuideHomeScreen({
       <Modal
         visible={notifOpen}
         transparent
-        animationType="slide"
+        animationType="none"
         statusBarTranslucent
-        onRequestClose={() => setNotifOpen(false)}
+        onRequestClose={closeNotifSheet}
       >
         <View style={styles.notifSheetBackdrop}>
-          <Pressable style={StyleSheet.absoluteFill} onPress={() => setNotifOpen(false)} />
-          <Animated.View style={[styles.notifSheetCard, { transform: [{ translateY: notifDragY }] }]}>
-            <View {...notifPan.panHandlers}>
+          <Pressable style={StyleSheet.absoluteFill} onPress={closeNotifSheet} />
+          <Animated.View
+            style={[styles.notifSheetCard, { transform: [{ translateY: notifDragY }] }]}
+            {...notifSheetPan.panHandlers}
+          >
+            <View {...notifPan.panHandlers} style={{ paddingTop: 4 }}>
               <View style={styles.notifHandle} />
               <View style={styles.notifHeader}>
                 <Text style={styles.notifTitle}>Bildirimler</Text>
-                <TouchableOpacity style={styles.notifCloseBtn} onPress={() => setNotifOpen(false)}>
+                <TouchableOpacity style={styles.notifCloseBtn} onPress={closeNotifSheet}>
                   <Ionicons name="close" size={18} color="#141518" />
                 </TouchableOpacity>
               </View>
