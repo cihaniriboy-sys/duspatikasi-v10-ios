@@ -497,7 +497,6 @@ export default function RoomChatSheet({
           ) : null}
         </View>
       </Modal>
-      </KeyboardAvoidingView>
     </View>
   );
 }
