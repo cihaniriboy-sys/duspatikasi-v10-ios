@@ -237,24 +237,6 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
         </TouchableOpacity>
       </View>
 
-      {/* Hero Sliders (Şimdilik Gizli) */}
-      {false && data.sliders?.length > 0 && (
-        <ScrollView
-          horizontal
-          pagingEnabled
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.sliderRow}
-        >
-          {data.sliders.map((s) => (
-            <View key={s.id} style={styles.sliderCard}>
-              {s.resim ? (
-                <ShimmerImage source={{ uri: s.resim }} style={styles.sliderImg} />
-              ) : null}
-            </View>
-          ))}
-        </ScrollView>
-      )}
-
       {/* Categories / Öne Çıkan Rotalar (Yuvarlak Flat Tasarım) */}
       {isOffline && (
         <View style={{ marginHorizontal: 16, marginTop: 8, marginBottom: 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, backgroundColor: isDark ? 'rgba(245,158,11,0.14)' : '#FFFBEB', borderWidth: 1, borderColor: '#FDE68A', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 9 }}>
@@ -379,6 +361,41 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
           </View>
         </View>
       ))}
+      {/* Mobil Slider Alanı (En Altta, Turlardan Sonra) */}
+      {data.sliders?.length > 0 && (
+        <View style={{ marginTop: 18 }}>
+          <ScrollView
+            horizontal
+            pagingEnabled
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.sliderRow}
+          >
+            {data.sliders.map((s) => (
+              <TouchableOpacity
+                key={s.id}
+                style={[styles.sliderCard, { borderWidth: 1, borderColor: colors.border }]}
+                activeOpacity={s.link ? 0.85 : 1}
+                onPress={() => {
+                  if (s.link && /^https?:\/\//i.test(s.link)) {
+                    Linking.openURL(s.link).catch(() => {});
+                  }
+                }}
+              >
+                {s.resim ? (
+                  <ShimmerImage source={{ uri: s.resim }} style={styles.sliderImg} />
+                ) : null}
+                {(s.baslik || s.aciklama) ? (
+                  <View style={styles.sliderOverlay}>
+                    {!!s.baslik && <Text style={styles.sliderTitle} numberOfLines={1}>{s.baslik}</Text>}
+                    {!!s.aciklama && <Text style={{ color: 'rgba(255,255,255,0.85)', fontSize: 12, marginTop: 2 }} numberOfLines={1}>{s.aciklama}</Text>}
+                  </View>
+                ) : null}
+              </TouchableOpacity>
+            ))}
+          </ScrollView>
+        </View>
+      )}
+
       <View style={{ height: 28 }} />
     </ScrollView>
   );
