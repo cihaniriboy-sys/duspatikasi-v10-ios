@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   View,
   Text,
@@ -8,10 +8,12 @@ import {
   StyleSheet,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS } from '../theme';
+import { COLORS, useTheme } from '../theme';
 import { api } from '../api';
 
 export default function TourReviewsSection({ tourId, reviews = [], user }) {
+  const { isDark, colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors, isDark), [colors, isDark]);
   const defaultName = user
     ? (`${user.ad || ''} ${user.soyad || ''}`.trim() || user.adsoyad || user.name || '')
     : '';
@@ -145,7 +147,7 @@ export default function TourReviewsSection({ tourId, reviews = [], user }) {
         value={adsoyad}
         onChangeText={setAdsoyad}
         placeholder="Adınız Soyadınız"
-        placeholderTextColor="#94A3B8"
+        placeholderTextColor={colors.textMuted}
       />
 
       <Text style={styles.label}>
@@ -156,7 +158,7 @@ export default function TourReviewsSection({ tourId, reviews = [], user }) {
         value={email}
         onChangeText={setEmail}
         placeholder="ornek@eposta.com"
-        placeholderTextColor="#94A3B8"
+        placeholderTextColor={colors.textMuted}
         keyboardType="email-address"
         autoCapitalize="none"
       />
@@ -188,7 +190,7 @@ export default function TourReviewsSection({ tourId, reviews = [], user }) {
         value={baslik}
         onChangeText={setBaslik}
         placeholder="Yorumunuz için kısa bir başlık"
-        placeholderTextColor="#94A3B8"
+        placeholderTextColor={colors.textMuted}
       />
 
       <Text style={styles.label}>
@@ -199,7 +201,7 @@ export default function TourReviewsSection({ tourId, reviews = [], user }) {
         value={yorum}
         onChangeText={setYorum}
         placeholder="Tur hakkındaki deneyiminizi paylaşın (en az 15 karakter)..."
-        placeholderTextColor="#94A3B8"
+        placeholderTextColor={colors.textMuted}
         multiline
         textAlignVertical="top"
       />
@@ -233,33 +235,33 @@ export default function TourReviewsSection({ tourId, reviews = [], user }) {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors, isDark) => StyleSheet.create({
   card: {
     marginHorizontal: 16,
     marginTop: 14,
     marginBottom: 24,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: colors.border,
     padding: 16,
   },
   title: {
     fontSize: 17,
     fontWeight: '800',
-    color: '#0F172A',
+    color: colors.text,
     marginBottom: 12,
   },
   emptyText: {
     fontSize: 13,
-    color: '#64748B',
+    color: colors.textMuted,
     marginBottom: 16,
   },
   reviewBox: {
-    backgroundColor: '#F8FAFC',
+    backgroundColor: colors.surface,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: colors.border,
     padding: 12,
   },
   reviewHeader: {
@@ -271,7 +273,7 @@ const styles = StyleSheet.create({
   reviewAuthor: {
     fontSize: 13.5,
     fontWeight: '700',
-    color: '#0F172A',
+    color: colors.text,
   },
   starRow: {
     flexDirection: 'row',
@@ -280,20 +282,20 @@ const styles = StyleSheet.create({
   reviewHeading: {
     fontSize: 13,
     fontWeight: '600',
-    color: '#334155',
+    color: colors.text,
     marginBottom: 3,
   },
   reviewBody: {
     fontSize: 13,
-    color: '#475569',
+    color: colors.textMuted,
     lineHeight: 19,
   },
   replyBox: {
     marginTop: 8,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: colors.border,
     borderLeftWidth: 3,
     borderLeftColor: '#C8102E',
     paddingHorizontal: 10,
@@ -307,24 +309,24 @@ const styles = StyleSheet.create({
   },
   replyBody: {
     fontSize: 12.5,
-    color: '#334155',
+    color: colors.text,
     lineHeight: 18,
   },
   reviewDate: {
     marginTop: 6,
     fontSize: 11,
-    color: '#94A3B8',
+    color: colors.textMuted,
   },
   formTitle: {
     fontSize: 15,
     fontWeight: '700',
-    color: '#0F172A',
+    color: colors.text,
     marginBottom: 10,
   },
   label: {
     fontSize: 12.5,
     fontWeight: '600',
-    color: '#334155',
+    color: colors.textMuted,
     marginBottom: 5,
     marginTop: 8,
   },
@@ -332,14 +334,14 @@ const styles = StyleSheet.create({
     color: '#DC2626',
   },
   input: {
-    backgroundColor: '#F8FAFC',
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: colors.border,
     borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 10,
     fontSize: 13.5,
-    color: '#0F172A',
+    color: colors.text,
   },
   textArea: {
     minHeight: 90,
@@ -357,8 +359,8 @@ const styles = StyleSheet.create({
     paddingVertical: 7,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#CBD5E1',
-    backgroundColor: '#F8FAFC',
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
   },
   ratingChipActive: {
     backgroundColor: COLORS.primary,
@@ -367,7 +369,7 @@ const styles = StyleSheet.create({
   ratingChipText: {
     fontSize: 12.5,
     fontWeight: '700',
-    color: '#334155',
+    color: colors.text,
   },
   ratingChipTextActive: {
     color: '#FFFFFF',

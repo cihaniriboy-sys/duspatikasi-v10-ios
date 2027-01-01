@@ -1171,7 +1171,7 @@ const createStyles = (colors, isDark) => StyleSheet.create({
     paddingTop: 10,
     borderTopWidth: 1,
     borderTopColor: colors.border,
-    backgroundColor: '#FAFAFA',
+    backgroundColor: colors.surface,
   },
   hotelPill: {
     paddingHorizontal: 12,
