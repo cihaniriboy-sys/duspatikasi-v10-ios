@@ -9,6 +9,7 @@ if (Platform.OS === 'web') {
 }
 import { Ionicons } from '@expo/vector-icons';
 import * as Device from 'expo-device';
+import Constants from 'expo-constants';
 import { COLORS, ThemeProvider, useTheme } from './src/theme';
 import { api } from './src/api';
 import { getStoredItem, setStoredItem, removeStoredItems } from './src/storage';
@@ -150,6 +151,26 @@ function AppContent() {
       }
     }
   }, [user?.token, user?.isGuide]);
+
+  useEffect(() => {
+    const verCmp = (a, b) => {
+      const pa = String(a || '0').split('.').map((n) => parseInt(n, 10) || 0);
+      const pb = String(b || '0').split('.').map((n) => parseInt(n, 10) || 0);
+      for (let i = 0; i < 3; i++) {
+        if ((pa[i] || 0) < (pb[i] || 0)) return -1;
+        if ((pa[i] || 0) > (pb[i] || 0)) return 1;
+      }
+      return 0;
+    };
+    const curVer = Constants?.expoConfig?.version || Constants?.manifest?.version || '1.0.0';
+    api.appVersion().then((res) => {
+      if (!res?.ok) return;
+      const latest = res.latest_version || res.min_version || '1.0.0';
+      if (verCmp(curVer, latest) < 0) {
+        Alert.alert('Güncelleme Mevcut', res.message || `Yeni sürüm (v${latest}) yayınlandı.`);
+      }
+    }).catch(() => {});
+  }, []);
 
   const setUser = (u) => {
     setUserState(u);

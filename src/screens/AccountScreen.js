@@ -48,6 +48,7 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
   const [contractModal, setContractModal] = useState(null); // 'kullanim' | 'kvkk' | 'ticari' | null
   const [contracts, setContracts] = useState({ kullanim: '', kvkk: '', ticari_ileti: '', sirket_unvani: 'Düş Patikası Turizm' });
   const [supportModal, setSupportModal] = useState({ open: false, mode: 'support' });
+  const [reqModal, setReqModal] = useState({ open: false, rez: null, tip: 'degisiklik', mesaj: '', sending: false });
   const [contractScrolled, setContractScrolled] = useState(false);
   const [guideDash, setGuideDash] = useState(null);
   const [guideMicMode, setGuideMicMode] = useState('continuous');
@@ -1704,16 +1705,27 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
 
                           <View style={{ height: 1, backgroundColor: colors.surface }} />
 
-                          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
                             <View>
                               <Text style={{ fontSize: 11, color: colors.textMuted }}>Toplam Tutar</Text>
                               <Text style={{ fontSize: 15.5, fontWeight: '800', color: COLORS.primary }}>
                                 {r.toplamtutar} {r.para_amblem || 'TRY'}
                               </Text>
                             </View>
-                            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8 }}>
-                              <Text style={{ fontSize: 12.5, fontWeight: '700', color: colors.text }}>Detaylar</Text>
-                              <Ionicons name="chevron-forward" size={14} color={colors.text} />
+                            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                              {Number(r.durum) !== 2 && (
+                                <TouchableOpacity
+                                  activeOpacity={0.8}
+                                  onPress={() => setReqModal({ open: true, rez: r, tip: 'degisiklik', mesaj: '', sending: false })}
+                                  style={{ backgroundColor: isDark ? 'rgba(225,29,72,0.14)' : '#FFF1F2', borderWidth: 1, borderColor: isDark ? 'rgba(225,29,72,0.35)' : '#FECDD3', borderRadius: 10, paddingHorizontal: 10, paddingVertical: 8 }}
+                                >
+                                  <Text style={{ fontSize: 12, fontWeight: '700', color: COLORS.primary }}>İptal / Değişiklik</Text>
+                                </TouchableOpacity>
+                              )}
+                              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8 }}>
+                                <Text style={{ fontSize: 12.5, fontWeight: '700', color: colors.text }}>Detaylar</Text>
+                                <Ionicons name="chevron-forward" size={14} color={colors.text} />
+                              </View>
                             </View>
                           </View>
                         </TouchableOpacity>
@@ -2203,6 +2215,83 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
             )}
           </ScrollView>
           )}
+          <Modal visible={reqModal.open} transparent animationType="fade" onRequestClose={() => setReqModal((p) => ({ ...p, open: false }))}>
+            <View style={{ flex: 1, backgroundColor: 'rgba(15,23,42,0.55)', justifyContent: 'center', padding: 20 }}>
+              <View style={{ backgroundColor: colors.card, borderRadius: 16, borderWidth: 1, borderColor: colors.border, padding: 18, gap: 12 }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <Text style={{ fontSize: 16, fontWeight: '800', color: colors.text }}>İptal / Değişiklik Talebi</Text>
+                  <TouchableOpacity onPress={() => setReqModal((p) => ({ ...p, open: false }))}>
+                    <Ionicons name="close" size={22} color={colors.text} />
+                  </TouchableOpacity>
+                </View>
+                <Text style={{ fontSize: 12.5, color: colors.textMuted }}>
+                  #{reqModal.rez?.reservation_code} · {reqModal.rez?.tur_adi || 'Tur'}
+                </Text>
+                <View style={{ flexDirection: 'row', gap: 8 }}>
+                  {[
+                    { k: 'degisiklik', l: 'Değişiklik Talebi' },
+                    { k: 'iptal', l: 'İptal Talebi' },
+                  ].map((opt) => {
+                    const act = reqModal.tip === opt.k;
+                    return (
+                      <TouchableOpacity
+                        key={opt.k}
+                        onPress={() => setReqModal((p) => ({ ...p, tip: opt.k }))}
+                        style={{
+                          flex: 1,
+                          paddingVertical: 9,
+                          borderRadius: 10,
+                          alignItems: 'center',
+                          backgroundColor: act ? COLORS.primary : colors.surface,
+                          borderWidth: 1,
+                          borderColor: act ? COLORS.primary : colors.border,
+                        }}
+                      >
+                        <Text style={{ fontSize: 12.5, fontWeight: '700', color: act ? '#FFFFFF' : colors.text }}>{opt.l}</Text>
+                      </TouchableOpacity>
+                    );
+                  })}
+                </View>
+                <TextInput
+                  style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 10, padding: 12, minHeight: 84, fontSize: 13.5, color: colors.text, textAlignVertical: 'top' }}
+                  placeholder="Talep detayınızı yazabilirsiniz (opsiyonel)..."
+                  placeholderTextColor={colors.textMuted}
+                  multiline
+                  value={reqModal.mesaj}
+                  onChangeText={(t) => setReqModal((p) => ({ ...p, mesaj: t }))}
+                />
+                <TouchableOpacity
+                  disabled={reqModal.sending}
+                  style={{ backgroundColor: COLORS.primary, borderRadius: 10, height: 44, alignItems: 'center', justifyContent: 'center', opacity: reqModal.sending ? 0.65 : 1 }}
+                  onPress={async () => {
+                    if (!reqModal.rez || reqModal.sending) return;
+                    setReqModal((p) => ({ ...p, sending: true }));
+                    try {
+                      const res = await api.reservationRequest(user?.token || user?.hash || '', {
+                        reservation_code: reqModal.rez.reservation_code,
+                        tur_adi: reqModal.rez.tur_adi || '',
+                        tur_tarihi: reqModal.rez.tur_tarihi || '',
+                        talep_tipi: reqModal.tip,
+                        mesaj: reqModal.mesaj,
+                      });
+                      if (res?.ok) {
+                        setReqModal({ open: false, rez: null, tip: 'degisiklik', mesaj: '', sending: false });
+                        Alert.alert('Talep Alındı', res.message || 'Talebiniz ekibimize iletildi.');
+                      } else {
+                        Alert.alert('Hata', res?.error || 'Talep gönderilemedi.');
+                        setReqModal((p) => ({ ...p, sending: false }));
+                      }
+                    } catch {
+                      Alert.alert('Hata', 'Sunucuya bağlanılamadı.');
+                      setReqModal((p) => ({ ...p, sending: false }));
+                    }
+                  }}
+                >
+                  {reqModal.sending ? <ActivityIndicator size="small" color="#FFFFFF" /> : <Text style={{ color: '#FFFFFF', fontSize: 14, fontWeight: '700' }}>Talebi Gönder →</Text>}
+                </TouchableOpacity>
+              </View>
+            </View>
+          </Modal>
         </View>
       );
     }

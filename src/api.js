@@ -133,6 +133,13 @@ export const api = {
     request(`/api/guide/room-status?code=${encodeURIComponent(code)}`, {
       headers: token ? { Authorization: `Bearer ${token}` } : {},
     }),
+  appVersion: () => request('/api/app-version'),
+  reservationRequest: (token, payload) =>
+    request('/api/member/reservation-request', {
+      method: 'POST',
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+      body: JSON.stringify(payload),
+    }),
   nearbyRooms: (token = '') =>
     request('/api/guide/nearby-rooms', {
       headers: token ? { Authorization: `Bearer ${token}` } : {},
