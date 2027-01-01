@@ -350,6 +350,40 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
               </View>
             ) : null}
           </View>
+          {!isGuideView && (
+            <TouchableOpacity
+              activeOpacity={0.85}
+              onPress={async () => {
+                let phone = '902129750875';
+                try {
+                  const p = await api.pages();
+                  const raw = String(p?.contact?.whatsapp || p?.contact?.telefon || '').replace(/\D/g, '');
+                  if (raw.length >= 10) phone = raw.startsWith('90') ? raw : (raw.startsWith('0') ? '9' + raw : '90' + raw);
+                } catch {}
+                const dateNote = activeDate?.baslangic_tarihi ? ` (${activeDate.baslangic_tarihi})` : '';
+                const msg = encodeURIComponent(`Merhaba, "${tour.baslik}"${dateNote} turu hakkında bilgi almak istiyorum.`);
+                Linking.openURL(`https://wa.me/${phone}?text=${msg}`).catch(() => {});
+              }}
+              style={{
+                marginTop: 10,
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 7,
+                paddingVertical: 9,
+                paddingHorizontal: 14,
+                borderRadius: 10,
+                backgroundColor: isDark ? 'rgba(22,163,74,0.16)' : '#ECFDF5',
+                borderWidth: 1,
+                borderColor: isDark ? 'rgba(34,197,94,0.35)' : '#A7F3D0',
+              }}
+            >
+              <Ionicons name="logo-whatsapp" size={16} color="#16A34A" />
+              <Text style={{ fontSize: 13, fontWeight: '700', color: isDark ? '#4ADE80' : '#15803D' }}>
+                Bu Tur Hakkında WhatsApp'tan Sor
+              </Text>
+            </TouchableOpacity>
+          )}
         </View>
 
         {/* Web-style Underline Tab Bar */}
@@ -445,44 +479,65 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
                         </Text>
                       </View>
 
-                      <View style={styles.dateHeaderMidRow}>
-                        <View style={styles.availBadge}>
-                          <Ionicons name="checkmark" size={12} color="#059669" />
-                          <Text style={styles.availText}>Müsait</Text>
-                        </View>
-                        <View style={{ alignItems: 'flex-end' }}>
-                          <Text style={styles.kisiBasiLabel}>Kişi Başı</Text>
-                          <Text style={styles.dateAccPrice}>
-                            {baseP.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {tour.parabirim}
-                          </Text>
-                        </View>
-                      </View>
+                      {(() => {
+                        const isClosed = d?.doluluk !== undefined && d?.doluluk !== null && Number(d.doluluk) === 0;
+                        return (
+                          <>
+                            <View style={styles.dateHeaderMidRow}>
+                              <View
+                                style={[
+                                  styles.availBadge,
+                                  isClosed && { backgroundColor: isDark ? 'rgba(220,38,38,0.18)' : '#FEF2F2' },
+                                ]}
+                              >
+                                <Ionicons
+                                  name={isClosed ? 'close-circle-outline' : 'checkmark'}
+                                  size={12}
+                                  color={isClosed ? '#DC2626' : '#059669'}
+                                />
+                                <Text style={[styles.availText, isClosed && { color: '#DC2626' }]}>
+                                  {isClosed ? 'Tükendi / Kapalı' : 'Müsait'}
+                                </Text>
+                              </View>
+                              <View style={{ alignItems: 'flex-end' }}>
+                                <Text style={styles.kisiBasiLabel}>Kişi Başı</Text>
+                                <Text style={styles.dateAccPrice}>
+                                  {baseP.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {tour.parabirim}
+                                </Text>
+                              </View>
+                            </View>
 
-                      {!isGuideView && (
-                        <TouchableOpacity
-                          style={styles.rezMiniBtn}
-                          onPress={() => {
-                            if (isOfflineCache) {
-                              Alert.alert('İnternet Bağlantısı Gerekli', 'Rezervasyon işlemi için internet bağlantısı gereklidir.');
-                              return;
-                            }
-                            setSelectedDateIdx(idx);
-                            setSelectedHotelIdx(0);
-                            onBook?.({
-                              ...tour,
-                              fiyat: baseP || unitPrice,
-                              selectedDate: d?.baslangic_tarihi || '',
-                              selectedHotel: dHotel?.otel_adi || '',
-                              selectedHotelId: dHotel?.id || 0,
-                              adults: totalAdults,
-                              rooms: roomList.length,
-                              totalPrice: totalAdults === 1 ? singleP : baseP * totalAdults,
-                            });
-                          }}
-                        >
-                          <Text style={styles.rezMiniBtnText}>Rezervasyon →</Text>
-                        </TouchableOpacity>
-                      )}
+                            {!isGuideView && (
+                              <TouchableOpacity
+                                style={[styles.rezMiniBtn, isClosed && { backgroundColor: '#94A3B8' }]}
+                                disabled={isClosed}
+                                onPress={() => {
+                                  if (isOfflineCache) {
+                                    Alert.alert('İnternet Bağlantısı Gerekli', 'Rezervasyon işlemi için internet bağlantısı gereklidir.');
+                                    return;
+                                  }
+                                  setSelectedDateIdx(idx);
+                                  setSelectedHotelIdx(0);
+                                  onBook?.({
+                                    ...tour,
+                                    fiyat: baseP || unitPrice,
+                                    selectedDate: d?.baslangic_tarihi || '',
+                                    selectedHotel: dHotel?.otel_adi || '',
+                                    selectedHotelId: dHotel?.id || 0,
+                                    adults: totalAdults,
+                                    rooms: roomList.length,
+                                    totalPrice: totalAdults === 1 ? singleP : baseP * totalAdults,
+                                  });
+                                }}
+                              >
+                                <Text style={styles.rezMiniBtnText}>
+                                  {isClosed ? 'Tükendi / Kapalı' : 'Rezervasyon →'}
+                                </Text>
+                              </TouchableOpacity>
+                            )}
+                          </>
+                        );
+                      })()}
                     </TouchableOpacity>
 
                     {expanded && (
@@ -816,28 +871,36 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
                     : 'Fiyat Alınız'}
                 </Text>
               </View>
-              <TouchableOpacity
-                style={styles.bookBtn}
-                onPress={() => {
-                  if (isOfflineCache) {
-                    Alert.alert('İnternet Bağlantısı Gerekli', 'Rezervasyon işlemi için internet bağlantısı gereklidir.');
-                    return;
-                  }
-                  onBook &&
-                  onBook({
-                    ...tour,
-                    fiyat: unitPrice,
-                    selectedDate: activeDate?.baslangic_tarihi || '',
-                    selectedHotel: activeHotel?.otel_adi || '',
-                    selectedHotelId: activeHotel?.id || 0,
-                    adults: totalAdults,
-                    rooms: roomList.length,
-                    totalPrice,
-                  });
-                }}
-              >
-                <Text style={styles.bookBtnText}>Rezervasyon Yap →</Text>
-              </TouchableOpacity>
+              {(() => {
+                const isClosedActive = activeDate?.doluluk !== undefined && activeDate?.doluluk !== null && Number(activeDate.doluluk) === 0;
+                return (
+                  <TouchableOpacity
+                    style={[styles.bookBtn, isClosedActive && { backgroundColor: '#94A3B8' }]}
+                    disabled={isClosedActive}
+                    onPress={() => {
+                      if (isOfflineCache) {
+                        Alert.alert('İnternet Bağlantısı Gerekli', 'Rezervasyon işlemi için internet bağlantısı gereklidir.');
+                        return;
+                      }
+                      onBook &&
+                      onBook({
+                        ...tour,
+                        fiyat: unitPrice,
+                        selectedDate: activeDate?.baslangic_tarihi || '',
+                        selectedHotel: activeHotel?.otel_adi || '',
+                        selectedHotelId: activeHotel?.id || 0,
+                        adults: totalAdults,
+                        rooms: roomList.length,
+                        totalPrice,
+                      });
+                    }}
+                  >
+                    <Text style={styles.bookBtnText}>
+                      {isClosedActive ? 'Tükendi / Kapalı' : 'Rezervasyon Yap →'}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })()}
             </>
           )}
         </View>

@@ -20,15 +20,28 @@ async function request(path, options = {}) {
   if (options.method && options.method !== 'GET') {
     headers['Content-Type'] = 'application/json';
   }
-  const res = await fetch(`${BASE_URL}${path}`, {
-    ...options,
-    headers,
-  });
-  const raw = await res.text();
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timeoutMs = options.timeoutMs || 15000;
+  const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
   try {
-    return JSON.parse(raw);
-  } catch {
-    return { ok: false, error: `Sunucu yanıtı okunamadı (${res.status})` };
+    const res = await fetch(`${BASE_URL}${path}`, {
+      ...options,
+      headers,
+      ...(controller ? { signal: controller.signal } : {}),
+    });
+    const raw = await res.text();
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return { ok: false, error: `Sunucu yanıtı okunamadı (${res.status})` };
+    }
+  } catch (err) {
+    if (err && err.name === 'AbortError') {
+      return { ok: false, error: 'Bağlantı zaman aşımına uğradı. Lütfen tekrar deneyin.' };
+    }
+    throw err;
+  } finally {
+    if (timer) clearTimeout(timer);
   }
 }
 
