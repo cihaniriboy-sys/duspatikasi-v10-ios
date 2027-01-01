@@ -102,11 +102,11 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
           list = res.methods;
         } else if (res?.ok && res.payment_methods) {
           const pm = res.payment_methods;
-          if (pm.iyzico?.aktif == 1 || pm.paytr?.aktif == 1 || pm.vakifbank?.aktif == 1) {
+          if (pm.iyzico?.aktif == 1 || pm.paytr?.aktif == 1 || pm.vakifbank?.aktif == 1 || pm.garanti?.aktif == 1) {
             list.push({
               key: 'kredi_karti',
               label: 'Kredi Kartı ile Ödeme',
-              desc: pm.vakifbank?.aciklama || 'Güvenli 3D Secure ödeme ekranına yönlendirileceksiniz.',
+              desc: 'Güvenli 3D Secure ödeme ekranına yönlendirileceksiniz.',
             });
           }
           if (pm.beni_arayin === undefined || pm.beni_arayin?.aktif === undefined || pm.beni_arayin?.aktif == 1) {
