@@ -1,8 +1,9 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   View,
   Text,
   ScrollView,
+  Animated,
   Image,
   TouchableOpacity,
   TextInput,
@@ -23,6 +24,9 @@ import { getStoredItem, setStoredItem } from '../storage';
 import ShimmerImage from '../components/ShimmerImage';
 
 const { width } = Dimensions.get('window');
+const SLIDE_W = Math.round(width * 0.84);
+const SLIDE_GAP = 12;
+const SNAP_INTERVAL = SLIDE_W + SLIDE_GAP;
 
 export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, onOpenAccount, onOpenFilter }) {
   const { isDark, colors } = useTheme();
@@ -35,6 +39,8 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
   const [menuOpen, setMenuOpen] = useState(false);
   const [expandedCatId, setExpandedCatId] = useState(null);
   const [wpNumber, setWpNumber] = useState('');
+  const sliderScrollX = useRef(new Animated.Value(0)).current;
+  const [activeSlideIdx, setActiveSlideIdx] = useState(0);
 
   const loadHome = async (isRefresh = false) => {
     if (isRefresh) setRefreshing(true);
@@ -364,35 +370,86 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
       {/* Mobil Slider Alanı (En Altta, Turlardan Sonra) */}
       {data.sliders?.length > 0 && (
         <View style={{ marginTop: 18 }}>
-          <ScrollView
+          <Animated.ScrollView
             horizontal
-            pagingEnabled
             showsHorizontalScrollIndicator={false}
+            snapToInterval={SNAP_INTERVAL}
+            decelerationRate="fast"
+            snapToAlignment="start"
             contentContainerStyle={styles.sliderRow}
+            scrollEventThrottle={16}
+            onScroll={Animated.event(
+              [{ nativeEvent: { contentOffset: { x: sliderScrollX } } }],
+              {
+                useNativeDriver: true,
+                listener: (e) => {
+                  const x = e.nativeEvent.contentOffset.x || 0;
+                  const idx = Math.max(0, Math.min(data.sliders.length - 1, Math.round(x / SNAP_INTERVAL)));
+                  setActiveSlideIdx(idx);
+                },
+              }
+            )}
           >
-            {data.sliders.map((s) => (
-              <TouchableOpacity
-                key={s.id}
-                style={[styles.sliderCard, { borderWidth: 1, borderColor: colors.border }]}
-                activeOpacity={s.link ? 0.85 : 1}
-                onPress={() => {
-                  if (s.link && /^https?:\/\//i.test(s.link)) {
-                    Linking.openURL(s.link).catch(() => {});
-                  }
-                }}
-              >
-                {s.resim ? (
-                  <ShimmerImage source={{ uri: s.resim }} style={styles.sliderImg} />
-                ) : null}
-                {(s.baslik || s.aciklama) ? (
-                  <View style={styles.sliderOverlay}>
-                    {!!s.baslik && <Text style={styles.sliderTitle} numberOfLines={1}>{s.baslik}</Text>}
-                    {!!s.aciklama && <Text style={{ color: 'rgba(255,255,255,0.85)', fontSize: 12, marginTop: 2 }} numberOfLines={1}>{s.aciklama}</Text>}
-                  </View>
-                ) : null}
-              </TouchableOpacity>
-            ))}
-          </ScrollView>
+            {data.sliders.map((s, index) => {
+              const inputRange = [
+                (index - 1) * SNAP_INTERVAL,
+                index * SNAP_INTERVAL,
+                (index + 1) * SNAP_INTERVAL,
+              ];
+              const scale = sliderScrollX.interpolate({
+                inputRange,
+                outputRange: [0.93, 1, 0.93],
+                extrapolate: 'clamp',
+              });
+              const opacity = sliderScrollX.interpolate({
+                inputRange,
+                outputRange: [0.82, 1, 0.82],
+                extrapolate: 'clamp',
+              });
+              return (
+                <Animated.View
+                  key={s.id}
+                  style={{
+                    width: SLIDE_W,
+                    marginRight: index === data.sliders.length - 1 ? 0 : SLIDE_GAP,
+                    transform: [{ scale }],
+                    opacity,
+                  }}
+                >
+                  <TouchableOpacity
+                    style={[styles.sliderCard, { borderWidth: 1, borderColor: colors.border }]}
+                    activeOpacity={s.link ? 0.88 : 1}
+                    onPress={() => {
+                      if (s.link && /^https?:\/\//i.test(s.link)) {
+                        Linking.openURL(s.link).catch(() => {});
+                      }
+                    }}
+                  >
+                    {s.resim ? (
+                      <ShimmerImage source={{ uri: s.resim }} style={styles.sliderImg} />
+                    ) : null}
+                  </TouchableOpacity>
+                </Animated.View>
+              );
+            })}
+          </Animated.ScrollView>
+
+          {data.sliders.length > 1 && (
+            <View style={styles.sliderDotsRow}>
+              {data.sliders.map((s, idx) => {
+                const active = idx === activeSlideIdx;
+                return (
+                  <View
+                    key={s.id || idx}
+                    style={[
+                      styles.sliderDot,
+                      active && styles.sliderDotActive,
+                    ]}
+                  />
+                );
+              })}
+            </View>
+          )}
         </View>
       )}
 
@@ -517,25 +574,32 @@ const createStyles = (colors, isDark) => StyleSheet.create({
   drawerSubWrap: { backgroundColor: colors.surface, paddingLeft: 12, borderRadius: 10, marginBottom: 4 },
   drawerSubItem: { paddingVertical: 10, paddingHorizontal: 8, borderBottomWidth: 1, borderBottomColor: colors.border },
   drawerSubText: { fontSize: 13, color: colors.textMuted, fontWeight: '500' },
-  sliderRow: { paddingHorizontal: 16, gap: 12, marginBottom: 6 },
+  sliderRow: { paddingHorizontal: 16, paddingVertical: 4 },
   sliderCard: {
-    width: width - 32,
+    width: '100%',
     aspectRatio: 18 / 9,
     borderRadius: 16,
     overflow: 'hidden',
     backgroundColor: colors.card,
-    marginRight: 12,
   },
   sliderImg: { width: '100%', height: '100%', resizeMode: 'cover' },
-  sliderOverlay: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    padding: 12,
-    backgroundColor: 'rgba(15, 23, 42, 0.58)',
+  sliderDotsRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 6,
+    marginTop: 10,
   },
-  sliderTitle: { color: '#FFF', fontSize: 14.5, fontWeight: '700' },
+  sliderDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: isDark ? 'rgba(148,163,184,0.45)' : '#CBD5E1',
+  },
+  sliderDotActive: {
+    width: 18,
+    backgroundColor: COLORS.primary,
+  },
   secHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
