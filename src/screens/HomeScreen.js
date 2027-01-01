@@ -302,74 +302,9 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
         ))}
       </ScrollView>
 
-      {/* Category Tour Sections */}
-      {data.sections?.map((sec) => (
-        <View key={sec.category_id} style={{ marginTop: 10 }}>
-          <View style={styles.secHeader}>
-            <Text style={[styles.sectionTitle, { color: colors.text }]}>{sec.title}</Text>
-            <TouchableOpacity onPress={() => onSelectCategory && onSelectCategory({ id: sec.category_id, baslik: sec.title })}>
-              <Text style={styles.seeAll}>Tümü →</Text>
-            </TouchableOpacity>
-          </View>
-          <View style={styles.tourList}>
-            {sec.tours?.map((t) => (
-              <TouchableOpacity
-                key={t.id}
-                style={[styles.tourCard, SHADOWS.card, { backgroundColor: colors.card, borderColor: colors.border }]}
-                activeOpacity={0.9}
-                onPress={() => onSelectTour && onSelectTour(t)}
-              >
-                <View style={styles.tourImgWrap}>
-                  {t.resim ? (
-                    <ShimmerImage source={{ uri: t.resim }} style={styles.tourImg} />
-                  ) : (
-                    <View style={[styles.tourImg, { backgroundColor: COLORS.border }]} />
-                  )}
-                  {t.gunkonaklama ? (
-                    <View style={styles.imgDurationPill}>
-                      <Text style={styles.imgDurationText} numberOfLines={1}>{t.gunkonaklama}</Text>
-                    </View>
-                  ) : null}
-                </View>
-
-                <View style={styles.tourBody}>
-                  {t.kampanya ? (
-                    <View style={styles.badgeRow}>
-                      <View style={styles.kampanyaBadge}>
-                        <Text style={styles.kampanyaText}>{t.kampanya}</Text>
-                      </View>
-                    </View>
-                  ) : null}
-
-                  <Text style={[styles.tourTitle, { color: colors.text }]} numberOfLines={2}>{t.baslik}</Text>
-
-                  {(t.cikislar || t.ulasim) ? (
-                    <View style={styles.metaRow}>
-                      <Ionicons name="location" size={12} color={COLORS.primary} />
-                      <Text style={styles.tourMeta} numberOfLines={1}>
-                        {[t.cikislar, t.ulasim].filter(Boolean).join(' • ')}
-                      </Text>
-                    </View>
-                  ) : null}
-
-                  <TourDatePills dates={t.tarihler} />
-
-                  <Text style={styles.tourPrice}>
-                    {Number(t.grup_talebi) === 1
-                      ? 'Özel Grup Talebi'
-                      : t.fiyat > 0
-                      ? `${Number(t.fiyat).toLocaleString('tr-TR')} ${t.parabirim}`
-                      : 'Fiyat Alınız'}
-                  </Text>
-                </View>
-              </TouchableOpacity>
-            ))}
-          </View>
-        </View>
-      ))}
-      {/* Mobil Slider Alanı (En Altta, Turlardan Sonra) */}
+      {/* Mobil Slider Alanı (Öne Çıkan Rotalar'dan Sonra, Turlardan Önce) */}
       {data.sliders?.length > 0 && (
-        <View style={{ marginTop: 18 }}>
+        <View style={{ marginTop: 12, marginBottom: 4 }}>
           <Animated.ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -453,6 +388,72 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
           )}
         </View>
       )}
+
+      {/* Category Tour Sections */}
+      {data.sections?.map((sec) => (
+        <View key={sec.category_id} style={{ marginTop: 10 }}>
+          <View style={styles.secHeader}>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>{sec.title}</Text>
+            <TouchableOpacity onPress={() => onSelectCategory && onSelectCategory({ id: sec.category_id, baslik: sec.title })}>
+              <Text style={styles.seeAll}>Tümü →</Text>
+            </TouchableOpacity>
+          </View>
+          <View style={styles.tourList}>
+            {sec.tours?.map((t) => (
+              <TouchableOpacity
+                key={t.id}
+                style={[styles.tourCard, SHADOWS.card, { backgroundColor: colors.card, borderColor: colors.border }]}
+                activeOpacity={0.9}
+                onPress={() => onSelectTour && onSelectTour(t)}
+              >
+                <View style={styles.tourImgWrap}>
+                  {t.resim ? (
+                    <ShimmerImage source={{ uri: t.resim }} style={styles.tourImg} />
+                  ) : (
+                    <View style={[styles.tourImg, { backgroundColor: COLORS.border }]} />
+                  )}
+                  {t.gunkonaklama ? (
+                    <View style={styles.imgDurationPill}>
+                      <Text style={styles.imgDurationText} numberOfLines={1}>{t.gunkonaklama}</Text>
+                    </View>
+                  ) : null}
+                </View>
+
+                <View style={styles.tourBody}>
+                  {t.kampanya ? (
+                    <View style={styles.badgeRow}>
+                      <View style={styles.kampanyaBadge}>
+                        <Text style={styles.kampanyaText}>{t.kampanya}</Text>
+                      </View>
+                    </View>
+                  ) : null}
+
+                  <Text style={[styles.tourTitle, { color: colors.text }]} numberOfLines={2}>{t.baslik}</Text>
+
+                  {(t.cikislar || t.ulasim) ? (
+                    <View style={styles.metaRow}>
+                      <Ionicons name="location" size={12} color={COLORS.primary} />
+                      <Text style={styles.tourMeta} numberOfLines={1}>
+                        {[t.cikislar, t.ulasim].filter(Boolean).join(' • ')}
+                      </Text>
+                    </View>
+                  ) : null}
+
+                  <TourDatePills dates={t.tarihler} />
+
+                  <Text style={styles.tourPrice}>
+                    {Number(t.grup_talebi) === 1
+                      ? 'Özel Grup Talebi'
+                      : t.fiyat > 0
+                      ? `${Number(t.fiyat).toLocaleString('tr-TR')} ${t.parabirim}`
+                      : 'Fiyat Alınız'}
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            ))}
+          </View>
+        </View>
+      ))}
 
       <View style={{ height: 28 }} />
     </ScrollView>
