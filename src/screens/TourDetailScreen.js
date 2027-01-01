@@ -69,7 +69,7 @@ function renderFormattedText(raw, limit = 0, textColor = COLORS.text) {
 export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, onBook }) {
   const isGuideView = Boolean(user?.isGuide);
   const [loading, setLoading] = useState(true);
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const styles = useMemo(() => createStyles(colors, isDark), [colors, isDark]);
   const [activeSlideIdx, setActiveSlideIdx] = useState(0);
   const [galleryOpen, setGalleryOpen] = useState(false);

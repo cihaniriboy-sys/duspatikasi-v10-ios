@@ -35,7 +35,7 @@ export default function GuideHomeScreen({
   onOpenSessions,
   onOpenProfile,
 }) {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const styles = useMemo(() => createStyles(colors, isDark), [colors, isDark]);
   const [isOnline, setIsOnline] = useState(true);
   const [refreshing, setRefreshing] = useState(false);

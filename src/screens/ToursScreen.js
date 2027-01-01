@@ -23,7 +23,7 @@ import { getStoredItem, setStoredItem } from '../storage';
 import ShimmerImage from '../components/ShimmerImage';
 
 export default function ToursScreen({ initialCategory, initialQuery, filterTrigger = 0, onFilterHandled, onSelectTour, onBack }) {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const styles = useMemo(() => createStyles(colors, isDark), [colors, isDark]);
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
