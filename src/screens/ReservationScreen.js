@@ -166,6 +166,7 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
   const [contractScrolledToEnd, setContractScrolledToEnd] = useState(false);
   const [turAccepted, setTurAccepted] = useState(false);
   const [kvkkDocAccepted, setKvkkDocAccepted] = useState(false);
+  const contractScrollRef = useRef(null);
   const [contractsData, setContractsData] = useState({ paket_tur: '', kvkk: '' });
   const [guests, setGuests] = useState([]);
   const [submitting, setSubmitting] = useState(false);
@@ -1743,6 +1744,7 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                   </TouchableOpacity>
                 </View>
                 <ScrollView
+                  ref={contractScrollRef}
                   style={{ maxHeight: 360 }}
                   scrollEventThrottle={16}
                   onContentSizeChange={(_w, h) => {
@@ -1776,12 +1778,25 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                     onPress={() => {
                       if (contractType === 'tur') {
                         setTurAccepted(true);
-                        if (kvkkDocAccepted) setKvkkAccepted(true);
+                        if (!kvkkDocAccepted) {
+                          setContractScrolledToEnd(false);
+                          setContractType('kvkk');
+                          contractScrollRef.current?.scrollTo({ y: 0, animated: false });
+                          return;
+                        }
+                        setKvkkAccepted(true);
+                        setKvkkModalOpen(false);
                       } else {
                         setKvkkDocAccepted(true);
-                        if (turAccepted) setKvkkAccepted(true);
+                        if (!turAccepted) {
+                          setContractScrolledToEnd(false);
+                          setContractType('tur');
+                          contractScrollRef.current?.scrollTo({ y: 0, animated: false });
+                          return;
+                        }
+                        setKvkkAccepted(true);
+                        setKvkkModalOpen(false);
                       }
-                      setKvkkModalOpen(false);
                     }}
                   >
                     <Text style={[{ color: '#FFFFFF', fontSize: 12 }, FONTS.bold]}>
