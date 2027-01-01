@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState , useMemo } from 'react';
 import {
   View,
   Text,
@@ -43,7 +43,7 @@ function stripHtml(html) {
     .trim();
 }
 
-function renderFormattedText(raw, limit = 0) {
+function renderFormattedText(raw, limit = 0, textColor = COLORS.text) {
   const clean = stripHtml(raw);
   if (!clean) return null;
   const text = limit > 0 && clean.length > limit ? `${clean.slice(0, limit)}...` : clean;
@@ -56,8 +56,8 @@ function renderFormattedText(raw, limit = 0) {
         key={idx}
         style={
           isHeading
-            ? { fontFamily: 'PlusJakartaSans_700Bold', fontSize: 13.5, fontWeight: '700', color: COLORS.text, marginTop: idx === 0 ? 0 : 10, marginBottom: 2 }
-            : { fontFamily: 'PlusJakartaSans_400Regular', fontSize: 13.5, color: COLORS.text, lineHeight: 20, marginBottom: 4 }
+            ? { fontFamily: 'PlusJakartaSans_700Bold', fontSize: 13.5, fontWeight: '700', color: textColor, marginTop: idx === 0 ? 0 : 10, marginBottom: 2 }
+            : { fontFamily: 'PlusJakartaSans_400Regular', fontSize: 13.5, color: textColor, lineHeight: 20, marginBottom: 4 }
         }
       >
         {line}
@@ -70,6 +70,7 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
   const isGuideView = Boolean(user?.isGuide);
   const [loading, setLoading] = useState(true);
   const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors, isDark), [colors, isDark]);
   const [activeSlideIdx, setActiveSlideIdx] = useState(0);
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [tour, setTour] = useState(null);
@@ -702,7 +703,7 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
               const prog = stripHtml(tour.program) || 'Tur programı bilgisi yakında eklenecektir.';
               return (
                 <>
-                  {renderFormattedText(tour.program, showFullProgram ? 0 : 420) || (
+                  {renderFormattedText(tour.program, showFullProgram ? 0 : 420, colors.text) || (
                     <Text style={styles.bodyText}>Tur programı bilgisi yakında eklenecektir.</Text>
                   )}
                   {prog.length > 420 && (
@@ -724,7 +725,7 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
         {activeTab === 'ulasim' && (
           <View style={styles.tabPanelCard}>
             {stripHtml(tour.ulasim_bilgisi) ? (
-              renderFormattedText(tour.ulasim_bilgisi)
+              renderFormattedText(tour.ulasim_bilgisi, 0, colors.text)
             ) : (
               <View style={{ gap: 10 }}>
                 <Text style={styles.bodyText}>Ulaşım Tipi: {tour.ulasim || 'Uçaklı'}</Text>
@@ -737,7 +738,7 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
 
         {activeTab === 'notlar' && (
           <View style={styles.tabPanelCard}>
-            {renderFormattedText(tour.notlar) || (
+            {renderFormattedText(tour.notlar, 0, colors.text) || (
               <Text style={styles.bodyText}>Özel not bulunmamaktadır.</Text>
             )}
           </View>
@@ -843,10 +844,10 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
   );
 }
 
-const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#FFFFFF' },
+const createStyles = (colors, isDark) => StyleSheet.create({
+  root: { flex: 1, backgroundColor: colors.card },
   scroll: { flex: 1 },
-  center: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#FFFFFF' },
+  center: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: colors.card },
   backBtnInline: { backgroundColor: COLORS.primary, paddingHorizontal: 18, paddingVertical: 10, borderRadius: 10 },
   galleryWrap: { position: 'relative', height: 245 },
   heroImg: { width, height: 245, resizeMode: 'cover' },
@@ -857,7 +858,7 @@ const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: 19,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     justifyContent: 'center',
     alignItems: 'center',
     shadowColor: '#000',
@@ -877,7 +878,7 @@ const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: 19,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     justifyContent: 'center',
     alignItems: 'center',
     shadowColor: '#000',
@@ -900,93 +901,93 @@ const styles = StyleSheet.create({
   },
   photoCountText: { color: '#FFF', fontSize: 11, fontWeight: '700' },
   infoCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     marginTop: -20,
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     padding: 18,
     paddingTop: 20,
     borderBottomWidth: 1,
-    borderBottomColor: '#F1F5F9',
+    borderBottomColor: colors.border,
   },
-  title: { fontSize: 20, fontWeight: '800', color: COLORS.text, marginBottom: 10, lineHeight: 26 },
+  title: { fontSize: 20, fontWeight: '800', color: colors.text, marginBottom: 10, lineHeight: 26 },
   metaPills: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   metaPill: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: colors.border,
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: 8,
   },
-  metaPillText: { fontSize: 12, fontWeight: '600', color: COLORS.text },
+  metaPillText: { fontSize: 12, fontWeight: '600', color: colors.text },
   bookingCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     margin: 16,
     padding: 16,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: colors.border,
   },
-  secLabel: { fontSize: 13, fontWeight: '700', color: COLORS.text, marginBottom: 8 },
+  secLabel: { fontSize: 13, fontWeight: '700', color: colors.text, marginBottom: 8 },
   dateChip: {
     borderWidth: 1,
-    borderColor: '#E2E8F0',
-    backgroundColor: '#F8FAFC',
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
     borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 8,
     marginRight: 8,
   },
-  dateChipActive: { borderColor: COLORS.primary, backgroundColor: COLORS.primarySoft },
-  dateChipText: { fontSize: 12.5, fontWeight: '700', color: COLORS.text },
+  dateChipActive: { borderColor: COLORS.primary, backgroundColor: colors.primarySoft },
+  dateChipText: { fontSize: 12.5, fontWeight: '700', color: colors.text },
   dateChipTextActive: { color: COLORS.primary },
-  quotaSub: { fontSize: 10.5, color: COLORS.textMuted, marginTop: 2 },
+  quotaSub: { fontSize: 10.5, color: colors.textMuted, marginTop: 2 },
   hotelRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#E2E8F0',
-    backgroundColor: '#F8FAFC',
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
     borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 10,
   },
-  hotelRowActive: { borderColor: COLORS.primary, backgroundColor: COLORS.primarySoft },
-  hotelName: { flex: 1, fontSize: 13, fontWeight: '600', color: COLORS.text, marginRight: 8 },
+  hotelRowActive: { borderColor: COLORS.primary, backgroundColor: colors.primarySoft },
+  hotelName: { flex: 1, fontSize: 13, fontWeight: '600', color: colors.text, marginRight: 8 },
   hotelPrice: { fontSize: 13.5, fontWeight: '800', color: '#059669' },
   counterGrid: { flexDirection: 'row', gap: 10 },
   counterBox: {
     flex: 1,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: colors.border,
     borderRadius: 12,
     padding: 10,
     alignItems: 'center',
   },
-  counterLabel: { fontSize: 11.5, fontWeight: '600', color: COLORS.textMuted, marginBottom: 6 },
+  counterLabel: { fontSize: 11.5, fontWeight: '600', color: colors.textMuted, marginBottom: 6 },
   counterBtns: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   cBtn: {
     width: 28,
     height: 28,
     borderRadius: 14,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: colors.border,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  cBtnText: { fontSize: 16, fontWeight: '700', color: COLORS.text },
-  cVal: { fontSize: 15, fontWeight: '800', color: COLORS.text },
+  cBtnText: { fontSize: 16, fontWeight: '700', color: colors.text },
+  cVal: { fontSize: 15, fontWeight: '800', color: colors.text },
   tabBarScroll: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     borderBottomWidth: 1,
-    borderBottomColor: '#E2E8F0',
+    borderBottomColor: colors.border,
     marginTop: 8,
   },
   tabBarContent: { paddingHorizontal: 16, gap: 22 },
@@ -996,15 +997,15 @@ const styles = StyleSheet.create({
     borderBottomColor: 'transparent',
   },
   tabBarItemActive: { borderBottomColor: COLORS.primary },
-  tabBarText: { fontSize: 13.5, fontWeight: '600', color: COLORS.textMuted },
+  tabBarText: { fontSize: 13.5, fontWeight: '600', color: colors.textMuted },
   tabBarTextActive: { color: COLORS.primary, fontWeight: '700' },
   tabPanelCard: {
     margin: 16,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     borderRadius: 14,
     padding: 16,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: colors.border,
   },
   roomHeaderRow: {
     flexDirection: 'row',
@@ -1013,7 +1014,7 @@ const styles = StyleSheet.create({
     paddingTop: 10,
     paddingBottom: 4,
     borderBottomWidth: 1,
-    borderBottomColor: '#F1F5F9',
+    borderBottomColor: colors.border,
   },
   roomHeaderTitle: { fontSize: 13, fontWeight: '800', color: COLORS.primary },
   removeRoomText: { fontSize: 12, fontWeight: '700', color: '#DC2626' },
@@ -1021,21 +1022,21 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: colors.border,
     borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 10,
     marginBottom: 10,
   },
-  selectedDateText: { fontSize: 13, fontWeight: '700', color: COLORS.text, flex: 1 },
+  selectedDateText: { fontSize: 13, fontWeight: '700', color: colors.text, flex: 1 },
   guestRowsWrap: {
     borderWidth: 1,
-    borderColor: '#F1F5F9',
+    borderColor: colors.border,
     borderRadius: 12,
     paddingHorizontal: 12,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
   },
   guestRow: {
     flexDirection: 'row',
@@ -1043,10 +1044,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#F1F5F9',
+    borderBottomColor: colors.border,
   },
-  guestLabel: { fontSize: 13.5, fontWeight: '700', color: COLORS.text },
-  guestSub: { fontSize: 11.5, color: COLORS.textMuted, marginTop: 2 },
+  guestLabel: { fontSize: 13.5, fontWeight: '700', color: colors.text },
+  guestSub: { fontSize: 11.5, color: colors.textMuted, marginTop: 2 },
   addRoomBtnSolid: {
     marginTop: 12,
     backgroundColor: COLORS.primary,
@@ -1072,10 +1073,10 @@ const styles = StyleSheet.create({
   addRoomBtnText: { fontSize: 13, fontWeight: '700', color: COLORS.primary },
   accordionWrap: { paddingHorizontal: 16, paddingBottom: 24, gap: 10 },
   accCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: colors.border,
     overflow: 'hidden',
   },
   accHeader: {
@@ -1085,18 +1086,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 14,
   },
-  accTitle: { fontSize: 14, fontWeight: '700', color: COLORS.text },
-  accBody: { paddingHorizontal: 14, paddingBottom: 14, borderTopWidth: 1, borderTopColor: '#F1F5F9', paddingTop: 10 },
-  bodyText: { fontFamily: 'PlusJakartaSans_400Regular', fontSize: 13.5, color: COLORS.text, lineHeight: 20 },
+  accTitle: { fontSize: 14, fontWeight: '700', color: colors.text },
+  accBody: { paddingHorizontal: 14, paddingBottom: 14, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 10 },
+  bodyText: { fontFamily: 'PlusJakartaSans_400Regular', fontSize: 13.5, color: colors.text, lineHeight: 20 },
   readMoreBtn: { marginTop: 10, alignSelf: 'flex-start' },
   readMoreText: { fontSize: 13, fontWeight: '700', color: COLORS.primary },
   sectionWrap: { paddingHorizontal: 16, marginTop: 14, marginBottom: 14 },
-  sectionHeading: { fontSize: 15, fontWeight: '800', color: COLORS.text, marginBottom: 10 },
+  sectionHeading: { fontSize: 15, fontWeight: '800', color: colors.text, marginBottom: 10 },
   dateAccCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: colors.border,
     overflow: 'hidden',
   },
   dateAccCardActive: {
@@ -1120,16 +1121,16 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
-    backgroundColor: '#FFFFFF',
+    borderColor: colors.border,
+    backgroundColor: colors.card,
   },
-  hotelTagText: { fontSize: 12, fontWeight: '600', color: COLORS.text },
+  hotelTagText: { fontSize: 12, fontWeight: '600', color: colors.text },
   dateHeaderMidRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  kisiBasiLabel: { fontSize: 11, color: COLORS.textMuted },
+  kisiBasiLabel: { fontSize: 11, color: colors.textMuted },
   rezMiniBtn: {
     alignSelf: 'flex-start',
     backgroundColor: COLORS.primary,
@@ -1142,17 +1143,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: colors.border,
     borderRadius: 10,
     paddingHorizontal: 10,
     paddingVertical: 8,
     marginBottom: 10,
   },
-  konaklamaInfoText: { fontSize: 12, color: COLORS.textMuted, flex: 1 },
-  dateAccTitle: { fontSize: 14, fontWeight: '700', color: COLORS.text },
-  dateAccSub: { fontSize: 12, color: COLORS.textMuted, marginTop: 3 },
+  konaklamaInfoText: { fontSize: 12, color: colors.textMuted, flex: 1 },
+  dateAccTitle: { fontSize: 14, fontWeight: '700', color: colors.text },
+  dateAccSub: { fontSize: 12, color: colors.textMuted, marginTop: 3 },
   availBadge: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -1163,25 +1164,25 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   availText: { fontSize: 11.5, fontWeight: '700', color: '#059669' },
-  dateAccPrice: { fontSize: 15, fontWeight: '800', color: COLORS.text },
+  dateAccPrice: { fontSize: 15, fontWeight: '800', color: colors.text },
   dateAccBody: {
     paddingHorizontal: 14,
     paddingBottom: 14,
     paddingTop: 10,
     borderTopWidth: 1,
-    borderTopColor: '#F1F5F9',
+    borderTopColor: colors.border,
     backgroundColor: '#FAFAFA',
   },
   hotelPill: {
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 16,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: colors.border,
   },
   hotelPillActive: { borderColor: COLORS.primary, backgroundColor: '#FFF5F6' },
-  hotelPillText: { fontSize: 12, fontWeight: '600', color: COLORS.text },
+  hotelPillText: { fontSize: 12, fontWeight: '600', color: colors.text },
   roomPriceGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -1189,10 +1190,10 @@ const styles = StyleSheet.create({
   },
   roomPriceBox: {
     width: '48.5%',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: colors.border,
     padding: 10,
     alignItems: 'center',
     justifyContent: 'center',
@@ -1201,8 +1202,8 @@ const styles = StyleSheet.create({
     borderColor: '#FDA4AF',
     backgroundColor: '#FFF5F6',
   },
-  roomPriceLabel: { fontSize: 11, color: COLORS.textMuted, textAlign: 'center', marginBottom: 4 },
-  roomPriceVal: { fontSize: 14, fontWeight: '800', color: COLORS.text, textAlign: 'center' },
+  roomPriceLabel: { fontSize: 11, color: colors.textMuted, textAlign: 'center', marginBottom: 4 },
+  roomPriceVal: { fontSize: 14, fontWeight: '800', color: colors.text, textAlign: 'center' },
   popularBadge: {
     marginTop: 6,
     backgroundColor: COLORS.primary,
@@ -1215,13 +1216,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     paddingHorizontal: 18,
     paddingVertical: 12,
     borderTopWidth: 1,
-    borderTopColor: '#E2E8F0',
+    borderTopColor: colors.border,
   },
-  priceLabel: { fontSize: 11.5, color: COLORS.textMuted },
+  priceLabel: { fontSize: 11.5, color: colors.textMuted },
   priceVal: { fontSize: 19, fontWeight: '800', color: '#059669' },
   bookBtn: {
     backgroundColor: COLORS.primary,

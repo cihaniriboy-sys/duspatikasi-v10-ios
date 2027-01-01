@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useCallback, useRef , useMemo } from 'react';
 import {
   View,
   Text,
@@ -36,6 +36,7 @@ export default function GuideHomeScreen({
   onOpenProfile,
 }) {
   const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors, isDark), [colors, isDark]);
   const [isOnline, setIsOnline] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [dashLoading, setDashLoading] = useState(true);
@@ -713,10 +714,10 @@ export default function GuideHomeScreen({
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors, isDark) => StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
   },
   topBar: {
     height: 54,
@@ -724,9 +725,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 14,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     borderBottomWidth: 1,
-    borderBottomColor: '#E8ECF1',
+    borderBottomColor: colors.border,
   },
   headerActionBtn: {
     width: 38,
@@ -738,7 +739,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#141518',
+    color: colors.text,
     letterSpacing: -0.2,
   },
   notifDot: {
@@ -766,7 +767,7 @@ const styles = StyleSheet.create({
   greetingTitle: {
     fontSize: 22,
     fontWeight: '800',
-    color: '#141518',
+    color: colors.text,
     letterSpacing: -0.4,
     marginBottom: 4,
   },
@@ -776,9 +777,9 @@ const styles = StyleSheet.create({
     color: '#5B6270',
   },
   statusStrip: {
-    backgroundColor: '#F7F8FA',
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: '#E8ECF1',
+    borderColor: colors.border,
     borderRadius: 14,
     paddingVertical: 12,
     paddingHorizontal: 14,
@@ -794,7 +795,7 @@ const styles = StyleSheet.create({
   statusLabel: {
     fontSize: 12.5,
     fontWeight: '700',
-    color: '#141518',
+    color: colors.text,
     marginBottom: 2,
   },
   statusNote: {
@@ -868,7 +869,7 @@ const styles = StyleSheet.create({
   activeResumeTitle: {
     fontSize: 13.5,
     fontWeight: '700',
-    color: '#141518',
+    color: colors.text,
   },
   activeResumeBtn: {
     backgroundColor: '#15804E',
@@ -893,21 +894,21 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 14.5,
     fontWeight: '700',
-    color: '#141518',
+    color: colors.text,
   },
   sectionDateHint: {
     fontSize: 12.5,
     fontWeight: '500',
-    color: '#64748B',
+    color: colors.textMuted,
   },
   tourList: {
     gap: 12,
   },
   tourRowCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#E8ECF1',
+    borderColor: colors.border,
     overflow: 'hidden',
   },
   cardHeaderStrip: {
@@ -917,7 +918,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 9,
     borderBottomWidth: 1,
-    borderColor: '#F1F5F9',
+    borderColor: colors.border,
   },
   cardHeaderLeft: {
     flexDirection: 'row',
@@ -938,15 +939,15 @@ const styles = StyleSheet.create({
   groupMutedText: {
     fontSize: 12,
     fontWeight: '500',
-    color: '#64748B',
+    color: colors.textMuted,
   },
   codeBadge: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: colors.border,
     paddingVertical: 3,
     paddingHorizontal: 8,
     borderRadius: 7,
@@ -954,7 +955,7 @@ const styles = StyleSheet.create({
   codeBadgeText: {
     fontSize: 11,
     fontWeight: '700',
-    color: '#1E293B',
+    color: colors.text,
   },
   tourCardTop: {
     flexDirection: 'row',
@@ -967,7 +968,7 @@ const styles = StyleSheet.create({
     width: 64,
     height: 64,
     borderRadius: 10,
-    backgroundColor: '#F1F5F9',
+    backgroundColor: colors.surface,
   },
   tourRowBody: {
     flex: 1,
@@ -976,7 +977,7 @@ const styles = StyleSheet.create({
   tourRowTitle: {
     fontSize: 14.5,
     fontWeight: '800',
-    color: '#141518',
+    color: colors.text,
     lineHeight: 19,
   },
   tourRowMeta: {
@@ -987,14 +988,14 @@ const styles = StyleSheet.create({
   tourRowMetaText: {
     fontSize: 12,
     fontWeight: '500',
-    color: '#64748B',
+    color: colors.textMuted,
   },
   tourCardFooter: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
     borderTopWidth: 1,
-    borderColor: '#F1F5F9',
+    borderColor: colors.border,
     paddingHorizontal: 14,
     paddingVertical: 10,
     backgroundColor: '#FAFBFC',
@@ -1003,9 +1004,9 @@ const styles = StyleSheet.create({
     flex: 0.9,
     height: 36,
     borderRadius: 9,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: colors.border,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -1014,7 +1015,7 @@ const styles = StyleSheet.create({
   detailFlatBtnText: {
     fontSize: 12.5,
     fontWeight: '700',
-    color: '#141518',
+    color: colors.text,
   },
   broadcastCtaBtn: {
     flex: 1.2,
@@ -1053,7 +1054,7 @@ const styles = StyleSheet.create({
     flex: 1,
     height: 52,
     borderRadius: 14,
-    backgroundColor: '#F1F5F9',
+    backgroundColor: colors.surface,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -1063,7 +1064,7 @@ const styles = StyleSheet.create({
   flatBtnText: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#141518',
+    color: colors.text,
   },
   flatBtnBrand: {
     backgroundColor: '#FDECEF',
@@ -1077,7 +1078,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   modalSheet: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     borderTopLeftRadius: 22,
     borderTopRightRadius: 22,
     padding: 20,
@@ -1086,7 +1087,7 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: 17,
     fontWeight: '800',
-    color: '#141518',
+    color: colors.text,
     marginBottom: 4,
   },
   modalSub: {
@@ -1095,7 +1096,7 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   modalList: {
-    backgroundColor: '#F7F8FA',
+    backgroundColor: colors.surface,
     borderRadius: 14,
     paddingHorizontal: 14,
     marginBottom: 16,
@@ -1103,12 +1104,12 @@ const styles = StyleSheet.create({
   modalRow: {
     paddingVertical: 11,
     borderBottomWidth: 1,
-    borderBottomColor: '#E8ECF1',
+    borderBottomColor: colors.border,
   },
   modalRowLabel: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#141518',
+    color: colors.text,
     marginBottom: 2,
   },
   modalRowVal: {
@@ -1118,14 +1119,14 @@ const styles = StyleSheet.create({
   modalCloseBtn: {
     height: 46,
     borderRadius: 13,
-    backgroundColor: '#F1F5F9',
+    backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },
   modalCloseText: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#141518',
+    color: colors.text,
   },
   notifSheetBackdrop: {
     flex: 1,
@@ -1133,7 +1134,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   notifSheetCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     paddingTop: 10,
@@ -1156,14 +1157,14 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingBottom: 12,
     borderBottomWidth: 1,
-    borderColor: '#F1F5F9',
+    borderColor: colors.border,
   },
-  notifTitle: { fontSize: 16.5, fontWeight: '800', color: '#141518' },
+  notifTitle: { fontSize: 16.5, fontWeight: '800', color: colors.text },
   notifCloseBtn: {
     width: 32,
     height: 32,
     borderRadius: 10,
-    backgroundColor: '#F1F5F9',
+    backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -1173,19 +1174,19 @@ const styles = StyleSheet.create({
     gap: 11,
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderColor: '#F1F5F9',
+    borderColor: colors.border,
   },
   notifItemIcon: {
     width: 34,
     height: 34,
     borderRadius: 10,
-    backgroundColor: '#F1F5F9',
+    backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 2,
   },
-  notifItemTitle: { fontSize: 13.5, fontWeight: '700', color: '#141518' },
-  notifItemMsg: { fontSize: 12.5, color: '#475569', lineHeight: 18, marginTop: 2 },
+  notifItemTitle: { fontSize: 13.5, fontWeight: '700', color: colors.text },
+  notifItemMsg: { fontSize: 12.5, color: colors.textMuted, lineHeight: 18, marginTop: 2 },
   notifItemDate: { fontSize: 11, color: '#94A3B8', marginTop: 4 },
   notifUnreadDot: {
     width: 8,

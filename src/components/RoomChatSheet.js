@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect , useMemo } from 'react';
 import {
   View,
   Text,
@@ -18,7 +18,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Audio } from 'expo-av';
-import { COLORS } from '../theme';
+import { COLORS , useTheme } from '../theme';
 import { startVoiceRecording, stopAndUploadVoiceRecording } from '../utils/chatAudioHelper';
 
 function formatTime(ts) {
@@ -52,6 +52,8 @@ export default function RoomChatSheet({
   participantCount = 0,
   showQuickReplies = true,
 }) {
+  const { isDark, colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors, isDark), [colors, isDark]);
   const [draft, setDraft] = useState('');
   const [cooldownUntil, setCooldownUntil] = useState(0);
   const [previewImg, setPreviewImg] = useState(null);
@@ -274,7 +276,7 @@ export default function RoomChatSheet({
   if (!visible) return null;
 
   return (
-    <View style={[StyleSheet.absoluteFill, { zIndex: 999, backgroundColor: '#FFFFFF' }]}>
+    <View style={[StyleSheet.absoluteFill, { zIndex: 999, backgroundColor: colors.bg }]}>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={styles.fullRoot}
@@ -503,10 +505,10 @@ export default function RoomChatSheet({
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors, isDark) => StyleSheet.create({
   fullRoot: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     paddingTop: Platform.OS === 'android' ? 12 : 50,
     paddingHorizontal: 16,
     paddingBottom: Platform.OS === 'ios' ? 24 : 12,
@@ -517,7 +519,7 @@ const styles = StyleSheet.create({
     gap: 10,
     paddingBottom: 12,
     borderBottomWidth: 1,
-    borderColor: '#F1F5F9',
+    borderColor: colors.border,
   },
   locBtn: {
     width: 42,
@@ -541,9 +543,9 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.2)',
   },
   mapBtnOther: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: colors.border,
   },
   mapBtnText: {
     fontSize: 12,
@@ -597,14 +599,14 @@ const styles = StyleSheet.create({
     color: COLORS.primary,
   },
   quickChip: {
-    backgroundColor: '#F1F5F9',
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: colors.border,
     borderRadius: 999,
     paddingHorizontal: 12,
     paddingVertical: 6,
   },
-  quickChipText: { fontSize: 12, fontWeight: '700', color: '#141518' },
+  quickChipText: { fontSize: 12, fontWeight: '700', color: colors.text },
   voicePill: {
     marginTop: 6,
     flexDirection: 'row',
@@ -615,8 +617,8 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   voicePillMine: { backgroundColor: 'rgba(255,255,255,0.2)' },
-  voicePillOther: { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E2E8F0' },
-  voicePillText: { fontSize: 12.5, fontWeight: '700', color: '#141518' },
+  voicePillOther: { backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border },
+  voicePillText: { fontSize: 12.5, fontWeight: '700', color: colors.text },
   recordingBar: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -631,7 +633,7 @@ const styles = StyleSheet.create({
   recDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: '#DC2626' },
   recText: { flex: 1, fontSize: 13, fontWeight: '700', color: '#991B1B' },
   recCancelBtn: { paddingHorizontal: 10, paddingVertical: 6 },
-  recCancelText: { fontSize: 12.5, fontWeight: '700', color: '#64748B' },
+  recCancelText: { fontSize: 12.5, fontWeight: '700', color: colors.textMuted },
   recSendBtn: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -645,11 +647,11 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#141518',
+    color: colors.text,
   },
   sub: {
     fontSize: 11.5,
-    color: '#64748B',
+    color: colors.textMuted,
     marginTop: 1,
   },
   lockPill: {
@@ -677,7 +679,7 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 10,
-    backgroundColor: '#F1F5F9',
+    backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -698,7 +700,7 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: '#F1F5F9',
+    backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 10,
@@ -706,12 +708,12 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#141518',
+    color: colors.text,
     marginBottom: 4,
   },
   emptySub: {
     fontSize: 12.5,
-    color: '#64748B',
+    color: colors.textMuted,
     textAlign: 'center',
     lineHeight: 18,
   },
@@ -743,8 +745,8 @@ const styles = StyleSheet.create({
     borderBottomLeftRadius: 4,
   },
   bubbleOther: {
-    backgroundColor: '#F1F5F9',
-    borderColor: '#E8ECF1',
+    backgroundColor: colors.surface,
+    borderColor: colors.border,
     borderBottomLeftRadius: 4,
   },
   senderRow: {
@@ -756,7 +758,7 @@ const styles = StyleSheet.create({
   senderName: {
     fontSize: 11.5,
     fontWeight: '700',
-    color: '#334155',
+    color: colors.text,
     flexShrink: 1,
   },
   guideBadge: {
@@ -772,7 +774,7 @@ const styles = StyleSheet.create({
   },
   msgText: {
     fontSize: 13.5,
-    color: '#141518',
+    color: colors.text,
     lineHeight: 19,
   },
   msgTextMine: {
@@ -780,7 +782,7 @@ const styles = StyleSheet.create({
   },
   timeText: {
     fontSize: 10,
-    color: '#64748B',
+    color: colors.textMuted,
     alignSelf: 'flex-end',
     marginTop: 3,
   },
@@ -793,18 +795,18 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingTop: 10,
     borderTopWidth: 1,
-    borderColor: '#F1F5F9',
+    borderColor: colors.border,
   },
   input: {
     flex: 1,
     height: 42,
     borderRadius: 12,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: colors.border,
     paddingHorizontal: 14,
     fontSize: 13.5,
-    color: '#141518',
+    color: colors.text,
   },
   sendBtn: {
     width: 42,
