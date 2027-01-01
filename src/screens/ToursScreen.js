@@ -16,13 +16,14 @@ import {
   StyleSheet,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, SHADOWS } from '../theme';
+import { COLORS, SHADOWS, useTheme } from '../theme';
 import TourDatePills from '../components/TourDatePills';
 import { api } from '../api';
 import { getStoredItem, setStoredItem } from '../storage';
 import ShimmerImage from '../components/ShimmerImage';
 
 export default function ToursScreen({ initialCategory, initialQuery, filterTrigger = 0, onFilterHandled, onSelectTour, onBack }) {
+  const { colors } = useTheme();
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [hasMore, setHasMore] = useState(true);
@@ -217,22 +218,22 @@ export default function ToursScreen({ initialCategory, initialQuery, filterTrigg
   }, [initialCategory, initialQuery]);
 
   return (
-    <View style={styles.container}>
-      <View style={styles.topBar}>
+    <View style={[styles.container, { backgroundColor: colors.bg }]}>
+      <View style={[styles.topBar, { backgroundColor: colors.card, borderBottomColor: colors.border }]}>
         <View style={styles.headerRow}>
           {onBack ? (
             <TouchableOpacity onPress={onBack} style={{ padding: 4, marginRight: 6 }}>
-              <Ionicons name="arrow-back" size={22} color={COLORS.text} />
+              <Ionicons name="arrow-back" size={22} color={colors.text} />
             </TouchableOpacity>
           ) : null}
-          <Text style={styles.title} numberOfLines={1}>
+          <Text style={[styles.title, { color: colors.text }]} numberOfLines={1}>
             {initialCategory ? initialCategory.baslik : 'Tüm Turlar'}
           </Text>
         </View>
-        <View style={styles.searchWrap}>
-          <Ionicons name="search-outline" size={18} color={COLORS.textMuted} style={{ marginLeft: 10 }} />
+        <View style={[styles.searchWrap, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+          <Ionicons name="search-outline" size={18} color={colors.textMuted} style={{ marginLeft: 10 }} />
           <TextInput
-            style={styles.input}
+            style={[styles.input, { color: colors.text }]}
             placeholder="Tur ara..."
             placeholderTextColor={COLORS.textMuted}
             value={q}
@@ -289,7 +290,7 @@ export default function ToursScreen({ initialCategory, initialQuery, filterTrigg
           }
           renderItem={({ item }) => (
             <TouchableOpacity
-              style={[styles.card, SHADOWS.card]}
+              style={[styles.card, SHADOWS.card, { backgroundColor: colors.card, borderColor: colors.border }]}
               activeOpacity={0.9}
               onPress={() => onSelectTour && onSelectTour(item)}
             >

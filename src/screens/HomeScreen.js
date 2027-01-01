@@ -12,9 +12,11 @@ import {
   StyleSheet,
   Dimensions,
   Platform,
+  Linking,
+  Alert,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, SHADOWS } from '../theme';
+import { COLORS, SHADOWS, useTheme } from '../theme';
 import TourDatePills from '../components/TourDatePills';
 import { api, LOGO_URL } from '../api';
 import { getStoredItem, setStoredItem } from '../storage';
@@ -23,6 +25,7 @@ import ShimmerImage from '../components/ShimmerImage';
 const { width } = Dimensions.get('window');
 
 export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, onOpenAccount, onOpenFilter }) {
+  const { isDark, colors } = useTheme();
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [data, setData] = useState({ categories: [], sliders: [], sections: [] });
@@ -30,6 +33,7 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
   const [searchText, setSearchText] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
   const [expandedCatId, setExpandedCatId] = useState(null);
+  const [wpNumber, setWpNumber] = useState('');
 
   const loadHome = async (isRefresh = false) => {
     if (isRefresh) setRefreshing(true);
@@ -51,7 +55,38 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
 
   useEffect(() => {
     loadHome(false).finally(() => setLoading(false));
+    api.pages()
+      .then((res) => {
+        if (res?.ok && res.contact) {
+          const raw = res.contact.whatsapp || res.contact.telefon || '';
+          if (raw) setWpNumber(String(raw));
+        }
+      })
+      .catch(() => {});
   }, []);
+
+  const handleOpenWhatsApp = async () => {
+    let raw = wpNumber;
+    if (!raw) {
+      try {
+        const res = await api.pages();
+        raw = res?.contact?.whatsapp || res?.contact?.telefon || '902129750875';
+        setWpNumber(String(raw));
+      } catch {
+        raw = '902129750875';
+      }
+    }
+    let digits = String(raw).replace(/\D/g, '');
+    if (digits.startsWith('0')) digits = '90' + digits.slice(1);
+    else if (digits.length === 10) digits = '90' + digits;
+    if (!digits) {
+      Alert.alert('Bilgi', 'WhatsApp destek numarası bulunamadı.');
+      return;
+    }
+    Linking.openURL(`https://wa.me/${digits}`).catch(() => {
+      Alert.alert('Hata', 'WhatsApp uygulaması açılamadı.');
+    });
+  };
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -64,15 +99,15 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
 
   if (loading) {
     return (
-      <View style={styles.center}>
-        <ActivityIndicator size="large" color={COLORS.primary} />
+      <View style={[styles.center, { backgroundColor: colors.bg }]}>
+        <ActivityIndicator size="large" color={colors.primary} />
       </View>
     );
   }
 
   if (menuOpen) {
     return (
-      <View style={styles.drawerPanel}>
+      <View style={[styles.drawerPanel, { backgroundColor: colors.bg }]}>
         <View style={styles.drawerHeader}>
           <Text style={styles.drawerHeaderTitle}>Kategoriler</Text>
           <TouchableOpacity
@@ -141,36 +176,52 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
 
   return (
     <ScrollView
-      style={styles.container}
+      style={[styles.container, { backgroundColor: colors.bg }]}
       showsVerticalScrollIndicator={false}
       refreshControl={
         <RefreshControl
           refreshing={refreshing}
           onRefresh={() => loadHome(true).finally(() => setRefreshing(false))}
-          colors={[COLORS.primary]}
-          tintColor={COLORS.primary}
+          colors={[colors.primary]}
+          tintColor={colors.primary}
         />
       }
     >
-      {/* Header: Logo + Sağ Üst Modern Staggered Menü */}
-      <View style={styles.header}>
+      {/* Header: Logo + Sağ Üst WhatsApp & Modern Staggered Menü */}
+      <View style={[styles.header, { backgroundColor: colors.bg }]}>
         <Image source={{ uri: LOGO_URL }} style={styles.logo} />
-        <TouchableOpacity style={styles.menuBtn} activeOpacity={0.7} onPress={() => setMenuOpen(true)}>
-          <View style={styles.hamWrap}>
-            <View style={styles.hamLineFull} />
-            <View style={styles.hamLineMid} />
-            <View style={styles.hamLineFull} />
-          </View>
-        </TouchableOpacity>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+          <TouchableOpacity
+            style={[
+              styles.wpBtn,
+              {
+                backgroundColor: isDark ? '#0D2E1E' : '#ECFDF5',
+                borderColor: isDark ? '#14532D' : '#BBF7D0',
+              },
+            ]}
+            activeOpacity={0.75}
+            onPress={handleOpenWhatsApp}
+            accessibilityLabel="WhatsApp Canlı Destek"
+          >
+            <Ionicons name="logo-whatsapp" size={19} color={isDark ? '#4ADE80' : '#15803D'} />
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.menuBtn} activeOpacity={0.7} onPress={() => setMenuOpen(true)}>
+            <View style={styles.hamWrap}>
+              <View style={[styles.hamLineFull, { backgroundColor: colors.text }]} />
+              <View style={[styles.hamLineMid, { backgroundColor: colors.text }]} />
+              <View style={[styles.hamLineFull, { backgroundColor: colors.text }]} />
+            </View>
+          </TouchableOpacity>
+        </View>
       </View>
 
       {/* Search Bar (Filtre İçinde) */}
-      <View style={styles.searchWrap}>
-        <Ionicons name="search-outline" size={18} color={COLORS.textMuted} style={{ marginLeft: 12 }} />
+      <View style={[styles.searchWrap, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+        <Ionicons name="search-outline" size={18} color={colors.textMuted} style={{ marginLeft: 12 }} />
         <TextInput
-          style={styles.searchInput}
+          style={[styles.searchInput, { color: colors.text }]}
           placeholder="Nereye gitmek istersiniz?"
-          placeholderTextColor={COLORS.textMuted}
+          placeholderTextColor={colors.textMuted}
           value={searchText}
           onChangeText={setSearchText}
           onSubmitEditing={() => onSearch && onSearch(searchText)}
@@ -181,7 +232,7 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
           activeOpacity={0.75}
           onPress={() => (onOpenFilter ? onOpenFilter(searchText) : onSearch && onSearch(searchText))}
         >
-          <Ionicons name="options-outline" size={19} color="#141518" />
+          <Ionicons name="options-outline" size={19} color={colors.text} />
         </TouchableOpacity>
       </View>
 
@@ -233,7 +284,7 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
           </TouchableOpacity>
         </View>
       ) : null}
-      <Text style={styles.sectionTitle}>Öne Çıkan Rotalar</Text>
+      <Text style={[styles.sectionTitle, { color: colors.text }]}>Öne Çıkan Rotalar</Text>
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -255,7 +306,7 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
                 </View>
               )}
             </View>
-            <Text style={styles.catCircleText} numberOfLines={2}>
+            <Text style={[styles.catCircleText, { color: colors.text }]} numberOfLines={2}>
               {c.baslik}
             </Text>
           </TouchableOpacity>
@@ -266,7 +317,7 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
       {data.sections?.map((sec) => (
         <View key={sec.category_id} style={{ marginTop: 10 }}>
           <View style={styles.secHeader}>
-            <Text style={styles.sectionTitle}>{sec.title}</Text>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>{sec.title}</Text>
             <TouchableOpacity onPress={() => onSelectCategory && onSelectCategory({ id: sec.category_id, baslik: sec.title })}>
               <Text style={styles.seeAll}>Tümü →</Text>
             </TouchableOpacity>
@@ -275,7 +326,7 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
             {sec.tours?.map((t) => (
               <TouchableOpacity
                 key={t.id}
-                style={[styles.tourCard, SHADOWS.card]}
+                style={[styles.tourCard, SHADOWS.card, { backgroundColor: colors.card, borderColor: colors.border }]}
                 activeOpacity={0.9}
                 onPress={() => onSelectTour && onSelectTour(t)}
               >
@@ -301,7 +352,7 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
                     </View>
                   ) : null}
 
-                  <Text style={styles.tourTitle} numberOfLines={2}>{t.baslik}</Text>
+                  <Text style={[styles.tourTitle, { color: colors.text }]} numberOfLines={2}>{t.baslik}</Text>
 
                   {(t.cikislar || t.ulasim) ? (
                     <View style={styles.metaRow}>
@@ -343,6 +394,14 @@ const styles = StyleSheet.create({
     paddingTop: 14,
     paddingBottom: 10,
     backgroundColor: '#FFFFFF',
+  },
+  wpBtn: {
+    width: 36,
+    height: 36,
+    borderRadius: 11,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   menuBtn: {
     width: 40,

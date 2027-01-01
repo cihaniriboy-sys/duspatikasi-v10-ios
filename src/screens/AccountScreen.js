@@ -18,7 +18,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
-import { COLORS, SHADOWS, TYPOGRAPHY as FONTS } from '../theme';
+import { COLORS, SHADOWS, TYPOGRAPHY as FONTS, useTheme } from '../theme';
 import { api, BASE_URL, LOGO_URL, DEFAULT_TOUR_IMAGE } from '../api';
 import { getStoredItem, setStoredItem } from '../storage';
 import { ensureHotspotPermissions } from '../offlineAudio';
@@ -30,6 +30,7 @@ import OfflineQrCode from '../components/OfflineQrCode';
 import FlatSwitch from '../components/FlatSwitch';
 
 export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLogout, onBack, onGuideLogin, onGoSessions, onOpenTourDetail }) {
+  const { isDark, colors, setDarkMode } = useTheme();
   const [mode, setMode] = useState('login'); // 'login' | 'register' | 'sms' | 'forgot' | 'query'
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -436,18 +437,38 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
 
     return (
       <>
+        <Text style={styles.gpSectionLabel}>GÖRÜNÜM &amp; TEMA</Text>
+        <View style={[styles.gpGroupCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
+          <View style={styles.gpRow}>
+            <View style={[styles.gpIconBox, { backgroundColor: colors.surface }]}>
+              <Ionicons name={isDark ? 'moon' : 'sunny-outline'} size={18} color={isDark ? '#FBBF24' : colors.text} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.gpRowTitle, { color: colors.text }]}>Gece Modu (Karanlık Tema)</Text>
+              <Text style={[styles.gpRowSub, { color: colors.textMuted }]}>
+                {isDark ? 'Koyu görünüm aktif' : 'Gündüz (açık) görünüm aktif'}
+              </Text>
+            </View>
+            <FlatSwitch
+              value={isDark}
+              onValueChange={setDarkMode}
+              activeColor="#15804E"
+            />
+          </View>
+        </View>
+
         <Text style={styles.gpSectionLabel}>BİLDİRİM TERCİHLERİ</Text>
-        <View style={styles.gpGroupCard}>
+        <View style={[styles.gpGroupCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
           {items.map((item, idx) => (
             <React.Fragment key={item.key}>
-              {idx > 0 && <View style={styles.gpDivider} />}
+              {idx > 0 && <View style={[styles.gpDivider, { backgroundColor: colors.border }]} />}
               <View style={styles.gpRow}>
-                <View style={styles.gpIconBox}>
-                  <Ionicons name={item.icon} size={18} color="#141518" />
+                <View style={[styles.gpIconBox, { backgroundColor: colors.surface }]}>
+                  <Ionicons name={item.icon} size={18} color={colors.text} />
                 </View>
                 <View style={{ flex: 1 }}>
-                  <Text style={styles.gpRowTitle}>{item.title}</Text>
-                  <Text style={styles.gpRowSub}>{item.sub}</Text>
+                  <Text style={[styles.gpRowTitle, { color: colors.text }]}>{item.title}</Text>
+                  <Text style={[styles.gpRowSub, { color: colors.textMuted }]}>{item.sub}</Text>
                 </View>
                 <FlatSwitch
                   value={Boolean(pushPrefs[item.key])}
@@ -886,24 +907,24 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
     }
 
     return (
-      <View style={styles.gpRoot}>
-        <View style={styles.gpTopBar}>
-          <TouchableOpacity style={styles.gpBackBtn} activeOpacity={0.7} onPress={onBack}>
-            <Ionicons name="chevron-back" size={22} color="#141518" />
+      <View style={[styles.gpRoot, { backgroundColor: colors.bg }]}>
+        <View style={[styles.gpTopBar, { backgroundColor: colors.card, borderBottomColor: colors.border }]}>
+          <TouchableOpacity style={[styles.gpBackBtn, { backgroundColor: colors.surface }]} activeOpacity={0.7} onPress={onBack}>
+            <Ionicons name="chevron-back" size={22} color={colors.text} />
           </TouchableOpacity>
-          <Text style={styles.gpHeaderTitle}>Profilim</Text>
-          <View style={styles.gpBackBtn} />
+          <Text style={[styles.gpHeaderTitle, { color: colors.text }]}>Profilim</Text>
+          <View style={[styles.gpBackBtn, { backgroundColor: 'transparent' }]} />
         </View>
 
         <ScrollView contentContainerStyle={styles.gpScroll} showsVerticalScrollIndicator={false}>
           {/* Rehber Özet Kartı (Flat) */}
-          <View style={styles.gpHeroCard}>
+          <View style={[styles.gpHeroCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
             <View style={styles.gpAvatar}>
               <Text style={styles.gpAvatarText}>{guideInitials}</Text>
             </View>
             <View style={{ flex: 1 }}>
-              <Text style={styles.gpName} numberOfLines={1}>{fullName}</Text>
-              <Text style={styles.gpEmail} numberOfLines={1}>{guideDash?.email || user.email}</Text>
+              <Text style={[styles.gpName, { color: colors.text }]} numberOfLines={1}>{fullName}</Text>
+              <Text style={[styles.gpEmail, { color: colors.textMuted }]} numberOfLines={1}>{guideDash?.email || user.email}</Text>
             </View>
             <View style={[styles.gpStatusPill, !isGuideActive && { backgroundColor: '#FDECEF', borderColor: '#FECDD3' }]}>
               <View style={[styles.gpStatusDot, !isGuideActive && { backgroundColor: COLORS.primary }]} />
@@ -2218,69 +2239,69 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
     }
 
     return (
-      <View style={styles.gpRoot}>
-        <View style={styles.gpTopBar}>
-          <TouchableOpacity style={styles.gpBackBtn} activeOpacity={0.7} onPress={onBack}>
-            <Ionicons name="chevron-back" size={22} color="#141518" />
+      <View style={[styles.gpRoot, { backgroundColor: colors.bg }]}>
+        <View style={[styles.gpTopBar, { backgroundColor: colors.card, borderBottomColor: colors.border }]}>
+          <TouchableOpacity style={[styles.gpBackBtn, { backgroundColor: colors.surface }]} activeOpacity={0.7} onPress={onBack}>
+            <Ionicons name="chevron-back" size={22} color={colors.text} />
           </TouchableOpacity>
-          <Text style={styles.gpHeaderTitle}>Profilim</Text>
-          <View style={styles.gpBackBtn} />
+          <Text style={[styles.gpHeaderTitle, { color: colors.text }]}>Profilim</Text>
+          <View style={[styles.gpBackBtn, { backgroundColor: 'transparent' }]} />
         </View>
 
         <ScrollView contentContainerStyle={styles.gpScroll} showsVerticalScrollIndicator={false}>
           {/* Kullanıcı Özet Kartı (Flat) */}
-          <View style={styles.gpHeroCard}>
+          <View style={[styles.gpHeroCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
             <View style={styles.gpAvatar}>
               <Text style={styles.gpAvatarText}>{initials}</Text>
             </View>
             <View style={{ flex: 1 }}>
-              <Text style={styles.gpName} numberOfLines={1}>
+              <Text style={[styles.gpName, { color: colors.text }]} numberOfLines={1}>
                 Hoş geldin, {[user.ad, user.soyad].filter(Boolean).join(' ') || user.ad}
               </Text>
-              <Text style={styles.gpEmail} numberOfLines={1}>{user.email}</Text>
+              <Text style={[styles.gpEmail, { color: colors.textMuted }]} numberOfLines={1}>{user.email}</Text>
             </View>
-            <TouchableOpacity style={styles.gpIconBox} onPress={() => loadMemberTab('profile')}>
-              <Ionicons name="create-outline" size={18} color={COLORS.primary} />
+            <TouchableOpacity style={[styles.gpIconBox, { backgroundColor: colors.surface }]} onPress={() => loadMemberTab('profile')}>
+              <Ionicons name="create-outline" size={18} color={colors.primary} />
             </TouchableOpacity>
           </View>
 
           {/* Özet Sayaçlar + Düş Puan */}
-          <View style={styles.gpGroupCard}>
+          <View style={[styles.gpGroupCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
             <View style={styles.memberStatsRow}>
               <TouchableOpacity style={styles.tbStatItem} onPress={() => loadMemberTab('reservations')}>
-                <Text style={styles.memberStatVal}>{memberData.reservations.length || 0}</Text>
-                <Text style={styles.tbStatLbl}>Seyahat</Text>
+                <Text style={[styles.memberStatVal, { color: colors.text }]}>{memberData.reservations.length || 0}</Text>
+                <Text style={[styles.tbStatLbl, { color: colors.textMuted }]}>Seyahat</Text>
               </TouchableOpacity>
-              <View style={styles.tbStatDivider} />
+              <View style={[styles.tbStatDivider, { backgroundColor: colors.border }]} />
               <TouchableOpacity style={styles.tbStatItem} onPress={() => loadMemberTab('favorites')}>
-                <Text style={styles.memberStatVal}>{memberData.favorites.length || 0}</Text>
-                <Text style={styles.tbStatLbl}>Favori</Text>
+                <Text style={[styles.memberStatVal, { color: colors.text }]}>{memberData.favorites.length || 0}</Text>
+                <Text style={[styles.tbStatLbl, { color: colors.textMuted }]}>Favori</Text>
               </TouchableOpacity>
-              <View style={styles.tbStatDivider} />
+              <View style={[styles.tbStatDivider, { backgroundColor: colors.border }]} />
               <TouchableOpacity style={styles.tbStatItem} onPress={() => loadMemberTab('points')}>
-                <Text style={[styles.memberStatVal, { color: COLORS.primary }]}>{memberData.balance || user.puan || 0}</Text>
-                <Text style={[styles.tbStatLbl, { color: COLORS.primary, fontWeight: '700' }]}>Düş Puan</Text>
+                <Text style={[styles.memberStatVal, { color: colors.primary }]}>{memberData.balance || user.puan || 0}</Text>
+                <Text style={[styles.tbStatLbl, { color: colors.primary, fontWeight: '700' }]}>Düş Puan</Text>
               </TouchableOpacity>
             </View>
           </View>
 
           {/* HESABIM */}
           <Text style={styles.gpSectionLabel}>HESABIM</Text>
-          <View style={styles.gpGroupCard}>
+          <View style={[styles.gpGroupCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
             {menuItems.map((item, idx) => (
               <View key={item.key}>
-                {idx > 0 && <View style={styles.gpDivider} />}
+                {idx > 0 && <View style={[styles.gpDivider, { backgroundColor: colors.border }]} />}
                 <TouchableOpacity
                   style={styles.gpRow}
                   activeOpacity={0.7}
                   onPress={() => loadMemberTab(item.key)}
                 >
-                  <View style={styles.gpIconBox}>
-                    <Ionicons name={item.icon} size={18} color="#141518" />
+                  <View style={[styles.gpIconBox, { backgroundColor: colors.surface }]}>
+                    <Ionicons name={item.icon} size={18} color={colors.text} />
                   </View>
                   <View style={{ flex: 1 }}>
-                    <Text style={styles.gpRowTitle}>{item.label}</Text>
-                    <Text style={styles.gpRowSub}>{item.sub}</Text>
+                    <Text style={[styles.gpRowTitle, { color: colors.text }]}>{item.label}</Text>
+                    <Text style={[styles.gpRowSub, { color: colors.textMuted }]}>{item.sub}</Text>
                   </View>
                   <Ionicons name="chevron-forward" size={18} color="#94A3B8" />
                 </TouchableOpacity>

@@ -12,7 +12,7 @@ import {
   Alert,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, SHADOWS } from '../theme';
+import { COLORS, SHADOWS, useTheme } from '../theme';
 import { api, BASE_URL } from '../api';
 import { getStoredItem, setStoredItem } from '../storage';
 import TourReviewsSection from '../components/TourReviewsSection';
@@ -69,6 +69,7 @@ function renderFormattedText(raw, limit = 0) {
 export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, onBook }) {
   const isGuideView = Boolean(user?.isGuide);
   const [loading, setLoading] = useState(true);
+  const { colors } = useTheme();
   const [activeSlideIdx, setActiveSlideIdx] = useState(0);
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [tour, setTour] = useState(null);
@@ -157,8 +158,8 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
 
   if (loading) {
     return (
-      <View style={styles.center}>
-        <ActivityIndicator size="large" color={COLORS.primary} />
+      <View style={[styles.center, { backgroundColor: colors.bg }]}>
+        <ActivityIndicator size="large" color={colors.primary} />
       </View>
     );
   }
@@ -293,8 +294,8 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
         </View>
 
         {/* Title & Meta */}
-        <View style={styles.infoCard}>
-          <Text style={styles.title}>{tour.baslik}</Text>
+        <View style={[styles.infoCard, { backgroundColor: colors.card, borderBottomColor: colors.border }]}>
+          <Text style={[styles.title, { color: colors.text }]}>{tour.baslik}</Text>
           <View style={styles.metaPills}>
             {tour.gunkonaklama ? (
               <View style={styles.metaPill}>

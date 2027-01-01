@@ -9,7 +9,7 @@ if (Platform.OS === 'web') {
 }
 import { Ionicons } from '@expo/vector-icons';
 import * as Device from 'expo-device';
-import { COLORS } from './src/theme';
+import { COLORS, ThemeProvider, useTheme } from './src/theme';
 import { api } from './src/api';
 import { getStoredItem, setStoredItem, removeStoredItems } from './src/storage';
 import { registerForPushNotificationsAsync, subscribeNotificationResponses } from './src/pushNotifications';
@@ -28,6 +28,15 @@ import GuestLiveScreen from './src/screens/GuestLiveScreen';
 import AccountScreen from './src/screens/AccountScreen';
 
 export default function App() {
+  return (
+    <ThemeProvider>
+      <AppContent />
+    </ThemeProvider>
+  );
+}
+
+function AppContent() {
+  const { isDark, colors } = useTheme();
   useEffect(() => {
     if (Platform.OS === 'web' && typeof document !== 'undefined') {
       const link = document.createElement('link');
@@ -184,10 +193,10 @@ export default function App() {
   useEffect(() => {
     if (!authReady || Platform.OS !== 'android') return;
     const id = requestAnimationFrame(() => {
-      try { NativeModules?.LocalAudioHost?.setSystemBarsWhite?.(); } catch {}
+      try { NativeModules?.LocalAudioHost?.setSystemBarsMode?.(isDark); } catch {}
     });
     return () => cancelAnimationFrame(id);
-  }, [authReady]);
+  }, [authReady, isDark]);
 
   useEffect(() => {
     if (Platform.OS !== 'android' || !authReady || showWelcome) return undefined;
@@ -235,8 +244,8 @@ export default function App() {
   }
 
   return (
-    <SafeAreaView style={styles.root}>
-      <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" translucent={false} />
+    <SafeAreaView style={[styles.root, { backgroundColor: colors.card }]}>
+      <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} backgroundColor={colors.card} translucent={false} />
 
       <View style={styles.body}>
         {tab === 'guide_home' && (
@@ -421,7 +430,7 @@ export default function App() {
         )}
       </View>
 
-      <View style={styles.tabBar}>
+      <View style={[styles.tabBar, { backgroundColor: colors.card, borderTopColor: colors.border }]}>
         {(user?.isGuide
           ? [
               { key: 'guide_home', label: 'Ana Sayfa', icon: 'home-outline', iconActive: 'home' },
@@ -456,9 +465,9 @@ export default function App() {
               <Ionicons
                 name={active ? item.iconActive : item.icon}
                 size={21}
-                color={active ? COLORS.primary : COLORS.textMuted}
+                color={active ? colors.primary : colors.textMuted}
               />
-              <Text style={[styles.tabLabel, active && styles.tabLabelActive]}>
+              <Text style={[styles.tabLabel, { color: colors.textMuted }, active && { color: colors.primary, fontWeight: '800' }]}>
                 {item.label}
               </Text>
             </TouchableOpacity>
@@ -466,7 +475,7 @@ export default function App() {
         })}
       </View>
       {activeTourId && (
-        <View style={[StyleSheet.absoluteFill, { zIndex: 40, backgroundColor: '#FFFFFF' }]}>
+        <View style={[StyleSheet.absoluteFill, { zIndex: 40, backgroundColor: colors.bg }]}>
           <TourDetailScreen
             tourId={activeTourId}
             user={user}
@@ -481,7 +490,7 @@ export default function App() {
       )}
 
       {bookingTour && (
-        <View style={[StyleSheet.absoluteFill, { zIndex: 50, backgroundColor: '#FFFFFF' }]}>
+        <View style={[StyleSheet.absoluteFill, { zIndex: 50, backgroundColor: colors.bg }]}>
           <ReservationScreen
             tour={bookingTour}
             user={user}

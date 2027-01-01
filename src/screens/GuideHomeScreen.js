@@ -18,7 +18,7 @@ import {
   BackHandler,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS } from '../theme';
+import { COLORS, useTheme } from '../theme';
 import { api, DEFAULT_TOUR_IMAGE } from '../api';
 import { getStoredItem, setStoredItem } from '../storage';
 import { flushPendingEndTours } from '../utils/pendingEndTours';
@@ -35,6 +35,7 @@ export default function GuideHomeScreen({
   onOpenSessions,
   onOpenProfile,
 }) {
+  const { colors } = useTheme();
   const [isOnline, setIsOnline] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [dashLoading, setDashLoading] = useState(true);
@@ -222,22 +223,22 @@ export default function GuideHomeScreen({
   const activeSession = dashboard?.active_session || null;
 
   return (
-    <View style={styles.root}>
+    <View style={[styles.root, { backgroundColor: colors.bg }]}>
       {/* Üst Alan: Rehber Paneli ve Bildirim */}
-      <View style={styles.topBar}>
+      <View style={[styles.topBar, { backgroundColor: colors.card, borderBottomColor: colors.border }]}>
         {onBack ? (
           <TouchableOpacity
-            style={styles.headerActionBtn}
+            style={[styles.headerActionBtn, { backgroundColor: colors.surface }]}
             activeOpacity={0.7}
             onPress={onBack}
           >
-            <Ionicons name="chevron-back" size={22} color="#141518" />
+            <Ionicons name="chevron-back" size={22} color={colors.text} />
           </TouchableOpacity>
         ) : (
           <View style={styles.headerActionBtn} />
         )}
 
-        <Text style={styles.headerTitle}>Rehber Paneli</Text>
+        <Text style={[styles.headerTitle, { color: colors.text }]}>Rehber Paneli</Text>
 
         <TouchableOpacity
           style={styles.headerActionBtn}
