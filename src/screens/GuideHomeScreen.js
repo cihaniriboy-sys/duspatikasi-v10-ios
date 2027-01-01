@@ -265,13 +265,13 @@ export default function GuideHomeScreen({
             setNotifLoading(false);
           }}
         >
-          <Ionicons name="notifications-outline" size={21} color="#141518" />
+          <Ionicons name="notifications-outline" size={21} color={colors.text} />
           {unreadNotif > 0 && <View style={styles.notifDot} />}
         </TouchableOpacity>
       </View>
 
       {dashLoading && !refreshing ? (
-        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#FFFFFF' }}>
+        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: colors.background }}>
           <ActivityIndicator size="large" color={COLORS.primary} />
         </View>
       ) : (
@@ -380,13 +380,13 @@ export default function GuideHomeScreen({
           <View style={styles.tourList}>
             {tourList.length === 0 ? (
               <View style={[styles.tourRowCard, { alignItems: 'center', paddingVertical: 24, paddingHorizontal: 16, gap: 8 }]}>
-                <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: '#F1F5F9', alignItems: 'center', justifyContent: 'center' }}>
-                  <Ionicons name="compass-outline" size={22} color="#64748B" />
+                <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' }}>
+                  <Ionicons name="compass-outline" size={22} color={colors.textMuted} />
                 </View>
-                <Text style={{ fontSize: 14.5, fontWeight: '700', color: '#141518', textAlign: 'center' }}>
+                <Text style={{ fontSize: 14.5, fontWeight: '700', color: colors.text, textAlign: 'center' }}>
                   Henüz Atanmış Turunuz Yok
                 </Text>
-                <Text style={{ fontSize: 12.5, color: '#64748B', textAlign: 'center', lineHeight: 18 }}>
+                <Text style={{ fontSize: 12.5, color: colors.textMuted, textAlign: 'center', lineHeight: 18 }}>
                   Yönetici tarafından size bir tur atandığında burada görünecektir.
                 </Text>
               </View>
@@ -420,7 +420,7 @@ export default function GuideHomeScreen({
                   {tour.oda_kodu ? (
                     <View style={styles.codeBadge}>
                       <Text style={styles.codeBadgeText}>{tour.oda_kodu}</Text>
-                      <Ionicons name="copy-outline" size={12} color="#64748B" />
+                      <Ionicons name="copy-outline" size={12} color={colors.textMuted} />
                     </View>
                   ) : null}
                 </View>
@@ -443,14 +443,14 @@ export default function GuideHomeScreen({
                     </Text>
 
                     <View style={styles.tourRowMeta}>
-                      <Ionicons name="calendar-outline" size={13} color="#64748B" />
+                      <Ionicons name="calendar-outline" size={13} color={colors.textMuted} />
                       <Text style={styles.tourRowMetaText} numberOfLines={1}>
                         {tour.tarih} · {tour.saat}
                       </Text>
                     </View>
 
                     <View style={styles.tourRowMeta}>
-                      <Ionicons name="people-outline" size={13} color="#64748B" />
+                      <Ionicons name="people-outline" size={13} color={colors.textMuted} />
                       <Text style={styles.tourRowMetaText}>
                         {Number(tour.canli_dinleyici || 0) > 0
                           ? `${tour.canli_dinleyici} Dinleyici Bağlı${tour.katilimci > 0 ? ` · ${tour.katilimci} Kayıtlı` : ''}`
@@ -469,7 +469,7 @@ export default function GuideHomeScreen({
                     activeOpacity={0.82}
                     onPress={() => handleOpenTour(tour)}
                   >
-                    <Ionicons name="information-circle-outline" size={15} color="#141518" />
+                    <Ionicons name="information-circle-outline" size={15} color={colors.text} />
                     <Text style={styles.detailFlatBtnText}>Tur Detayı</Text>
                   </TouchableOpacity>
 
@@ -492,11 +492,11 @@ export default function GuideHomeScreen({
                     <View
                       style={[
                         styles.broadcastCtaBtn,
-                        { backgroundColor: '#F1F5F9', borderWidth: 1, borderColor: '#E2E8F0' },
+                        { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
                       ]}
                     >
-                      <Ionicons name="checkmark-circle-outline" size={15} color="#64748B" />
-                      <Text style={[styles.broadcastCtaText, { color: '#64748B' }]}>
+                      <Ionicons name="checkmark-circle-outline" size={15} color={colors.textMuted} />
+                      <Text style={[styles.broadcastCtaText, { color: colors.textMuted }]}>
                         {tour.durum === 'tamamlandi' ? 'Tamamlandı' : 'Tarihi Geçti'}
                       </Text>
                     </View>
@@ -536,7 +536,7 @@ export default function GuideHomeScreen({
               activeOpacity={0.82}
               onPress={() => onOpenTours && onOpenTours()}
             >
-              <Ionicons name="map-outline" size={18} color="#141518" />
+              <Ionicons name="map-outline" size={18} color={colors.text} />
               <Text style={styles.flatBtnText} numberOfLines={1}>
                 Atandığım Turlar
               </Text>
@@ -547,7 +547,7 @@ export default function GuideHomeScreen({
               activeOpacity={0.82}
               onPress={() => onOpenParticipants && onOpenParticipants()}
             >
-              <Ionicons name="people-outline" size={18} color="#141518" />
+              <Ionicons name="people-outline" size={18} color={colors.text} />
               <Text style={styles.flatBtnText} numberOfLines={1}>
                 Tur Katılımcıları
               </Text>
@@ -584,7 +584,7 @@ export default function GuideHomeScreen({
               activeOpacity={0.82}
               onPress={() => onOpenSessions && onOpenSessions()}
             >
-              <Ionicons name="time-outline" size={18} color="#141518" />
+              <Ionicons name="time-outline" size={18} color={colors.text} />
               <Text style={styles.flatBtnText} numberOfLines={1}>
                 Oturumlarım
               </Text>
@@ -614,7 +614,7 @@ export default function GuideHomeScreen({
               <View style={styles.notifHeader}>
                 <Text style={styles.notifTitle}>Bildirimler</Text>
                 <TouchableOpacity style={styles.notifCloseBtn} onPress={closeNotifSheet}>
-                  <Ionicons name="close" size={18} color="#141518" />
+                  <Ionicons name="close" size={18} color={colors.text} />
                 </TouchableOpacity>
               </View>
             </View>
@@ -626,10 +626,10 @@ export default function GuideHomeScreen({
             ) : notifList.length === 0 ? (
               <View style={{ paddingVertical: 36, alignItems: 'center', gap: 6 }}>
                 <Ionicons name="notifications-off-outline" size={28} color="#94A3B8" />
-                <Text style={{ fontSize: 13.5, fontWeight: '700', color: '#141518' }}>
+                <Text style={{ fontSize: 13.5, fontWeight: '700', color: colors.text }}>
                   Henüz bildiriminiz yok
                 </Text>
-                <Text style={{ fontSize: 12, color: '#64748B', textAlign: 'center' }}>
+                <Text style={{ fontSize: 12, color: colors.textMuted, textAlign: 'center' }}>
                   Yeni tur atamaları ve yönetici duyuruları burada görünür.
                 </Text>
               </View>
@@ -652,7 +652,7 @@ export default function GuideHomeScreen({
   return (
                     <View style={styles.notifItemRow}>
                       <View style={styles.notifItemIcon}>
-                        <Ionicons name={iconName} size={17} color="#141518" />
+                        <Ionicons name={iconName} size={17} color={colors.text} />
                       </View>
                       <View style={{ flex: 1 }}>
                         <Text style={styles.notifItemTitle}>{item.baslik}</Text>

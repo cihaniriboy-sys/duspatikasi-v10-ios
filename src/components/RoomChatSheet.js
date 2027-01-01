@@ -283,7 +283,7 @@ export default function RoomChatSheet({
       >
         <View style={styles.header}>
           <TouchableOpacity style={styles.closeBtn} onPress={onClose}>
-            <Ionicons name="chevron-back" size={20} color="#141518" />
+            <Ionicons name="chevron-back" size={20} color={colors.text} />
           </TouchableOpacity>
           <View style={{ flex: 1 }}>
             <Text style={styles.title}>Oda Sohbeti</Text>
@@ -320,7 +320,7 @@ export default function RoomChatSheet({
           )}
 
           <TouchableOpacity style={styles.closeBtn} onPress={onClose}>
-            <Ionicons name="close" size={18} color="#141518" />
+            <Ionicons name="close" size={18} color={colors.text} />
           </TouchableOpacity>
         </View>
 
@@ -464,7 +464,7 @@ export default function RoomChatSheet({
               <TextInput
                 style={styles.input}
                 placeholder={isGuide ? 'Gruba mesaj yazın...' : 'Kısa mesaj yazın...'}
-                placeholderTextColor="#94A3B8"
+                placeholderTextColor={colors.textMuted}
                 value={draft}
                 onChangeText={setDraft}
                 maxLength={280}
@@ -556,7 +556,7 @@ const createStyles = (colors, isDark) => StyleSheet.create({
     width: 190,
     height: 145,
     borderRadius: 10,
-    backgroundColor: '#E2E8F0',
+    backgroundColor: colors.border,
   },
   previewBackdrop: {
     flex: 1,
@@ -740,7 +740,7 @@ const createStyles = (colors, isDark) => StyleSheet.create({
     borderBottomRightRadius: 4,
   },
   bubbleGuide: {
-    backgroundColor: '#FFF1F2',
+    backgroundColor: isDark ? 'rgba(225,29,72,0.14)' : '#FFF1F2',
     borderColor: '#FECDD3',
     borderBottomLeftRadius: 4,
   },

@@ -225,8 +225,8 @@ function AppContent() {
 
   if (showWelcome) {
     return (
-      <SafeAreaView style={[styles.root, { backgroundColor: '#FFFFFF' }]}>
-        <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" translucent={false} />
+      <SafeAreaView style={[styles.root, { backgroundColor: colors.background }]}>
+        <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} backgroundColor={colors.card} translucent={false} />
         <WelcomeScreen
           onExplore={() => { setShowWelcome(false); setTab(user?.isGuide ? 'guide_home' : 'home'); }}
           onJoinLive={() => { setShowWelcome(false); setTab('live'); }}

@@ -169,7 +169,7 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
     return (
       <View style={styles.center}>
         <Ionicons name="cloud-offline-outline" size={32} color="#94A3B8" style={{ marginBottom: 8 }} />
-        <Text style={{ color: COLORS.textMuted, marginBottom: 12, textAlign: 'center', paddingHorizontal: 24 }}>
+        <Text style={{ color: colors.textMuted, marginBottom: 12, textAlign: 'center', paddingHorizontal: 24 }}>
           Tur detayı yüklenemedi. İnternet bağlantınızı kontrol edin.
         </Text>
         <TouchableOpacity style={styles.backBtnInline} onPress={onBack}>
@@ -255,7 +255,7 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
             )}
           </ScrollView>
           <TouchableOpacity style={styles.floatingBack} onPress={onBack}>
-            <Ionicons name="arrow-back" size={20} color={COLORS.text} />
+            <Ionicons name="arrow-back" size={20} color={colors.text} />
           </TouchableOpacity>
           <View style={styles.topRightActions}>
             <TouchableOpacity
@@ -275,7 +275,7 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
                 }).catch(() => {});
               }}
             >
-              <Ionicons name="share-outline" size={20} color={COLORS.text} />
+              <Ionicons name="share-outline" size={20} color={colors.text} />
             </TouchableOpacity>
           </View>
           {tour.images?.length > 0 && (
@@ -348,7 +348,7 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
             {/* Tur Tarihleri & Konaklama / Günübirlik / Özel Grup Talebi */}
         {Number(tour.grup_talebi) === 1 || (tour.tur_tipi === 'gunubirlik' && dates.length === 0) ? (
           <View style={styles.sectionWrap}>
-            <View style={{ backgroundColor: '#FFF1F2', borderColor: '#FECDD3', borderWidth: 1, borderRadius: 12, padding: 14 }}>
+            <View style={{ backgroundColor: isDark ? 'rgba(225,29,72,0.14)' : '#FFF1F2', borderColor: '#FECDD3', borderWidth: 1, borderRadius: 12, padding: 14 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 6 }}>
                 <Ionicons name="people" size={18} color={COLORS.primary} />
                 <Text style={{ fontSize: 15, fontWeight: '700', color: '#881337' }}>Özel Grup Talebi</Text>
@@ -401,7 +401,7 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
                         <Ionicons
                           name={expanded ? 'chevron-up' : 'chevron-down'}
                           size={18}
-                          color={COLORS.textMuted}
+                          color={colors.textMuted}
                         />
                       </View>
 
@@ -490,7 +490,7 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
                               <Ionicons name="business-outline" size={14} color={COLORS.primary} />
                               <Text style={styles.konaklamaInfoText} numberOfLines={1}>
                                 Konaklama Detayı:{' '}
-                                <Text style={{ fontWeight: '700', color: COLORS.text }}>
+                                <Text style={{ fontWeight: '700', color: colors.text }}>
                                   {dHotel?.otel_adi || 'Standart Konaklama'}
                                 </Text>
                               </Text>
@@ -673,7 +673,7 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
                     <Ionicons name={sec.icon} size={18} color={sec.color} />
                     <Text style={styles.accTitle}>{sec.title}</Text>
                   </View>
-                  <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={18} color={COLORS.textMuted} />
+                  <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={18} color={colors.textMuted} />
                 </TouchableOpacity>
                 {open && (
                   <View style={styles.accBody}>
@@ -1068,7 +1068,7 @@ const createStyles = (colors, isDark) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
-    backgroundColor: '#FFF5F6',
+    backgroundColor: isDark ? 'rgba(225,29,72,0.14)' : '#FFF5F6',
   },
   addRoomBtnText: { fontSize: 13, fontWeight: '700', color: COLORS.primary },
   accordionWrap: { paddingHorizontal: 16, paddingBottom: 24, gap: 10 },
@@ -1181,7 +1181,7 @@ const createStyles = (colors, isDark) => StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
   },
-  hotelPillActive: { borderColor: COLORS.primary, backgroundColor: '#FFF5F6' },
+  hotelPillActive: { borderColor: COLORS.primary, backgroundColor: isDark ? 'rgba(225,29,72,0.14)' : '#FFF5F6' },
   hotelPillText: { fontSize: 12, fontWeight: '600', color: colors.text },
   roomPriceGrid: {
     flexDirection: 'row',
@@ -1200,7 +1200,7 @@ const createStyles = (colors, isDark) => StyleSheet.create({
   },
   roomPriceBoxFeatured: {
     borderColor: '#FDA4AF',
-    backgroundColor: '#FFF5F6',
+    backgroundColor: isDark ? 'rgba(225,29,72,0.14)' : '#FFF5F6',
   },
   roomPriceLabel: { fontSize: 11, color: colors.textMuted, textAlign: 'center', marginBottom: 4 },
   roomPriceVal: { fontSize: 14, fontWeight: '800', color: colors.text, textAlign: 'center' },

@@ -26,6 +26,7 @@ const { width } = Dimensions.get('window');
 
 export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, onOpenAccount, onOpenFilter }) {
   const { isDark, colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors, isDark), [colors, isDark]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [data, setData] = useState({ categories: [], sliders: [], sections: [] });
@@ -115,7 +116,7 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
             style={styles.drawerCloseBtn}
             activeOpacity={0.75}
           >
-            <Ionicons name="close" size={18} color="#141518" />
+            <Ionicons name="close" size={18} color={colors.text} />
           </TouchableOpacity>
         </View>
         <ScrollView showsVerticalScrollIndicator={false}>
@@ -146,7 +147,7 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
                       <Ionicons
                         name={isExp ? 'chevron-down' : 'chevron-forward'}
                         size={16}
-                        color={COLORS.textMuted}
+                        color={colors.textMuted}
                       />
                     ) : null}
                   </TouchableOpacity>
@@ -256,7 +257,7 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
 
       {/* Categories / Öne Çıkan Rotalar (Yuvarlak Flat Tasarım) */}
       {isOffline && (
-        <View style={{ marginHorizontal: 16, marginTop: 8, marginBottom: 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, backgroundColor: '#FFFBEB', borderWidth: 1, borderColor: '#FDE68A', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 9 }}>
+        <View style={{ marginHorizontal: 16, marginTop: 8, marginBottom: 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, backgroundColor: isDark ? 'rgba(245,158,11,0.14)' : '#FFFBEB', borderWidth: 1, borderColor: '#FDE68A', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 9 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flex: 1 }}>
             <Ionicons name="cloud-offline-outline" size={16} color="#B45309" />
             <Text style={{ flex: 1, fontSize: 12, fontWeight: '600', color: '#92400E' }}>
@@ -269,10 +270,10 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
         </View>
       )}
       {isOffline && !(data.categories?.length) && !(data.sections?.length) ? (
-        <View style={{ margin: 16, backgroundColor: '#FFFFFF', borderRadius: 16, borderWidth: 1, borderColor: '#E2E8F0', padding: 24, alignItems: 'center', gap: 10 }}>
+        <View style={{ margin: 16, backgroundColor: colors.card, borderRadius: 16, borderWidth: 1, borderColor: colors.border, padding: 24, alignItems: 'center', gap: 10 }}>
           <Ionicons name="wifi-outline" size={34} color="#94A3B8" />
-          <Text style={{ fontSize: 16, fontWeight: '800', color: '#141518', textAlign: 'center' }}>İnternet Bağlantınız Yok</Text>
-          <Text style={{ fontSize: 13, color: '#64748B', textAlign: 'center', lineHeight: 19 }}>
+          <Text style={{ fontSize: 16, fontWeight: '800', color: colors.text, textAlign: 'center' }}>İnternet Bağlantınız Yok</Text>
+          <Text style={{ fontSize: 13, color: colors.textMuted, textAlign: 'center', lineHeight: 19 }}>
             Turları ve güncel fiyatları incelemek için internete bağlanın. Turdaysanız alt menüden Rehberim sekmesine geçip Wi-Fi ile dinleyebilirsiniz.
           </Text>
           <TouchableOpacity
@@ -301,7 +302,7 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
               {c.resim ? (
                 <ShimmerImage source={{ uri: c.resim }} style={styles.catCircleImg} />
               ) : (
-                <View style={[styles.catCircleImg, { backgroundColor: '#F1F5F9', alignItems: 'center', justifyContent: 'center' }]}>
+                <View style={[styles.catCircleImg, { backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' }]}>
                   <Ionicons name="compass-outline" size={26} color="#94A3B8" />
                 </View>
               )}
@@ -383,9 +384,9 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF' },
-  center: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#FFFFFF' },
+const createStyles = (colors, isDark) => StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.background },
+  center: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: colors.background },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -393,7 +394,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     paddingTop: 14,
     paddingBottom: 10,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
   },
   wpBtn: {
     width: 36,
@@ -433,7 +434,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     marginHorizontal: 16,
     marginBottom: 16,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: '#E8ECF1',
     borderRadius: 14,
@@ -446,7 +447,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     height: '100%',
     fontSize: 13.5,
-    color: COLORS.text,
+    color: colors.text,
     ...(Platform.OS === 'web' ? { outlineStyle: 'none', outlineWidth: 0 } : {}),
   },
   filterIconBtn: {
@@ -463,7 +464,7 @@ const styles = StyleSheet.create({
   drawerPanel: {
     flex: 1,
     width: '100%',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     paddingTop: 24,
     paddingHorizontal: 20,
     paddingBottom: 24,
@@ -475,37 +476,37 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     paddingBottom: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#F1F5F9',
+    borderBottomColor: colors.border,
   },
-  drawerHeaderTitle: { fontSize: 17, fontWeight: '800', color: '#141518' },
+  drawerHeaderTitle: { fontSize: 17, fontWeight: '800', color: colors.text },
   drawerCloseBtn: {
     width: 34,
     height: 34,
     borderRadius: 10,
-    backgroundColor: '#F1F5F9',
+    backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  drawerTitle: { fontSize: 12, fontWeight: '700', color: COLORS.textMuted, marginBottom: 8, textTransform: 'uppercase' },
+  drawerTitle: { fontSize: 12, fontWeight: '700', color: colors.textMuted, marginBottom: 8, textTransform: 'uppercase' },
   drawerItem: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingVertical: 13,
     borderBottomWidth: 1,
-    borderBottomColor: '#F8FAFC',
+    borderBottomColor: colors.border,
   },
-  drawerItemText: { fontSize: 14, fontWeight: '600', color: COLORS.text },
-  drawerSubWrap: { backgroundColor: '#F8FAFC', paddingLeft: 12, borderRadius: 10, marginBottom: 4 },
-  drawerSubItem: { paddingVertical: 10, paddingHorizontal: 8, borderBottomWidth: 1, borderBottomColor: '#F1F5F9' },
-  drawerSubText: { fontSize: 13, color: COLORS.textMuted, fontWeight: '500' },
+  drawerItemText: { fontSize: 14, fontWeight: '600', color: colors.text },
+  drawerSubWrap: { backgroundColor: colors.surface, paddingLeft: 12, borderRadius: 10, marginBottom: 4 },
+  drawerSubItem: { paddingVertical: 10, paddingHorizontal: 8, borderBottomWidth: 1, borderBottomColor: colors.border },
+  drawerSubText: { fontSize: 13, color: colors.textMuted, fontWeight: '500' },
   sliderRow: { paddingHorizontal: 16, gap: 12, marginBottom: 6 },
   sliderCard: {
     width: width - 32,
     aspectRatio: 18 / 9,
     borderRadius: 16,
     overflow: 'hidden',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     marginRight: 12,
   },
   sliderImg: { width: '100%', height: '100%', resizeMode: 'cover' },
@@ -527,7 +528,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 17,
     fontWeight: '700',
-    color: COLORS.text,
+    color: colors.text,
     marginHorizontal: 16,
     marginTop: 14,
     marginBottom: 10,
@@ -546,7 +547,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     borderWidth: 1,
     borderColor: '#E8ECF1',
-    backgroundColor: '#F8FAFC',
+    backgroundColor: colors.surface,
   },
   catCircleImg: {
     width: '100%',
@@ -556,18 +557,18 @@ const styles = StyleSheet.create({
   catCircleText: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#141518',
+    color: colors.text,
     textAlign: 'center',
     lineHeight: 16,
   },
   tourList: { paddingHorizontal: 16, gap: 12 },
   tourCard: {
     flexDirection: 'row',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.card,
     borderRadius: 16,
     padding: 10,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: colors.border,
     gap: 12,
     alignItems: 'center',
   },
@@ -578,21 +579,21 @@ const styles = StyleSheet.create({
     top: 6,
     left: 6,
     maxWidth: 100,
-    backgroundColor: 'rgba(255,255,255,0.94)',
+    backgroundColor: isDark ? 'rgba(15,23,42,0.88)' : 'rgba(255,255,255,0.94)',
     paddingHorizontal: 7,
     paddingVertical: 3,
     borderRadius: 6,
   },
-  imgDurationText: { fontSize: 9.5, fontWeight: '800', color: '#0F172A' },
+  imgDurationText: { fontSize: 9.5, fontWeight: '800', color: colors.text },
   tourBody: { flex: 1, justifyContent: 'space-between' },
   badgeRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 6 },
   durationBadge: {
-    backgroundColor: '#F1F5F9',
+    backgroundColor: colors.surface,
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 6,
   },
-  durationText: { fontSize: 10.5, fontWeight: '700', color: COLORS.text },
+  durationText: { fontSize: 10.5, fontWeight: '700', color: colors.text },
   kampanyaBadge: {
     backgroundColor: COLORS.primarySoft,
     paddingHorizontal: 8,
@@ -600,8 +601,8 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   kampanyaText: { fontSize: 10.5, fontWeight: '700', color: COLORS.primary },
-  tourTitle: { fontSize: 14, fontWeight: '700', color: COLORS.text, marginBottom: 4, lineHeight: 19 },
+  tourTitle: { fontSize: 14, fontWeight: '700', color: colors.text, marginBottom: 4, lineHeight: 19 },
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 6 },
-  tourMeta: { fontSize: 11.5, color: COLORS.textMuted, flex: 1 },
+  tourMeta: { fontSize: 11.5, color: colors.textMuted, flex: 1 },
   tourPrice: { fontSize: 15.5, fontWeight: '800', color: '#059669' },
 });

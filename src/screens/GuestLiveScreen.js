@@ -884,7 +884,7 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
             activeOpacity={0.7}
             onPress={() => onBack && onBack()}
           >
-            <Ionicons name="chevron-back" size={22} color="#141518" />
+            <Ionicons name="chevron-back" size={22} color={colors.text} />
           </TouchableOpacity>
           <Text style={styles.headerTitle}>Dinleme Odası</Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
@@ -897,7 +897,7 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
                 activeOpacity={0.75}
                 onPress={() => setGuestSettingsOpen(true)}
               >
-                <Ionicons name="settings-outline" size={20} color="#141518" />
+                <Ionicons name="settings-outline" size={20} color={colors.text} />
               </TouchableOpacity>
             )}
           </View>
@@ -1196,7 +1196,7 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
                   setUnreadChat(0);
                 }}
               >
-                <Ionicons name="chatbubbles-outline" size={17} color="#141518" />
+                <Ionicons name="chatbubbles-outline" size={17} color={colors.text} />
                 <Text style={styles.handBtnText}>Sohbet</Text>
                 {unreadChat > 0 && (
                   <View style={styles.chatUnreadBadge}>
@@ -1332,11 +1332,11 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
           <View style={styles.fullPanelOverlay}>
             <View style={styles.fullPanelHeader}>
               <TouchableOpacity style={styles.headerBtn} onPress={() => setGuestSettingsOpen(false)}>
-                <Ionicons name="chevron-back" size={20} color="#141518" />
+                <Ionicons name="chevron-back" size={20} color={colors.text} />
               </TouchableOpacity>
               <Text style={[styles.headerTitle, { flex: 1 }]}>Dinleme Ayarları</Text>
               <TouchableOpacity style={styles.headerBtn} onPress={() => setGuestSettingsOpen(false)}>
-                <Ionicons name="close" size={18} color="#141518" />
+                <Ionicons name="close" size={18} color={colors.text} />
               </TouchableOpacity>
             </View>
 
@@ -1349,7 +1349,7 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
                 <Text style={styles.guestSetGroupLabel}>SES VE DİNLEME</Text>
 
                 <View style={styles.guestSetRow}>
-                  <Ionicons name={speakerMode ? 'volume-high-outline' : 'headset-outline'} size={21} color="#141518" />
+                  <Ionicons name={speakerMode ? 'volume-high-outline' : 'headset-outline'} size={21} color={colors.text} />
                   <View style={{ flex: 1 }}>
                     <Text style={styles.guestSetTitle}>Hoparlör Modu</Text>
                     <Text style={styles.guestSetSub}>
@@ -1360,7 +1360,7 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
                 </View>
 
                 <View style={styles.guestSetRow}>
-                  <Ionicons name="camera-outline" size={21} color="#141518" />
+                  <Ionicons name="camera-outline" size={21} color={colors.text} />
                   <View style={{ flex: 1 }}>
                     <Text style={styles.guestSetTitle}>Arka Plan / Kamera Dinleme</Text>
                     <Text style={styles.guestSetSub}>Fotoğraf çekerken veya ekran kilitliyken ses devam eder</Text>
@@ -1369,7 +1369,7 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
                 </View>
 
                 <View style={styles.guestSetRow}>
-                  <Ionicons name="megaphone-outline" size={21} color="#141518" />
+                  <Ionicons name="megaphone-outline" size={21} color={colors.text} />
                   <View style={{ flex: 1 }}>
                     <Text style={styles.guestSetTitle}>Kalabalık / Yüksek Ses</Text>
                     <Text style={styles.guestSetSub}>Gürültülü alanlarda rehber sesini ön planda tutar</Text>
@@ -1378,7 +1378,7 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
                 </View>
 
                 <View style={styles.guestSetRow}>
-                  <Ionicons name="notifications-outline" size={21} color="#141518" />
+                  <Ionicons name="notifications-outline" size={21} color={colors.text} />
                   <View style={{ flex: 1 }}>
                     <Text style={styles.guestSetTitle}>Toplanma Sayacı Titreşimi</Text>
                     <Text style={styles.guestSetSub}>Serbest zaman süresi dolduğunda titreşimle uyarır</Text>
@@ -1387,7 +1387,7 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
                 </View>
 
                 <View style={styles.guestSetRow}>
-                  <Ionicons name="flash-outline" size={21} color="#141518" />
+                  <Ionicons name="flash-outline" size={21} color={colors.text} />
                   <View style={{ flex: 1 }}>
                     <Text style={styles.guestSetTitle}>Sohbet Hızlı Kısayolları</Text>
                     <Text style={styles.guestSetSub}>Sohbette tek dokunuşlu hazır mesaj çubuğunu göster</Text>
@@ -1403,7 +1403,7 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
                 </View>
 
                 <View style={styles.guestSetRow}>
-                  <Ionicons name="chatbox-ellipses-outline" size={21} color="#141518" />
+                  <Ionicons name="chatbox-ellipses-outline" size={21} color={colors.text} />
                   <View style={{ flex: 1 }}>
                     <Text style={styles.guestSetTitle}>Canlı Altyazı (Erişilebilirlik)</Text>
                     <Text style={styles.guestSetSub}>Rehberin konuşmalarını ekranda anlık metin olarak gösterir</Text>
@@ -1441,8 +1441,8 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
 
               <View style={styles.guestSetGroup}>
                 <Text style={styles.guestSetGroupLabel}>SABİT TUR BİLGİLERİ</Text>
-                <Text style={{ fontSize: 14, fontWeight: '800', color: '#141518' }}>{activeRoom.tur_adi}</Text>
-                <Text style={{ fontSize: 12.5, color: '#64748B', fontWeight: '600' }}>
+                <Text style={{ fontSize: 14, fontWeight: '800', color: colors.text }}>{activeRoom.tur_adi}</Text>
+                <Text style={{ fontSize: 12.5, color: colors.textMuted, fontWeight: '600' }}>
                   Rehber: {activeRoom.rehber_adi} · Oda: {activeRoom.oda_kodu}
                 </Text>
                 {pinnedNotice ? (
@@ -1494,14 +1494,14 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
                   <Text style={styles.guestSetGroupLabel}>REHBERE HIZLI ULAŞ</Text>
                   <View style={{ flexDirection: 'row', gap: 10 }}>
                     <TouchableOpacity
-                      style={[styles.quickContactBtn, { backgroundColor: '#F1F5F9', flex: 1 }]}
+                      style={[styles.quickContactBtn, { backgroundColor: colors.surface, flex: 1 }]}
                       activeOpacity={0.85}
                       onPress={() => {
                         const tel = String(activeRoom.rehber_telefon).replace(/\s+/g, '');
                         Linking.openURL(`tel:${tel}`).catch(() => {});
                       }}
                     >
-                      <Ionicons name="call-outline" size={17} color="#141518" />
+                      <Ionicons name="call-outline" size={17} color={colors.text} />
                       <Text style={styles.quickContactText}>Rehberi Ara</Text>
                     </TouchableOpacity>
                     <TouchableOpacity
@@ -1546,7 +1546,7 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
                     onOpenVouchers();
                   }}
                 >
-                  <Ionicons name="ticket-outline" size={22} color="#141518" />
+                  <Ionicons name="ticket-outline" size={22} color={colors.text} />
                   <View style={{ flex: 1 }}>
                     <Text style={styles.guestSetTitle}>Seyahat Voucher'ım / Biletlerim</Text>
                     <Text style={styles.guestSetSub}>Ses kesilmeden rezervasyon voucher'ınızı açın</Text>
@@ -1585,11 +1585,11 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
           <View style={styles.fullPanelOverlay}>
             <View style={styles.fullPanelHeader}>
               <TouchableOpacity style={styles.headerBtn} onPress={() => setGuestProgramOpen(false)}>
-                <Ionicons name="chevron-back" size={20} color="#141518" />
+                <Ionicons name="chevron-back" size={20} color={colors.text} />
               </TouchableOpacity>
               <Text style={[styles.headerTitle, { flex: 1 }]}>Tur Programı</Text>
               <TouchableOpacity style={styles.headerBtn} onPress={() => setGuestProgramOpen(false)}>
-                <Ionicons name="close" size={18} color="#141518" />
+                <Ionicons name="close" size={18} color={colors.text} />
               </TouchableOpacity>
             </View>
             <ScrollView
@@ -1597,7 +1597,7 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
               showsVerticalScrollIndicator={false}
               contentContainerStyle={{ paddingBottom: 48, gap: 8 }}
             >
-              <Text style={{ fontSize: 16, fontWeight: '800', color: '#141518', marginBottom: 6 }}>
+              <Text style={{ fontSize: 16, fontWeight: '800', color: colors.text, marginBottom: 6 }}>
                 {activeRoom.tur_adi}
               </Text>
               {(activeRoom.program || 'Bu tur için detaylı program metni bulunmuyor.')
@@ -1668,7 +1668,7 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
               onBack && onBack();
             }}
           >
-            <Ionicons name="chevron-back" size={22} color="#141518" />
+            <Ionicons name="chevron-back" size={22} color={colors.text} />
           </TouchableOpacity>
           <Text style={styles.topTitle}>Canlı Yayın</Text>
           <View style={{ width: 38 }} />
@@ -1733,7 +1733,7 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
                     value={ratingComment}
                     onChangeText={setRatingComment}
                     placeholder="Kısa bir yorum ekleyin (isteğe bağlı)..."
-                    placeholderTextColor="#94A3B8"
+                    placeholderTextColor={colors.textMuted}
                     multiline
                     maxLength={240}
                   />
@@ -1791,7 +1791,7 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
                   onBack && onBack();
                 }}
               >
-                <Ionicons name="home-outline" size={18} color="#141518" />
+                <Ionicons name="home-outline" size={18} color={colors.text} />
                 <Text style={styles.flatBtnText}>Ana Sayfaya Dön</Text>
               </TouchableOpacity>
             </View>
@@ -1816,7 +1816,7 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
             else if (onBack) onBack();
           }}
         >
-          <Ionicons name="chevron-back" size={22} color="#141518" />
+          <Ionicons name="chevron-back" size={22} color={colors.text} />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>
           {method === 'code'
@@ -1868,7 +1868,7 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
             ) : (
               <View style={styles.heroIntro}>
                 <View style={styles.heroIconBox}>
-                  <Ionicons name="headset-outline" size={26} color="#141518" />
+                  <Ionicons name="headset-outline" size={26} color={colors.text} />
                 </View>
                 <Text style={styles.heroTitle}>Yayına nasıl katılmak istersiniz?</Text>
                 <Text style={styles.heroSub}>
@@ -1908,7 +1908,7 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
               activeOpacity={0.84}
               onPress={openQrScanner}
             >
-              <Ionicons name="qr-code-outline" size={18} color="#141518" />
+              <Ionicons name="qr-code-outline" size={18} color={colors.text} />
               <Text style={styles.flatBtnText}>QR Kod ile Katıl</Text>
             </TouchableOpacity>
 
@@ -1917,7 +1917,7 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
               activeOpacity={0.84}
               onPress={() => handlePickMethod('nearby')}
             >
-              <Ionicons name="wifi-outline" size={18} color="#141518" />
+              <Ionicons name="wifi-outline" size={18} color={colors.text} />
               <Text style={styles.flatBtnText}>Yakındakileri Bul (Wi-Fi)</Text>
             </TouchableOpacity>
 
@@ -1926,7 +1926,7 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
               activeOpacity={0.84}
               onPress={() => handlePickMethod('key')}
             >
-              <Ionicons name="key-outline" size={18} color="#141518" />
+              <Ionicons name="key-outline" size={18} color={colors.text} />
               <Text style={styles.flatBtnText}>Yedek Anahtar Kullan</Text>
             </TouchableOpacity>
           </View>
@@ -1993,7 +1993,7 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
                         justifyContent: 'center',
                       }}
                     >
-                      <Text style={{ fontSize: 22, fontWeight: '800', color: '#0F172A' }}>
+                      <Text style={{ fontSize: 22, fontWeight: '800', color: colors.text }}>
                         {ch}
                       </Text>
                     </View>
@@ -2031,7 +2031,7 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
                           setTimeout(() => pinInputRef.current?.focus(), 50);
                         }}
                       >
-                        <Text style={{ fontSize: 13, fontWeight: '700', color: '#64748B' }}>Farklı kod dene</Text>
+                        <Text style={{ fontSize: 13, fontWeight: '700', color: colors.textMuted }}>Farklı kod dene</Text>
                       </TouchableOpacity>
                     </>
                   )}
@@ -2059,7 +2059,7 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
                       activeOpacity={0.84}
                       onPress={openQrScanner}
                     >
-                      <Ionicons name="qr-code-outline" size={18} color="#141518" />
+                      <Ionicons name="qr-code-outline" size={18} color={colors.text} />
                       <Text style={styles.flatBtnText}>Kamera ile QR Kod Okut</Text>
                     </TouchableOpacity>
                   )}
@@ -2072,16 +2072,16 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
         {method === 'nearby' && (
           <View style={styles.sectionStack}>
             {scannedWifiInfo && (
-              <View style={{ backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 16, padding: 16, gap: 12, shadowColor: '#0F172A', shadowOpacity: 0.04, shadowRadius: 8, elevation: 2 }}>
+              <View style={{ backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, borderRadius: 16, padding: 16, gap: 12, shadowColor: '#0F172A', shadowOpacity: 0.04, shadowRadius: 8, elevation: 2 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-                  <View style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: '#FFF1F2', alignItems: 'center', justifyContent: 'center' }}>
+                  <View style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: isDark ? 'rgba(225,29,72,0.14)' : '#FFF1F2', alignItems: 'center', justifyContent: 'center' }}>
                     <Ionicons name="wifi" size={18} color={COLORS.primary} />
                   </View>
                   <View style={{ flex: 1 }}>
-                    <Text style={{ fontSize: 14, fontWeight: '800', color: '#141518' }}>
+                    <Text style={{ fontSize: 14, fontWeight: '800', color: colors.text }}>
                       Rehber Wi-Fi Bilgileri
                     </Text>
-                    <Text style={{ fontSize: 12, color: '#64748B', marginTop: 1 }}>
+                    <Text style={{ fontSize: 12, color: colors.textMuted, marginTop: 1 }}>
                       Önce bu ağa bağlanın, ardından Yenile'ye dokunun
                     </Text>
                   </View>
@@ -2090,18 +2090,18 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
                   </TouchableOpacity>
                 </View>
 
-                <View style={{ backgroundColor: '#F8FAFC', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 12, padding: 12, gap: 8 }}>
+                <View style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 12, padding: 12, gap: 8 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-                    <Text style={{ fontSize: 12, fontWeight: '600', color: '#64748B' }}>Ağ Adı</Text>
-                    <Text style={{ fontSize: 13.5, fontWeight: '800', color: '#141518', flexShrink: 1 }} numberOfLines={1}>
+                    <Text style={{ fontSize: 12, fontWeight: '600', color: colors.textMuted }}>Ağ Adı</Text>
+                    <Text style={{ fontSize: 13.5, fontWeight: '800', color: colors.text, flexShrink: 1 }} numberOfLines={1}>
                       {scannedWifiInfo.ssid || 'Rehber Wi-Fi'}
                     </Text>
                   </View>
                   {scannedWifiInfo.password ? (
-                    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, borderTopWidth: 1, borderTopColor: '#E2E8F0', paddingTop: 8 }}>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 8 }}>
                       <View style={{ flex: 1 }}>
-                        <Text style={{ fontSize: 11.5, fontWeight: '600', color: '#64748B' }}>Şifre</Text>
-                        <Text style={{ fontSize: 13.5, fontWeight: '800', color: '#141518', marginTop: 1 }} selectable>
+                        <Text style={{ fontSize: 11.5, fontWeight: '600', color: colors.textMuted }}>Şifre</Text>
+                        <Text style={{ fontSize: 13.5, fontWeight: '800', color: colors.text, marginTop: 1 }} selectable>
                           {scannedWifiInfo.password}
                         </Text>
                       </View>
@@ -2146,10 +2146,10 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
               </TouchableOpacity>
             </View>
             {connectedWifiSsid ? (
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#F8FAFC', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8 }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8 }}>
                 <Ionicons name="wifi" size={15} color="#0284C7" />
                 <Text style={{ fontSize: 12.5, fontWeight: '600', color: '#334155', flex: 1 }}>
-                  Şu an <Text style={{ fontWeight: '800', color: '#0F172A' }}>"{connectedWifiSsid}"</Text> ağına bağlısınız.
+                  Şu an <Text style={{ fontWeight: '800', color: colors.text }}>"{connectedWifiSsid}"</Text> ağına bağlısınız.
                 </Text>
               </View>
             ) : null}
@@ -2198,7 +2198,7 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
                     activeOpacity={0.85}
                     onPress={loadNearby}
                   >
-                    <Ionicons name="refresh-outline" size={16} color="#141518" />
+                    <Ionicons name="refresh-outline" size={16} color={colors.text} />
                     <Text style={[styles.flatBtnText, { fontSize: 13 }]}>Tekrar Tara</Text>
                   </TouchableOpacity>
                 </View>
@@ -2209,7 +2209,7 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
                   r.is_break ? (
                     <View
                       key={r.atama_id}
-                      style={[styles.nearbyCard, { backgroundColor: '#FFFBEB', borderColor: '#FDE68A' }]}
+                      style={[styles.nearbyCard, { backgroundColor: isDark ? 'rgba(245,158,11,0.14)' : '#FFFBEB', borderColor: '#FDE68A' }]}
                     >
                       <View style={{ flex: 1, gap: 4 }}>
                         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
@@ -2283,16 +2283,16 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
             ) : null}
 
             {/* Manuel Adres (IP) ile Bağlan — B Planı */}
-            <View style={{ marginTop: 12, backgroundColor: '#F8FAFC', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 14, padding: 14, gap: 10 }}>
+            <View style={{ marginTop: 12, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 14, padding: 14, gap: 10 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                <Ionicons name="globe-outline" size={16} color="#475569" />
-                <Text style={{ fontSize: 13, fontWeight: '700', color: '#141518' }}>Adresle Bağlan (Rehber IP)</Text>
+                <Ionicons name="globe-outline" size={16} color={colors.textMuted} />
+                <Text style={{ fontSize: 13, fontWeight: '700', color: colors.text }}>Adresle Bağlan (Rehber IP)</Text>
               </View>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                 <TextInput
-                  style={{ flex: 1, height: 42, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#CBD5E1', borderRadius: 10, paddingHorizontal: 12, fontSize: 13.5, color: '#141518' }}
+                  style={{ flex: 1, height: 42, backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border, borderRadius: 10, paddingHorizontal: 12, fontSize: 13.5, color: colors.text }}
                   placeholder="Örn: 192.168.43.1"
-                  placeholderTextColor="#94A3B8"
+                  placeholderTextColor={colors.textMuted}
                   value={manualIp}
                   onChangeText={setManualIp}
                   autoCapitalize="none"
@@ -2309,7 +2309,7 @@ export default function GuestLiveScreen({ user, initialMethod, initialRoomCode, 
                   <Text style={{ color: '#FFFFFF', fontWeight: '700', fontSize: 13.5 }}>Katıl</Text>
                 </TouchableOpacity>
               </View>
-              <Text style={{ fontSize: 11.5, color: '#64748B', lineHeight: 16 }}>
+              <Text style={{ fontSize: 11.5, color: colors.textMuted, lineHeight: 16 }}>
                 Otomatik tarama rehberi bulamazsa aynı Wi-Fi ağındaki rehberin IP adresini yazarak doğrudan bağlanabilirsiniz.
               </Text>
             </View>

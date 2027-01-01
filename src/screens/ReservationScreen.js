@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -635,7 +635,7 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
             onPress={() => (step === 2 ? setStep(1) : onBack?.())}
             style={styles.backBtn}
           >
-            <Ionicons name="arrow-back" size={22} color={COLORS.text} />
+            <Ionicons name="arrow-back" size={22} color={colors.text} />
           </TouchableOpacity>
         ) : (
           <View style={{ width: 30 }} />
@@ -676,7 +676,7 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
       {step === 3 && resultData ? (
         <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
           {/* ÜST DURUM & VOUCHER QR KARTI */}
-          <View style={{ backgroundColor: '#FFFFFF', borderRadius: 18, borderWidth: 1, borderColor: '#E2E8F0', padding: 20, alignItems: 'center', gap: 10 }}>
+          <View style={{ backgroundColor: colors.card, borderRadius: 18, borderWidth: 1, borderColor: colors.border, padding: 20, alignItems: 'center', gap: 10 }}>
             <View style={{ alignSelf: 'flex-end', backgroundColor: paymentPaid ? '#DCFCE7' : '#FEF3C7', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4, borderWidth: 1, borderColor: paymentPaid ? '#86EFAC' : '#FDE68A' }}>
               <Text style={[{ fontSize: 11, color: paymentPaid ? '#15803D' : '#B45309' }, FONTS.bold]}>
                 {paymentPaid ? 'Ödeme Onaylandı' : 'Ödeme Bekliyor'}
@@ -685,12 +685,12 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
             <View style={{ width: 64, height: 64, borderRadius: 32, backgroundColor: (gateway === 'kredi_karti' && !paymentPaid) ? '#EFF6FF' : '#ECFDF5', alignItems: 'center', justifyContent: 'center', marginTop: -8 }}>
               <Ionicons name={(gateway === 'kredi_karti' && !paymentPaid) ? 'card' : 'checkmark-circle'} size={40} color={(gateway === 'kredi_karti' && !paymentPaid) ? '#1D4ED8' : '#15804E'} />
             </View>
-            <Text style={[{ fontSize: 19, color: '#141518', textAlign: 'center' }, FONTS.bold]}>
+            <Text style={[{ fontSize: 19, color: colors.text, textAlign: 'center' }, FONTS.bold]}>
               {gateway === 'kredi_karti'
                 ? (paymentPaid ? 'Ödemeniz Onaylandı!' : '3D Secure Ödeme Bekleniyor')
                 : 'Rezervasyonunuz Alındı!'}
             </Text>
-            <Text style={[{ fontSize: 13, color: '#64748B', textAlign: 'center', lineHeight: 19 }, FONTS.regular]}>
+            <Text style={[{ fontSize: 13, color: colors.textMuted, textAlign: 'center', lineHeight: 19 }, FONTS.regular]}>
               {gateway === 'kredi_karti' && !paymentPaid
                 ? 'Rezervasyon kaydınız oluşturuldu. İşlemi tamamlamak için aşağıdaki butondan 3D Secure kart ödemenizi yapınız.'
                 : 'Talebiniz başarıyla kaydedildi. Ekibimiz en kısa sürede sizinle iletişime geçecektir.'}
@@ -699,21 +699,21 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
             <TouchableOpacity
               activeOpacity={0.8}
               onPress={() => Share.share({ message: `Düş Patikası Rezervasyon Kodum: ${resultData.reservation_code}` }).catch(() => {})}
-              style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#F8FAFC', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 10, paddingHorizontal: 14, paddingVertical: 8 }}
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 8 }}
             >
-              <Text style={[{ fontSize: 12, color: '#64748B' }, FONTS.medium]}>Rezervasyon Kodu:</Text>
+              <Text style={[{ fontSize: 12, color: colors.textMuted }, FONTS.medium]}>Rezervasyon Kodu:</Text>
               <Text style={[{ fontSize: 15, color: COLORS.primary }, FONTS.bold]}>#{resultData.reservation_code}</Text>
-              <Ionicons name="copy-outline" size={15} color="#64748B" />
+              <Ionicons name="copy-outline" size={15} color={colors.textMuted} />
             </TouchableOpacity>
           </View>
 
           {/* SIRADAKİ ADIMLAR (TIMELINE) */}
           <View style={[styles.formCard, SHADOWS.card, { gap: 12 }]}>
             <Text style={styles.blockTitle}>Sıradaki Adımlar</Text>
-            <View style={{ gap: 12, borderLeftWidth: 2, borderLeftColor: '#E2E8F0', paddingLeft: 14, marginLeft: 5 }}>
+            <View style={{ gap: 12, borderLeftWidth: 2, borderLeftColor: colors.border, paddingLeft: 14, marginLeft: 5 }}>
               <View>
                 <Text style={[{ fontSize: 13, color: '#15804E' }, FONTS.bold]}>1. Özet E-Postası Gönderildi</Text>
-                <Text style={[{ fontSize: 12, color: '#64748B', marginTop: 2 }, FONTS.regular]}>
+                <Text style={[{ fontSize: 12, color: colors.textMuted, marginTop: 2 }, FONTS.regular]}>
                   Rezervasyon detaylarınız {email} adresine iletildi.
                 </Text>
               </View>
@@ -727,7 +727,7 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                     ? '2. Acente Ofisinde Ödeme'
                     : '2. 3D Secure Ödeme Onayı'}
                 </Text>
-                <Text style={[{ fontSize: 12, color: '#64748B', marginTop: 2 }, FONTS.regular]}>
+                <Text style={[{ fontSize: 12, color: colors.textMuted, marginTop: 2 }, FONTS.regular]}>
                   {gateway === 'beni_arayin'
                     ? `Ödeme işlemi için ${telefon} numarasından sizinle iletişime geçeceğiz.`
                     : gateway === 'havale'
@@ -738,8 +738,8 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                 </Text>
               </View>
               <View>
-                <Text style={[{ fontSize: 13, color: '#141518' }, FONTS.bold]}>3. Rezervasyon Kesinleştirme</Text>
-                <Text style={[{ fontSize: 12, color: '#64748B', marginTop: 2 }, FONTS.regular]}>
+                <Text style={[{ fontSize: 13, color: colors.text }, FONTS.bold]}>3. Rezervasyon Kesinleştirme</Text>
+                <Text style={[{ fontSize: 12, color: colors.textMuted, marginTop: 2 }, FONTS.regular]}>
                   Ödeme sonrası tur belgeleriniz ve voucher'ınız hesabınıza tanımlanır.
                 </Text>
               </View>
@@ -763,12 +763,12 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
               ['Toplam Tutar', `${finalTotal.toLocaleString('tr-TR', { minimumFractionDigits: 2 })} ${tourPara}`],
             ].filter(Boolean).map(([k, v]) => (
               <View key={k} style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 12 }}>
-                <Text style={[{ fontSize: 12.5, color: '#64748B' }, FONTS.medium]}>{k}</Text>
+                <Text style={[{ fontSize: 12.5, color: colors.textMuted }, FONTS.medium]}>{k}</Text>
                 <Text style={[{ fontSize: 12.5, color: k === 'Toplam Tutar' ? COLORS.primary : k.startsWith('Kupon') || k.startsWith('Düş Puan') ? '#15804E' : '#141518', textAlign: 'right', flex: 1 }, FONTS.bold]}>{v}</Text>
               </View>
             ))}
             {tourPara !== 'TRY' ? (
-              <Text style={[{ fontSize: 11.5, color: '#64748B', textAlign: 'right' }, FONTS.medium]}>
+              <Text style={[{ fontSize: 11.5, color: colors.textMuted, textAlign: 'right' }, FONTS.medium]}>
                 ≈ {tryEquivalentTotal.toLocaleString('tr-TR', { minimumFractionDigits: 2 })} TRY
               </Text>
             ) : null}
@@ -779,16 +779,16 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
             <View style={[styles.formCard, SHADOWS.card, { gap: 8 }]}>
               <Text style={styles.blockTitle}>Katılımcı Bilgileri ({guests.length})</Text>
               {guests.map((g, gi) => (
-                <View key={gi} style={{ backgroundColor: '#F8FAFC', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 12, padding: 11, gap: 4 }}>
+                <View key={gi} style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 12, padding: 11, gap: 4 }}>
                   <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-                    <Text style={[{ fontSize: 13, color: '#141518', flex: 1 }, FONTS.bold]}>
+                    <Text style={[{ fontSize: 13, color: colors.text, flex: 1 }, FONTS.bold]}>
                       {g.oda}. Oda · {`${g.ad || ''} ${g.soyad || ''}`.trim() || `${gi + 1}. Yolcu`}
                     </Text>
                     <View style={{ backgroundColor: '#EFF6FF', borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2 }}>
                       <Text style={[{ fontSize: 10.5, color: '#1D4ED8' }, FONTS.bold]}>{g.tip || 'Yetişkin'}</Text>
                     </View>
                   </View>
-                  <Text style={[{ fontSize: 11.5, color: '#64748B' }, FONTS.regular]}>
+                  <Text style={[{ fontSize: 11.5, color: colors.textMuted }, FONTS.regular]}>
                     {[
                       g.cinsiyet ? `Cinsiyet: ${g.cinsiyet}` : null,
                       g.dogum_tarihi ? `Doğum: ${g.dogum_tarihi}` : null,
@@ -805,18 +805,18 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
             <View style={[styles.formCard, SHADOWS.card, { gap: 10 }]}>
               <Text style={styles.blockTitle}>Havale / EFT Banka Hesapları</Text>
               {(resultData.bank_accounts?.length > 0 ? resultData.bank_accounts : bankAccounts).map((b, bi) => (
-                <View key={b.id || bi} style={{ backgroundColor: '#F8FAFC', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 12, padding: 12, gap: 4 }}>
-                  <Text style={[{ fontSize: 13.5, color: '#141518' }, FONTS.bold]}>{b.banka_adi}</Text>
-                  <Text style={[{ fontSize: 12.5, color: '#475569' }, FONTS.medium]}>{b.hesap_sahibi}</Text>
+                <View key={b.id || bi} style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 12, padding: 12, gap: 4 }}>
+                  <Text style={[{ fontSize: 13.5, color: colors.text }, FONTS.bold]}>{b.banka_adi}</Text>
+                  <Text style={[{ fontSize: 12.5, color: colors.textMuted }, FONTS.medium]}>{b.hesap_sahibi}</Text>
                   <Text style={[{ fontSize: 12.5, color: COLORS.primary }, FONTS.bold]}>{b.iban}</Text>
                 </View>
               ))}
             </View>
           ) : null}
 
-          <View style={{ backgroundColor: '#F8FAFC', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 12, padding: 12, flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
-            <Ionicons name="information-circle-outline" size={18} color="#64748B" style={{ marginTop: 1 }} />
-            <Text style={[{ fontSize: 12, color: '#475569', flex: 1, lineHeight: 17 }, FONTS.regular]}>
+          <View style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 12, padding: 12, flexDirection: 'row', gap: 8, alignItems: 'flex-start' }}>
+            <Ionicons name="information-circle-outline" size={18} color={colors.textMuted} style={{ marginTop: 1 }} />
+            <Text style={[{ fontSize: 12, color: colors.textMuted, flex: 1, lineHeight: 17 }, FONTS.regular]}>
               Havale / EFT veya temsilci ödemelerinde rezervasyon kodunuzu paylaşmanız onay sürecini hızlandıracaktır. Destek: 0 212 975 08 75
             </Text>
           </View>
@@ -828,9 +828,9 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                 flex: 1,
                 height: 44,
                 borderRadius: 11,
-                backgroundColor: '#FFFFFF',
+                backgroundColor: colors.card,
                 borderWidth: 1,
-                borderColor: '#CBD5E1',
+                borderColor: colors.border,
                 flexDirection: 'row',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -838,8 +838,8 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
               }}
               onPress={() => setVoucherOpen(true)}
             >
-              <Ionicons name="document-text-outline" size={16} color="#141518" />
-              <Text style={[{ fontSize: 13.5, color: '#141518' }, FONTS.bold]}>Voucher</Text>
+              <Ionicons name="document-text-outline" size={16} color={colors.text} />
+              <Text style={[{ fontSize: 13.5, color: colors.text }, FONTS.bold]}>Voucher</Text>
             </TouchableOpacity>
             {user?.id ? (
               <TouchableOpacity
@@ -885,7 +885,7 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
               style={{ alignItems: 'center', paddingVertical: 10 }}
               onPress={() => onComplete && onComplete(resultData, 'home')}
             >
-              <Text style={[{ fontSize: 13, color: '#64748B' }, FONTS.bold]}>Ana Sayfaya Dön</Text>
+              <Text style={[{ fontSize: 13, color: colors.textMuted }, FONTS.bold]}>Ana Sayfaya Dön</Text>
             </TouchableOpacity>
           ) : null}
         </ScrollView>
@@ -910,7 +910,7 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                   activeOpacity={0.75}
                 >
                   <View style={styles.selectRowLeft}>
-                    <Ionicons name="calendar-outline" size={18} color={COLORS.textMuted} />
+                    <Ionicons name="calendar-outline" size={18} color={colors.textMuted} />
                     <Text style={styles.selectRowLabel}>Tur Tarihi</Text>
                     <Text style={styles.selectRowVal} numberOfLines={1}>
                       {activeDate?.baslangic_tarihi || tour?.selectedDate || 'Seçiniz'}
@@ -920,7 +920,7 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                     <Ionicons
                       name={dateOpen ? 'chevron-down' : 'chevron-forward'}
                       size={18}
-                      color={COLORS.textMuted}
+                      color={colors.textMuted}
                     />
                   )}
                 </TouchableOpacity>
@@ -956,7 +956,7 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                   activeOpacity={0.75}
                 >
                   <View style={styles.selectRowLeft}>
-                    <Ionicons name="people-outline" size={18} color={COLORS.textMuted} />
+                    <Ionicons name="people-outline" size={18} color={colors.textMuted} />
                     <Text style={styles.selectRowLabel}>Kişi Sayısı</Text>
                     <Text style={styles.selectRowVal}>
                       {totalAdults} Yetişkin{totalChildren > 0 ? `, ${totalChildren} Çocuk` : ''}
@@ -965,7 +965,7 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                   <Ionicons
                     name={guestOpen ? 'chevron-down' : 'chevron-forward'}
                     size={18}
-                    color={COLORS.textMuted}
+                    color={colors.textMuted}
                   />
                 </TouchableOpacity>
 
@@ -989,11 +989,11 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                           <Text style={styles.stepperLabel}>Yetişkin</Text>
                           <View style={styles.counterBtns}>
                             <TouchableOpacity style={styles.cBtn} onPress={() => updateRoom(rIdx, 'adults', -1, 1, 6)}>
-                              <Ionicons name="remove" size={15} color={COLORS.text} />
+                              <Ionicons name="remove" size={15} color={colors.text} />
                             </TouchableOpacity>
                             <Text style={styles.cVal}>{rm.adults}</Text>
                             <TouchableOpacity style={styles.cBtn} onPress={() => updateRoom(rIdx, 'adults', 1, 1, 6)}>
-                              <Ionicons name="add" size={15} color={COLORS.text} />
+                              <Ionicons name="add" size={15} color={colors.text} />
                             </TouchableOpacity>
                           </View>
                         </View>
@@ -1004,11 +1004,11 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                           </View>
                           <View style={styles.counterBtns}>
                             <TouchableOpacity style={styles.cBtn} onPress={() => updateRoom(rIdx, 'child06', -1, 0, 4)}>
-                              <Ionicons name="remove" size={15} color={COLORS.text} />
+                              <Ionicons name="remove" size={15} color={colors.text} />
                             </TouchableOpacity>
                             <Text style={styles.cVal}>{rm.child06}</Text>
                             <TouchableOpacity style={styles.cBtn} onPress={() => updateRoom(rIdx, 'child06', 1, 0, 4)}>
-                              <Ionicons name="add" size={15} color={COLORS.text} />
+                              <Ionicons name="add" size={15} color={colors.text} />
                             </TouchableOpacity>
                           </View>
                         </View>
@@ -1019,11 +1019,11 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                           </View>
                           <View style={styles.counterBtns}>
                             <TouchableOpacity style={styles.cBtn} onPress={() => updateRoom(rIdx, 'child712', -1, 0, 4)}>
-                              <Ionicons name="remove" size={15} color={COLORS.text} />
+                              <Ionicons name="remove" size={15} color={colors.text} />
                             </TouchableOpacity>
                             <Text style={styles.cVal}>{rm.child712}</Text>
                             <TouchableOpacity style={styles.cBtn} onPress={() => updateRoom(rIdx, 'child712', 1, 0, 4)}>
-                              <Ionicons name="add" size={15} color={COLORS.text} />
+                              <Ionicons name="add" size={15} color={colors.text} />
                             </TouchableOpacity>
                           </View>
                         </View>
@@ -1091,29 +1091,29 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
         <ScrollView style={styles.scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
           {/* Rezervasyon Özeti Kartı */}
           <View style={styles.summaryFlatCard}>
-            <Text style={[{ fontSize: 15, color: '#141518', marginBottom: 12 }, FONTS.bold]}>Rezervasyon Özeti</Text>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: '#F1F5F9' }}>
+            <Text style={[{ fontSize: 15, color: colors.text, marginBottom: 12 }, FONTS.bold]}>Rezervasyon Özeti</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: colors.border }}>
               {(tour?.resim_url || tour?.img_url || tour?.img || (Array.isArray(tour?.images) && tour.images[0])) ? (
                 <Image
                   source={{ uri: tour?.resim_url || tour?.img_url || tour?.img || tour.images[0] }}
                   style={styles.summaryThumb}
                 />
               ) : (
-                <View style={[styles.summaryThumb, { backgroundColor: '#FFF1F2', alignItems: 'center', justifyContent: 'center' }]}>
+                <View style={[styles.summaryThumb, { backgroundColor: isDark ? 'rgba(225,29,72,0.14)' : '#FFF1F2', alignItems: 'center', justifyContent: 'center' }]}>
                   <Ionicons name="airplane-outline" size={22} color={COLORS.primary} />
                 </View>
               )}
               <View style={{ flex: 1, gap: 3 }}>
-                <Text style={[{ fontSize: 13.5, color: '#141518' }, FONTS.bold]} numberOfLines={2}>
+                <Text style={[{ fontSize: 13.5, color: colors.text }, FONTS.bold]} numberOfLines={2}>
                   {tour?.baslik}
                 </Text>
-                <Text style={[{ fontSize: 11.5, color: '#64748B' }, FONTS.medium]} numberOfLines={1}>
+                <Text style={[{ fontSize: 11.5, color: colors.textMuted }, FONTS.medium]} numberOfLines={1}>
                   {[tour?.gunkonaklama, activeHotel?.otel_adi, tour?.ulasim].filter(Boolean).join(' • ') || `${guests.length} Kişi`}
                 </Text>
               </View>
             </View>
 
-            <View style={{ gap: 8, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: '#F1F5F9' }}>
+            <View style={{ gap: 8, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: colors.border }}>
               <View style={styles.kvRow}>
                 <Text style={styles.kvLabel}>Tur Tarihi</Text>
                 <Text style={styles.kvVal}>{activeDate?.baslangic_tarihi || tour?.selectedDate || '-'}</Text>
@@ -1148,13 +1148,13 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
 
             <View style={{ paddingTop: 12 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                <Text style={[{ fontSize: 14.5, color: '#141518' }, FONTS.bold]}>Toplam Tutar</Text>
-                <Text style={[{ fontSize: 17, color: '#141518' }, FONTS.bold]}>
+                <Text style={[{ fontSize: 14.5, color: colors.text }, FONTS.bold]}>Toplam Tutar</Text>
+                <Text style={[{ fontSize: 17, color: colors.text }, FONTS.bold]}>
                   {finalTotal.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {tourPara}
                 </Text>
               </View>
               {tourPara !== 'TRY' ? (
-                <Text style={[{ fontSize: 11.5, color: '#64748B', textAlign: 'right', marginTop: 3 }, FONTS.medium]}>
+                <Text style={[{ fontSize: 11.5, color: colors.textMuted, textAlign: 'right', marginTop: 3 }, FONTS.medium]}>
                   ≈ {tryEquivalentTotal.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} TRY (1 {tourPara} = {curRate.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} TL)
                 </Text>
               ) : null}
@@ -1199,36 +1199,36 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                   {adsoyad ? `${adsoyad} · ${telefon || email}` : 'Ad soyad, telefon ve adres'}
                 </Text>
               </View>
-              <Ionicons name={openSection === 'contact' ? 'chevron-up' : 'chevron-down'} size={18} color="#64748B" />
+              <Ionicons name={openSection === 'contact' ? 'chevron-up' : 'chevron-down'} size={18} color={colors.textMuted} />
             </TouchableOpacity>
 
             {openSection === 'contact' && (
               <View style={styles.accBody}>
                 <View style={styles.pillInputWrap}>
-                  <Ionicons name="person-outline" size={17} color="#64748B" />
-                  <TextInput style={styles.pillInput} value={adsoyad} onChangeText={setAdsoyad} placeholder="Ad Soyad *" placeholderTextColor="#94A3B8" />
+                  <Ionicons name="person-outline" size={17} color={colors.textMuted} />
+                  <TextInput style={styles.pillInput} value={adsoyad} onChangeText={setAdsoyad} placeholder="Ad Soyad *" placeholderTextColor={colors.textMuted} />
                 </View>
                 <View style={styles.pillInputWrap}>
-                  <Ionicons name="call-outline" size={17} color="#64748B" />
-                  <TextInput style={styles.pillInput} value={telefon} onChangeText={setTelefon} placeholder="Telefon Numarası *" placeholderTextColor="#94A3B8" keyboardType="phone-pad" />
+                  <Ionicons name="call-outline" size={17} color={colors.textMuted} />
+                  <TextInput style={styles.pillInput} value={telefon} onChangeText={setTelefon} placeholder="Telefon Numarası *" placeholderTextColor={colors.textMuted} keyboardType="phone-pad" />
                 </View>
                 <View style={styles.pillInputWrap}>
-                  <Ionicons name="mail-outline" size={17} color="#64748B" />
-                  <TextInput style={styles.pillInput} value={email} onChangeText={setEmail} placeholder="E-Posta Adresi *" placeholderTextColor="#94A3B8" keyboardType="email-address" autoCapitalize="none" />
+                  <Ionicons name="mail-outline" size={17} color={colors.textMuted} />
+                  <TextInput style={styles.pillInput} value={email} onChangeText={setEmail} placeholder="E-Posta Adresi *" placeholderTextColor={colors.textMuted} keyboardType="email-address" autoCapitalize="none" />
                 </View>
                 <View style={{ flexDirection: 'row', gap: 10 }}>
                   <View style={[styles.pillInputWrap, { flex: 1 }]}>
-                    <Ionicons name="globe-outline" size={17} color="#64748B" />
-                    <TextInput style={styles.pillInput} value={ulke} onChangeText={setUlke} placeholder="Ülke *" placeholderTextColor="#94A3B8" />
+                    <Ionicons name="globe-outline" size={17} color={colors.textMuted} />
+                    <TextInput style={styles.pillInput} value={ulke} onChangeText={setUlke} placeholder="Ülke *" placeholderTextColor={colors.textMuted} />
                   </View>
                   <View style={[styles.pillInputWrap, { flex: 1 }]}>
-                    <Ionicons name="location-outline" size={17} color="#64748B" />
-                    <TextInput style={styles.pillInput} value={sehir} onChangeText={setSehir} placeholder="Şehir *" placeholderTextColor="#94A3B8" />
+                    <Ionicons name="location-outline" size={17} color={colors.textMuted} />
+                    <TextInput style={styles.pillInput} value={sehir} onChangeText={setSehir} placeholder="Şehir *" placeholderTextColor={colors.textMuted} />
                   </View>
                 </View>
                 <View style={styles.pillInputWrap}>
-                  <Ionicons name="home-outline" size={17} color="#64748B" />
-                  <TextInput style={styles.pillInput} value={adres} onChangeText={setAdres} placeholder="Açık Adres" placeholderTextColor="#94A3B8" />
+                  <Ionicons name="home-outline" size={17} color={colors.textMuted} />
+                  <TextInput style={styles.pillInput} value={adres} onChangeText={setAdres} placeholder="Açık Adres" placeholderTextColor={colors.textMuted} />
                 </View>
 
                 <TouchableOpacity
@@ -1247,31 +1247,31 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                 </TouchableOpacity>
 
                 {faturaFarkli ? (
-                  <View style={{ gap: 10, padding: 12, backgroundColor: '#F8FAFC', borderRadius: 12, borderWidth: 1, borderColor: '#E2E8F0' }}>
+                  <View style={{ gap: 10, padding: 12, backgroundColor: colors.surface, borderRadius: 12, borderWidth: 1, borderColor: colors.border }}>
                     <View style={styles.pillInputWrap}>
-                      <Ionicons name="briefcase-outline" size={17} color="#64748B" />
-                      <TextInput style={styles.pillInput} value={faturaUnvan} onChangeText={setFaturaUnvan} placeholder="Firma / Kişi Ünvanı *" placeholderTextColor="#94A3B8" />
+                      <Ionicons name="briefcase-outline" size={17} color={colors.textMuted} />
+                      <TextInput style={styles.pillInput} value={faturaUnvan} onChangeText={setFaturaUnvan} placeholder="Firma / Kişi Ünvanı *" placeholderTextColor={colors.textMuted} />
                     </View>
                     <View style={{ flexDirection: 'row', gap: 10 }}>
                       <View style={[styles.pillInputWrap, { flex: 1 }]}>
-                        <Ionicons name="business-outline" size={17} color="#64748B" />
-                        <TextInput style={styles.pillInput} value={faturaVd} onChangeText={setFaturaVd} placeholder="Vergi Dairesi *" placeholderTextColor="#94A3B8" />
+                        <Ionicons name="business-outline" size={17} color={colors.textMuted} />
+                        <TextInput style={styles.pillInput} value={faturaVd} onChangeText={setFaturaVd} placeholder="Vergi Dairesi *" placeholderTextColor={colors.textMuted} />
                       </View>
                       <View style={[styles.pillInputWrap, { flex: 1 }]}>
-                        <Ionicons name="document-text-outline" size={17} color="#64748B" />
-                        <TextInput style={styles.pillInput} value={faturaVno} onChangeText={setFaturaVno} placeholder="Vergi / TC No *" placeholderTextColor="#94A3B8" keyboardType="number-pad" />
+                        <Ionicons name="document-text-outline" size={17} color={colors.textMuted} />
+                        <TextInput style={styles.pillInput} value={faturaVno} onChangeText={setFaturaVno} placeholder="Vergi / TC No *" placeholderTextColor={colors.textMuted} keyboardType="number-pad" />
                       </View>
                     </View>
                     <View style={styles.pillInputWrap}>
-                      <Ionicons name="location-outline" size={17} color="#64748B" />
-                      <TextInput style={styles.pillInput} value={faturaAdres} onChangeText={setFaturaAdres} placeholder="Fatura Açık Adresi *" placeholderTextColor="#94A3B8" />
+                      <Ionicons name="location-outline" size={17} color={colors.textMuted} />
+                      <TextInput style={styles.pillInput} value={faturaAdres} onChangeText={setFaturaAdres} placeholder="Fatura Açık Adresi *" placeholderTextColor={colors.textMuted} />
                     </View>
                   </View>
                 ) : null}
 
                 <View style={[styles.pillInputWrap, { height: 76, alignItems: 'flex-start', paddingTop: 10 }]}>
-                  <Ionicons name="chatbox-ellipses-outline" size={17} color="#64748B" style={{ marginTop: 2 }} />
-                  <TextInput style={[styles.pillInput, { height: 58, textAlignVertical: 'top' }]} value={notlar} onChangeText={setNotlar} placeholder="Özel notlarınız..." placeholderTextColor="#94A3B8" multiline />
+                  <Ionicons name="chatbox-ellipses-outline" size={17} color={colors.textMuted} style={{ marginTop: 2 }} />
+                  <TextInput style={[styles.pillInput, { height: 58, textAlignVertical: 'top' }]} value={notlar} onChangeText={setNotlar} placeholder="Özel notlarınız..." placeholderTextColor={colors.textMuted} multiline />
                 </View>
                 <TouchableOpacity style={styles.accNextLink} onPress={() => setOpenSection('guests')}>
                   <Text style={styles.accNextText}>Yolcu Bilgilerine Geç →</Text>
@@ -1294,7 +1294,7 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                 <Text style={styles.accTitle}>Yolcu Bilgileri ({guests.length} Kişi)</Text>
                 <Text style={styles.accSub}>Katılımcı kimlik, doğum ve biniş bilgileri</Text>
               </View>
-              <Ionicons name={openSection === 'guests' ? 'chevron-up' : 'chevron-down'} size={18} color="#64748B" />
+              <Ionicons name={openSection === 'guests' ? 'chevron-up' : 'chevron-down'} size={18} color={colors.textMuted} />
             </TouchableOpacity>
 
             {openSection === 'guests' && (
@@ -1309,38 +1309,38 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                         onPress={() => setOpenGuestIdx(isOpen ? -1 : gIdx)}
                       >
                         <View style={{ flex: 1 }}>
-                          <Text style={[{ fontSize: 13.5, color: '#141518' }, FONTS.bold]}>
+                          <Text style={[{ fontSize: 13.5, color: colors.text }, FONTS.bold]}>
                             {gIdx + 1}. Yolcu {gName ? `— ${gName}` : ''}
                           </Text>
-                          <Text style={[{ fontSize: 11.5, color: '#64748B' }, FONTS.medium]}>
+                          <Text style={[{ fontSize: 11.5, color: colors.textMuted }, FONTS.medium]}>
                             {g.oda}. Oda · {g.tip}
                           </Text>
                         </View>
-                        <Ionicons name={isOpen ? 'chevron-up' : 'chevron-down'} size={16} color="#64748B" />
+                        <Ionicons name={isOpen ? 'chevron-up' : 'chevron-down'} size={16} color={colors.textMuted} />
                       </TouchableOpacity>
 
                       {isOpen && (
                         <View style={{ gap: 10, paddingTop: 8 }}>
                           <View style={{ flexDirection: 'row', gap: 10 }}>
                             <View style={[styles.pillInputWrap, { flex: 1 }]}>
-                              <TextInput style={styles.pillInput} value={g.ad} onChangeText={(v) => updateGuest(gIdx, 'ad', v)} placeholder="Ad *" placeholderTextColor="#94A3B8" />
+                              <TextInput style={styles.pillInput} value={g.ad} onChangeText={(v) => updateGuest(gIdx, 'ad', v)} placeholder="Ad *" placeholderTextColor={colors.textMuted} />
                             </View>
                             <View style={[styles.pillInputWrap, { flex: 1 }]}>
-                              <TextInput style={styles.pillInput} value={g.soyad} onChangeText={(v) => updateGuest(gIdx, 'soyad', v)} placeholder="Soyad *" placeholderTextColor="#94A3B8" />
+                              <TextInput style={styles.pillInput} value={g.soyad} onChangeText={(v) => updateGuest(gIdx, 'soyad', v)} placeholder="Soyad *" placeholderTextColor={colors.textMuted} />
                             </View>
                           </View>
                           <View style={styles.pillInputWrap}>
-                            <Ionicons name="card-outline" size={17} color="#64748B" />
-                            <TextInput style={styles.pillInput} value={g.tc || ''} onChangeText={(v) => updateGuest(gIdx, 'tc', v.replace(/\D/g, '').slice(0, 11))} placeholder="T.C. Kimlik No (11 hane)" placeholderTextColor="#94A3B8" keyboardType="number-pad" maxLength={11} />
+                            <Ionicons name="card-outline" size={17} color={colors.textMuted} />
+                            <TextInput style={styles.pillInput} value={g.tc || ''} onChangeText={(v) => updateGuest(gIdx, 'tc', v.replace(/\D/g, '').slice(0, 11))} placeholder="T.C. Kimlik No (11 hane)" placeholderTextColor={colors.textMuted} keyboardType="number-pad" maxLength={11} />
                           </View>
                           <View style={{ flexDirection: 'row', gap: 10 }}>
                             <View style={[styles.pillInputWrap, { flex: 1 }]}>
-                              <Ionicons name="call-outline" size={17} color="#64748B" />
-                              <TextInput style={styles.pillInput} value={g.telefon} onChangeText={(v) => updateGuest(gIdx, 'telefon', v)} placeholder="Telefon" placeholderTextColor="#94A3B8" keyboardType="phone-pad" />
+                              <Ionicons name="call-outline" size={17} color={colors.textMuted} />
+                              <TextInput style={styles.pillInput} value={g.telefon} onChangeText={(v) => updateGuest(gIdx, 'telefon', v)} placeholder="Telefon" placeholderTextColor={colors.textMuted} keyboardType="phone-pad" />
                             </View>
                             <View style={[styles.pillInputWrap, { flex: 1 }]}>
-                              <Ionicons name="calendar-outline" size={17} color="#64748B" />
-                              <TextInput style={styles.pillInput} value={g.dogum_tarihi} onChangeText={(v) => updateGuest(gIdx, 'dogum_tarihi', v)} placeholder="GG.AA.YYYY" placeholderTextColor="#94A3B8" />
+                              <Ionicons name="calendar-outline" size={17} color={colors.textMuted} />
+                              <TextInput style={styles.pillInput} value={g.dogum_tarihi} onChangeText={(v) => updateGuest(gIdx, 'dogum_tarihi', v)} placeholder="GG.AA.YYYY" placeholderTextColor={colors.textMuted} />
                             </View>
                           </View>
                           <View style={{ flexDirection: 'row', gap: 10 }}>
@@ -1348,15 +1348,15 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                               style={[styles.pillInputWrap, { flex: 1, justifyContent: 'space-between' }]}
                               onPress={() => setSelectModal({ gIdx, field: 'cinsiyet', title: 'Cinsiyet Seçiniz', options: ['Erkek', 'Kadın'] })}
                             >
-                              <Text style={[{ fontSize: 13.5, color: '#141518' }, FONTS.medium]}>{g.cinsiyet || 'Cinsiyet'}</Text>
-                              <Ionicons name="chevron-down" size={16} color="#64748B" />
+                              <Text style={[{ fontSize: 13.5, color: colors.text }, FONTS.medium]}>{g.cinsiyet || 'Cinsiyet'}</Text>
+                              <Ionicons name="chevron-down" size={16} color={colors.textMuted} />
                             </TouchableOpacity>
                             <TouchableOpacity
                               style={[styles.pillInputWrap, { flex: 1, justifyContent: 'space-between' }]}
                               onPress={() => setSelectModal({ gIdx, field: 'binisyeri', title: 'Biniş Yeri Seçiniz', options: boardingOptions })}
                             >
-                              <Text style={[{ fontSize: 13.5, color: '#141518' }, FONTS.medium]}>{g.binisyeri || 'Biniş Yeri'}</Text>
-                              <Ionicons name="chevron-down" size={16} color="#64748B" />
+                              <Text style={[{ fontSize: 13.5, color: colors.text }, FONTS.medium]}>{g.binisyeri || 'Biniş Yeri'}</Text>
+                              <Ionicons name="chevron-down" size={16} color={colors.textMuted} />
                             </TouchableOpacity>
                           </View>
                         </View>
@@ -1387,7 +1387,7 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                   {payMethods.find((p) => p.key === gateway)?.label || 'Ödeme yöntemi seçiniz'}
                 </Text>
               </View>
-              <Ionicons name={openSection === 'payment' ? 'chevron-up' : 'chevron-down'} size={18} color="#64748B" />
+              <Ionicons name={openSection === 'payment' ? 'chevron-up' : 'chevron-down'} size={18} color={colors.textMuted} />
             </TouchableOpacity>
 
             {openSection === 'payment' && (
@@ -1395,8 +1395,8 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                 {user?.token && availablePoints > 0 ? (
                   <View style={styles.pointsCard}>
                     <View style={{ flex: 1, gap: 2 }}>
-                      <Text style={[{ fontSize: 13.5, color: '#141518' }, FONTS.bold]}>Düş Puan Kullan</Text>
-                      <Text style={[{ fontSize: 12, color: '#64748B' }, FONTS.medium]}>
+                      <Text style={[{ fontSize: 13.5, color: colors.text }, FONTS.bold]}>Düş Puan Kullan</Text>
+                      <Text style={[{ fontSize: 12, color: colors.textMuted }, FONTS.medium]}>
                         Mevcut: {availablePoints} Puan (-{Math.min(Math.max(0, total - kuponDiscount), pointsValueInTourCur).toFixed(2)} {tourPara})
                       </Text>
                     </View>
@@ -1417,7 +1417,7 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                         value={kuponKod}
                         onChangeText={setKuponKod}
                         placeholder="Promosyon Kodu"
-                        placeholderTextColor="#94A3B8"
+                        placeholderTextColor={colors.textMuted}
                         autoCapitalize="characters"
                       />
                       <TouchableOpacity style={styles.promoBtn} onPress={handleCheckCoupon}>
@@ -1432,7 +1432,7 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                   </>
                 ) : null}
 
-                <Text style={[{ fontSize: 14, color: '#141518', marginTop: 4 }, FONTS.bold]}>Ödeme Yöntemi</Text>
+                <Text style={[{ fontSize: 14, color: colors.text, marginTop: 4 }, FONTS.bold]}>Ödeme Yöntemi</Text>
                 <View style={styles.payGroup}>
                   {payMethods.map((g, idx) => {
                     const active = gateway === g.key;
@@ -1445,7 +1445,7 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                         ? 'business-outline'
                         : 'storefront-outline';
                     return (
-                      <View key={g.key} style={[styles.payGroupItem, idx > 0 && { borderTopWidth: 1, borderTopColor: '#E2E8F0' }]}>
+                      <View key={g.key} style={[styles.payGroupItem, idx > 0 && { borderTopWidth: 1, borderTopColor: colors.border }]}>
                         <TouchableOpacity
                           style={styles.payGroupHead}
                           activeOpacity={0.75}
@@ -1456,8 +1456,8 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                             size={19}
                             color={active ? '#0284C7' : '#94A3B8'}
                           />
-                          <Ionicons name={iconName} size={17} color="#64748B" />
-                          <Text style={[{ flex: 1, fontSize: 13.5, color: '#141518' }, active ? FONTS.bold : FONTS.medium]}>
+                          <Ionicons name={iconName} size={17} color={colors.textMuted} />
+                          <Text style={[{ flex: 1, fontSize: 13.5, color: colors.text }, active ? FONTS.bold : FONTS.medium]}>
                             {g.label}
                           </Text>
                           {g.key === 'kredi_karti' ? (
@@ -1476,15 +1476,15 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                         </TouchableOpacity>
 
                         {active && g.desc ? (
-                          <Text style={[{ fontSize: 12, color: '#64748B', marginTop: 6, marginLeft: 28, lineHeight: 17 }, FONTS.regular]}>
+                          <Text style={[{ fontSize: 12, color: colors.textMuted, marginTop: 6, marginLeft: 28, lineHeight: 17 }, FONTS.regular]}>
                             {g.desc}
                           </Text>
                         ) : null}
 
                         {active && g.key === 'kredi_karti' ? (
-                          <View style={{ marginTop: 10, marginLeft: 10, backgroundColor: '#F8FAFC', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 12, padding: 12, gap: 10 }}>
+                          <View style={{ marginTop: 10, marginLeft: 10, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 12, padding: 12, gap: 10 }}>
                             {(vbTestMode || garTestMode) ? (
-                              <View style={{ backgroundColor: '#FFFBEB', borderWidth: 1, borderColor: '#FDE68A', borderRadius: 10, padding: 10, gap: 6 }}>
+                              <View style={{ backgroundColor: isDark ? 'rgba(245,158,11,0.14)' : '#FFFBEB', borderWidth: 1, borderColor: '#FDE68A', borderRadius: 10, padding: 10, gap: 6 }}>
                                 <Text style={[{ fontSize: 11.5, color: '#92400E' }, FONTS.bold]}>
                                   Test Modu Aktif — Hızlı Test Kartı Doldur
                                 </Text>
@@ -1526,25 +1526,25 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                             <View style={{ gap: 4 }}>
                               <Text style={[{ fontSize: 12, color: '#334155' }, FONTS.bold]}>Kart Sahibinin Adı Soyadı *</Text>
                               <TextInput
-                                style={{ backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#CBD5E1', borderRadius: 10, paddingHorizontal: 12, height: 42, fontSize: 13.5, color: '#0F172A' }}
+                                style={{ backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, borderRadius: 10, paddingHorizontal: 12, height: 42, fontSize: 13.5, color: colors.text }}
                                 value={cardName}
                                 onChangeText={setCardName}
                                 placeholder="Kartın ön yüzündeki ad soyad"
-                                placeholderTextColor="#94A3B8"
+                                placeholderTextColor={colors.textMuted}
                                 autoCapitalize="words"
                               />
                             </View>
 
                             <View style={{ gap: 4 }}>
                               <Text style={[{ fontSize: 12, color: '#334155' }, FONTS.bold]}>Kart Numarası *</Text>
-                              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#CBD5E1', borderRadius: 10, paddingHorizontal: 12, height: 42 }}>
-                                <Ionicons name="card-outline" size={17} color="#64748B" />
+                              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, borderRadius: 10, paddingHorizontal: 12, height: 42 }}>
+                                <Ionicons name="card-outline" size={17} color={colors.textMuted} />
                                 <TextInput
-                                  style={{ flex: 1, fontSize: 14, color: '#0F172A' }}
+                                  style={{ flex: 1, fontSize: 14, color: colors.text }}
                                   value={cardNumber}
                                   onChangeText={handleCardNumberChange}
                                   placeholder="0000 0000 0000 0000"
-                                  placeholderTextColor="#94A3B8"
+                                  placeholderTextColor={colors.textMuted}
                                   keyboardType="number-pad"
                                   maxLength={19}
                                 />
@@ -1561,11 +1561,11 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                               <View style={{ flex: 1, gap: 4 }}>
                                 <Text style={[{ fontSize: 12, color: '#334155' }, FONTS.bold]}>Ay *</Text>
                                 <TextInput
-                                  style={{ backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#CBD5E1', borderRadius: 10, paddingHorizontal: 10, height: 42, fontSize: 13.5, color: '#0F172A', textAlign: 'center' }}
+                                  style={{ backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, borderRadius: 10, paddingHorizontal: 10, height: 42, fontSize: 13.5, color: colors.text, textAlign: 'center' }}
                                   value={cardExpMonth}
                                   onChangeText={(t) => setCardExpMonth(t.replace(/\D/g, '').slice(0, 2))}
                                   placeholder="12"
-                                  placeholderTextColor="#94A3B8"
+                                  placeholderTextColor={colors.textMuted}
                                   keyboardType="number-pad"
                                   maxLength={2}
                                 />
@@ -1573,11 +1573,11 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                               <View style={{ flex: 1, gap: 4 }}>
                                 <Text style={[{ fontSize: 12, color: '#334155' }, FONTS.bold]}>Yıl *</Text>
                                 <TextInput
-                                  style={{ backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#CBD5E1', borderRadius: 10, paddingHorizontal: 10, height: 42, fontSize: 13.5, color: '#0F172A', textAlign: 'center' }}
+                                  style={{ backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, borderRadius: 10, paddingHorizontal: 10, height: 42, fontSize: 13.5, color: colors.text, textAlign: 'center' }}
                                   value={cardExpYear}
                                   onChangeText={(t) => setCardExpYear(t.replace(/\D/g, '').slice(0, 2))}
                                   placeholder="28"
-                                  placeholderTextColor="#94A3B8"
+                                  placeholderTextColor={colors.textMuted}
                                   keyboardType="number-pad"
                                   maxLength={2}
                                 />
@@ -1585,11 +1585,11 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                               <View style={{ flex: 1.2, gap: 4 }}>
                                 <Text style={[{ fontSize: 12, color: '#334155' }, FONTS.bold]}>CVV *</Text>
                                 <TextInput
-                                  style={{ backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#CBD5E1', borderRadius: 10, paddingHorizontal: 10, height: 42, fontSize: 13.5, color: '#0F172A', textAlign: 'center' }}
+                                  style={{ backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, borderRadius: 10, paddingHorizontal: 10, height: 42, fontSize: 13.5, color: colors.text, textAlign: 'center' }}
                                   value={cardCvv}
                                   onChangeText={(t) => setCardCvv(t.replace(/\D/g, '').slice(0, 4))}
                                   placeholder="***"
-                                  placeholderTextColor="#94A3B8"
+                                  placeholderTextColor={colors.textMuted}
                                   keyboardType="number-pad"
                                   secureTextEntry
                                   maxLength={4}
@@ -1613,7 +1613,7 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                                         size={16}
                                         color={isSel ? COLORS.primary : '#94A3B8'}
                                       />
-                                      <Text style={[{ flex: 1, fontSize: 12, color: '#0F172A' }, isSel ? FONTS.bold : FONTS.medium]}>
+                                      <Text style={[{ flex: 1, fontSize: 12, color: colors.text }, isSel ? FONTS.bold : FONTS.medium]}>
                                         {opt.taksit === 1
                                           ? `${opt.label} — ${Number(opt.toplam).toLocaleString('tr-TR', { minimumFractionDigits: 2 })} TRY`
                                           : `${opt.label} — ${opt.taksit} x ${Number(opt.aylik).toLocaleString('tr-TR', { minimumFractionDigits: 2 })} TRY`}
@@ -1622,16 +1622,16 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                                   );
                                 })
                               ) : (
-                                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 6, paddingHorizontal: 8, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 8 }}>
+                                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 6, paddingHorizontal: 8, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, borderRadius: 8 }}>
                                   <Ionicons name="radio-button-on" size={16} color={COLORS.primary} />
-                                  <Text style={[{ flex: 1, fontSize: 12, color: '#0F172A' }, FONTS.bold]}>
+                                  <Text style={[{ flex: 1, fontSize: 12, color: colors.text }, FONTS.bold]}>
                                     Peşin (Tek Çekim) — {tryEquivalentTotal.toLocaleString('tr-TR', { minimumFractionDigits: 2 })} TRY
                                   </Text>
                                 </View>
                               )}
                             </View>
 
-                            <Text style={[{ fontSize: 11, color: '#64748B', lineHeight: 15 }, FONTS.regular]}>
+                            <Text style={[{ fontSize: 11, color: colors.textMuted, lineHeight: 15 }, FONTS.regular]}>
                               Güvenli Ödeme Yap dediğinizde kartınız ödenmeden rezervasyon kaydedilmez; 3D Secure onayı sonrası rezervasyonunuz tamamlanır.
                             </Text>
                           </View>
@@ -1640,10 +1640,10 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                         {active && g.key === 'havale' && bankAccounts.length > 0 ? (
                           <View style={{ gap: 8, marginTop: 10, marginLeft: 28 }}>
                             {bankAccounts.map((b, bi) => (
-                              <View key={b.id || bi} style={{ backgroundColor: '#F8FAFC', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 10, padding: 10, gap: 2 }}>
-                                <Text style={[{ fontSize: 12.5, color: '#141518' }, FONTS.bold]}>{b.banka_adi}</Text>
+                              <View key={b.id || bi} style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 10, padding: 10, gap: 2 }}>
+                                <Text style={[{ fontSize: 12.5, color: colors.text }, FONTS.bold]}>{b.banka_adi}</Text>
                                 {b.hesap_sahibi ? (
-                                  <Text style={[{ fontSize: 11.5, color: '#475569' }, FONTS.medium]}>{b.hesap_sahibi}</Text>
+                                  <Text style={[{ fontSize: 11.5, color: colors.textMuted }, FONTS.medium]}>{b.hesap_sahibi}</Text>
                                 ) : null}
                                 {b.iban ? (
                                   <Text style={[{ fontSize: 11.5, color: COLORS.primary }, FONTS.bold]}>{b.iban}</Text>
@@ -1742,7 +1742,7 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                     {contractType === 'tur' ? 'Rezervasyon ve Tur Satış Sözleşmesi' : 'Kişisel Verilerin Korunması'}
                   </Text>
                   <TouchableOpacity onPress={() => setKvkkModalOpen(false)} style={{ padding: 4 }}>
-                    <Ionicons name="close" size={22} color="#64748B" />
+                    <Ionicons name="close" size={22} color={colors.textMuted} />
                   </TouchableOpacity>
                 </View>
                 <ScrollView
@@ -1759,7 +1759,7 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                     }
                   }}
                 >
-                  <Text style={{ fontSize: 13, color: COLORS.text, lineHeight: 20 }}>
+                  <Text style={{ fontSize: 13, color: colors.text, lineHeight: 20 }}>
                     {contractType === 'tur'
                       ? (contractsData.paket_tur || 'Paket Tur ve Rezervasyon Satış Sözleşmesi koşulları geçerlidir.')
                       : (contractsData.kvkk || '6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında aydınlatma metni geçerlidir.')}
@@ -1816,11 +1816,11 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
               activeOpacity={1}
               onPress={() => setSelectModal(null)}
             >
-              <View style={{ backgroundColor: '#FFFFFF', borderTopLeftRadius: 20, borderTopRightRadius: 20, paddingHorizontal: 20, paddingTop: 18, paddingBottom: 28 }}>
+              <View style={{ backgroundColor: colors.card, borderTopLeftRadius: 20, borderTopRightRadius: 20, paddingHorizontal: 20, paddingTop: 18, paddingBottom: 28 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-                  <Text style={[{ fontSize: 16, color: '#141518' }, FONTS.bold]}>{selectModal?.title || 'Seçiniz'}</Text>
+                  <Text style={[{ fontSize: 16, color: colors.text }, FONTS.bold]}>{selectModal?.title || 'Seçiniz'}</Text>
                   <TouchableOpacity onPress={() => setSelectModal(null)}>
-                    <Ionicons name="close" size={22} color="#141518" />
+                    <Ionicons name="close" size={22} color={colors.text} />
                   </TouchableOpacity>
                 </View>
                 {(selectModal?.options || []).map((opt, idx) => {
@@ -1829,7 +1829,7 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                   return (
                     <TouchableOpacity
                       key={opt}
-                      style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 14, borderTopWidth: idx > 0 ? 1 : 0, borderTopColor: '#F1F5F9' }}
+                      style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 14, borderTopWidth: idx > 0 ? 1 : 0, borderTopColor: colors.border }}
                       onPress={() => {
                         if (selectModal) updateGuest(selectModal.gIdx, selectModal.field, opt);
                         setSelectModal(null);
@@ -1846,7 +1846,7 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
         </ScrollView>
         <View style={styles.bottomBar}>
           <View>
-            <Text style={[{ fontSize: 11.5, color: '#64748B' }, FONTS.medium]}>Ödenecek Tutar</Text>
+            <Text style={[{ fontSize: 11.5, color: colors.textMuted }, FONTS.medium]}>Ödenecek Tutar</Text>
             <Text style={[{ fontSize: 17, color: COLORS.primary }, FONTS.bold]}>
               {finalTotal.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {tour?.parabirim}
             </Text>
@@ -1895,11 +1895,11 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
           }
         }}
       >
-        <SafeAreaView style={{ flex: 1, backgroundColor: '#FFFFFF' }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: '#E2E8F0' }}>
+        <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: colors.border }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
               <Ionicons name="shield-checkmark" size={18} color="#15803D" />
-              <Text style={[{ fontSize: 15, color: '#0F172A' }, FONTS.bold]}>3D Secure Güvenli Ödeme</Text>
+              <Text style={[{ fontSize: 15, color: colors.text }, FONTS.bold]}>3D Secure Güvenli Ödeme</Text>
             </View>
             <TouchableOpacity
               onPress={() => {
@@ -1922,9 +1922,9 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
                     .catch(() => {});
                 }
               }}
-              style={{ paddingHorizontal: 12, paddingVertical: 6, backgroundColor: '#F1F5F9', borderRadius: 8 }}
+              style={{ paddingHorizontal: 12, paddingVertical: 6, backgroundColor: colors.surface, borderRadius: 8 }}
             >
-              <Text style={[{ fontSize: 13, color: '#475569' }, FONTS.bold]}>İptal / Kapat</Text>
+              <Text style={[{ fontSize: 13, color: colors.textMuted }, FONTS.bold]}>İptal / Kapat</Text>
             </TouchableOpacity>
           </View>
           {threeDState.url ? (
@@ -1935,9 +1935,9 @@ export default function ReservationScreen({ tour, user, onBack, onComplete }) {
               domStorageEnabled
               startInLoadingState
               renderLoading={() => (
-                <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, justifyContent: 'center', alignItems: 'center', backgroundColor: '#FFFFFF' }}>
+                <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, justifyContent: 'center', alignItems: 'center', backgroundColor: colors.card }}>
                   <ActivityIndicator size="large" color={COLORS.primary} />
-                  <Text style={[{ marginTop: 10, fontSize: 13, color: '#64748B' }, FONTS.medium]}>Banka 3D Secure ekranı yükleniyor...</Text>
+                  <Text style={[{ marginTop: 10, fontSize: 13, color: colors.textMuted }, FONTS.medium]}>Banka 3D Secure ekranı yükleniyor...</Text>
                 </View>
               )}
               onShouldStartLoadWithRequest={(req) => {

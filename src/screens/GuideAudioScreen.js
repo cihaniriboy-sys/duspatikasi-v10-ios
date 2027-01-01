@@ -1178,7 +1178,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
 
   if (isBroadcastView) {
     return (
-      <View style={{ flex: 1, backgroundColor: '#FFFFFF' }}>
+      <View style={{ flex: 1, backgroundColor: colors.background }}>
         {/* Standart Flat Üst Bar */}
         <View style={styles.lobbyTopBar}>
           <TouchableOpacity
@@ -1192,7 +1192,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
               }
             }}
           >
-            <Ionicons name="chevron-back" size={22} color="#141518" />
+            <Ionicons name="chevron-back" size={22} color={colors.text} />
           </TouchableOpacity>
           <Text style={styles.lobbyHeaderTitle}>Yayın Odası</Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
@@ -1212,7 +1212,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                   setSettingsOpen(true);
                 }}
               >
-                <Ionicons name="settings-outline" size={20} color="#141518" />
+                <Ionicons name="settings-outline" size={20} color={colors.text} />
               </TouchableOpacity>
             )}
           </View>
@@ -1301,7 +1301,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                 <View style={[styles.lobbyCard, { paddingVertical: 18, gap: 10 }]}>
                   <View style={styles.waitingWaveStage}>
                     <View style={styles.waitingIconCircle}>
-                      <Ionicons name="wifi" size={24} color="#141518" />
+                      <Ionicons name="wifi" size={24} color={colors.text} />
                     </View>
                   </View>
 
@@ -1309,10 +1309,10 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                     <>
                       <Text style={styles.waitingTitle}>Yerel Wi-Fi Ağı Oluşturun</Text>
                       {connectedWifiSsid ? (
-                        <View style={{ width: '100%', flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#F1F5F9', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10 }}>
+                        <View style={{ width: '100%', flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10 }}>
                           <Ionicons name="wifi" size={18} color="#0284C7" />
                           <Text style={{ flex: 1, fontSize: 12.5, fontWeight: '600', color: '#334155', lineHeight: 18 }}>
-                            <Text style={{ fontWeight: '800', color: '#0F172A' }}>"{connectedWifiSsid}"</Text> ağına bağlısınız. Dinleyiciler aynı Wi-Fi'ye bağlanır.
+                            <Text style={{ fontWeight: '800', color: colors.text }}>"{connectedWifiSsid}"</Text> ağına bağlısınız. Dinleyiciler aynı Wi-Fi'ye bağlanır.
                           </Text>
                         </View>
                       ) : null}
@@ -1374,10 +1374,10 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
 
                       <View style={styles.codePillBox}>
                         <Text style={styles.lobbyEyebrow}>AĞ ADI: {hotspotInfo.ssid}</Text>
-                        <Text style={{ fontSize: 15, fontWeight: '800', color: '#141518', marginTop: 2 }}>
+                        <Text style={{ fontSize: 15, fontWeight: '800', color: colors.text, marginTop: 2 }}>
                           Şifre: {hotspotInfo.password}
                         </Text>
-                        <Text style={{ fontSize: 11, color: '#64748B', marginTop: 2 }}>
+                        <Text style={{ fontSize: 11, color: colors.textMuted, marginTop: 2 }}>
                           Yerel IP: {hotspotInfo.ip}:3976 · İnternet gerekmez
                         </Text>
                       </View>
@@ -1400,7 +1400,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                     activeOpacity={0.85}
                     onPress={handleToggleBroadcast}
                   >
-                    <Ionicons name="mic-outline" size={30} color="#141518" />
+                    <Ionicons name="mic-outline" size={30} color={colors.text} />
                   </TouchableOpacity>
                   <View style={{ flex: 1 }}>
                     <Text style={styles.lobbyMicTitle}>Mikrofon Hazır</Text>
@@ -1435,7 +1435,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                     ]}
                   />
                   <View style={styles.waitingIconCircle}>
-                    <Ionicons name="people" size={23} color="#141518" />
+                    <Ionicons name="people" size={23} color={colors.text} />
                   </View>
                 </View>
                 <Text style={styles.waitingTitle}>
@@ -1472,7 +1472,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                           }).catch(() => {})
                         }
                       >
-                        <Ionicons name="share-outline" size={17} color="#141518" />
+                        <Ionicons name="share-outline" size={17} color={colors.text} />
                         <Text style={styles.lobbyFlatBtnText}>Kodu Paylaş</Text>
                       </TouchableOpacity>
 
@@ -1481,7 +1481,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                         activeOpacity={0.82}
                         onPress={() => setQrModalOpen(true)}
                       >
-                        <Ionicons name="qr-code-outline" size={17} color="#141518" />
+                        <Ionicons name="qr-code-outline" size={17} color={colors.text} />
                         <Text style={styles.lobbyFlatBtnText}>QR Kod Göster</Text>
                       </TouchableOpacity>
                     </View>
@@ -1496,7 +1496,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                   activeOpacity={0.85}
                   onPress={handleToggleBroadcast}
                 >
-                  <Ionicons name="mic-outline" size={30} color="#141518" />
+                  <Ionicons name="mic-outline" size={30} color={colors.text} />
                 </TouchableOpacity>
 
                 <View style={{ flex: 1 }}>
@@ -1731,7 +1731,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                   activeOpacity={0.82}
                   onPress={() => setQrModalOpen(true)}
                 >
-                  <Ionicons name="qr-code-outline" size={16} color="#141518" />
+                  <Ionicons name="qr-code-outline" size={16} color={colors.text} />
                   <Text style={styles.lobbyFlatBtnText}>Oda &amp; QR</Text>
                 </TouchableOpacity>
 
@@ -1742,7 +1742,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                       activeOpacity={0.82}
                       onPress={() => setAnnounceOpen(true)}
                     >
-                      <Ionicons name="megaphone-outline" size={16} color="#141518" />
+                      <Ionicons name="megaphone-outline" size={16} color={colors.text} />
                       <Text style={styles.lobbyFlatBtnText}>Duyuru</Text>
                     </TouchableOpacity>
 
@@ -1751,7 +1751,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                       activeOpacity={0.82}
                       onPress={handleOpenChat}
                     >
-                      <Ionicons name="chatbubbles-outline" size={16} color="#141518" />
+                      <Ionicons name="chatbubbles-outline" size={16} color={colors.text} />
                       <Text style={styles.lobbyFlatBtnText}>Sohbet</Text>
                       {unreadChat > 0 && (
                         <View style={styles.chatUnreadBadge}>
@@ -1768,7 +1768,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                     activeOpacity={0.82}
                     onPress={() => setProgramOpen(true)}
                   >
-                    <Ionicons name="map-outline" size={16} color="#141518" />
+                    <Ionicons name="map-outline" size={16} color={colors.text} />
                     <Text style={styles.lobbyFlatBtnText}>Tur Programı</Text>
                   </TouchableOpacity>
                 ) : null}
@@ -1797,7 +1797,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                     size={19}
                     color={offlineNeedsHotspot ? '#64748B' : '#FFFFFF'}
                   />
-                  <Text style={[styles.primaryBtnText, offlineNeedsHotspot && { color: '#64748B' }]}>
+                  <Text style={[styles.primaryBtnText, offlineNeedsHotspot && { color: colors.textMuted }]}>
                     {isLive
                       ? 'Yayını Bitir'
                       : offlineNeedsHotspot
@@ -1843,7 +1843,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                 style={styles.sheetIconBtn}
                 onPress={() => setListenersOpen(false)}
               >
-                <Ionicons name="chevron-back" size={20} color="#141518" />
+                <Ionicons name="chevron-back" size={20} color={colors.text} />
               </TouchableOpacity>
               <Text style={[styles.sheetTitle, { flex: 1 }]}>Dinleyici Odası ({liveListeners})</Text>
               <View style={{ flexDirection: 'row', gap: 8 }}>
@@ -1854,14 +1854,14 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                   <Ionicons
                     name={listenersViewMode === 'grid' ? 'list-outline' : 'grid-outline'}
                     size={18}
-                    color="#141518"
+                    color={colors.text}
                   />
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={styles.sheetIconBtn}
                   onPress={() => setListenersOpen(false)}
                 >
-                  <Ionicons name="close" size={18} color="#141518" />
+                  <Ionicons name="close" size={18} color={colors.text} />
                 </TouchableOpacity>
               </View>
             </View>
@@ -1942,14 +1942,14 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                 </Text>
                 {step === 'broadcast_offline' ? (
                   <View style={{ paddingVertical: 22, paddingHorizontal: 12, alignItems: 'center', gap: 6 }}>
-                    <Ionicons name={liveListeners > 0 ? 'people-outline' : 'radio-outline'} size={26} color="#64748B" />
-                    <Text style={{ fontSize: 13.5, fontWeight: '700', color: '#141518', textAlign: 'center' }}>
+                    <Ionicons name={liveListeners > 0 ? 'people-outline' : 'radio-outline'} size={26} color={colors.textMuted} />
+                    <Text style={{ fontSize: 13.5, fontWeight: '700', color: colors.text, textAlign: 'center' }}>
                       {liveListeners > 0
                         ? `Yerel Wi-Fi üzerinden ${liveListeners} dinleyici bağlı`
                         : 'Odada henüz bağlı dinleyici yok.'}
                     </Text>
                     {liveListeners > 0 ? (
-                      <Text style={{ fontSize: 12, color: '#64748B', textAlign: 'center', lineHeight: 17 }}>
+                      <Text style={{ fontSize: 12, color: colors.textMuted, textAlign: 'center', lineHeight: 17 }}>
                         Çevrimdışı modda yalnızca bağlı cihaz sayısı gösterilir; isim listesi internetli yayında görünür.
                       </Text>
                     ) : null}
@@ -1962,7 +1962,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                     <TextInput
                       style={styles.listenerSearchInput}
                       placeholder="Katılımcı ara..."
-                      placeholderTextColor="#94A3B8"
+                      placeholderTextColor={colors.textMuted}
                       value={listenerSearch}
                       onChangeText={setListenerSearch}
                     />
@@ -1981,7 +1981,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                   if (filtered.length === 0) {
                     return (
                       <View style={{ paddingVertical: 26, alignItems: 'center' }}>
-                        <Text style={{ fontSize: 13, color: '#64748B' }}>
+                        <Text style={{ fontSize: 13, color: colors.textMuted }}>
                           {roomParticipants.length === 0
                             ? 'Odada henüz bağlı dinleyici yok.'
                             : 'Aramanızla eşleşen katılımcı yok.'}
@@ -2124,7 +2124,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                 <TextInput
                   style={styles.pillInput}
                   placeholder="Özel duyuru yazın..."
-                  placeholderTextColor="#94A3B8"
+                  placeholderTextColor={colors.textMuted}
                   value={announceText}
                   onChangeText={setAnnounceText}
                 />
@@ -2159,25 +2159,25 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                 size={164}
               />
               {step === 'broadcast_offline' && hotspotInfo?.ssid ? (
-                <View style={{ width: '100%', backgroundColor: '#F8FAFC', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 12, paddingHorizontal: 14, paddingVertical: 10, gap: 4, marginTop: 4 }}>
-                  <Text style={{ fontSize: 12, color: '#64748B', textAlign: 'center' }}>
-                    Ağ Adı: <Text style={{ fontWeight: '800', color: '#141518' }} selectable>{hotspotInfo.ssid}</Text>
+                <View style={{ width: '100%', backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 10, gap: 4, marginTop: 4 }}>
+                  <Text style={{ fontSize: 12, color: colors.textMuted, textAlign: 'center' }}>
+                    Ağ Adı: <Text style={{ fontWeight: '800', color: colors.text }} selectable>{hotspotInfo.ssid}</Text>
                   </Text>
                   {hotspotInfo.password ? (
-                    <Text style={{ fontSize: 13, color: '#64748B', textAlign: 'center' }}>
+                    <Text style={{ fontSize: 13, color: colors.textMuted, textAlign: 'center' }}>
                       Şifre: <Text style={{ fontWeight: '800', color: COLORS.primary }} selectable>{hotspotInfo.password}</Text>
                     </Text>
                   ) : null}
                   {hotspotInfo.ip ? (
-                    <Text style={{ fontSize: 12, color: '#64748B', textAlign: 'center' }}>
-                      Yerel IP: <Text style={{ fontWeight: '800', color: '#141518' }} selectable>{hotspotInfo.ip}:{hotspotInfo.port || 3976}</Text>
+                    <Text style={{ fontSize: 12, color: colors.textMuted, textAlign: 'center' }}>
+                      Yerel IP: <Text style={{ fontWeight: '800', color: colors.text }} selectable>{hotspotInfo.ip}:{hotspotInfo.port || 3976}</Text>
                     </Text>
                   ) : null}
                 </View>
               ) : null}
               {step === 'broadcast_online' && activeTour?.yedek_anahtar ? (
                 <TouchableOpacity
-                  style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#F8FAFC', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8, marginTop: 4 }}
+                  style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8, marginTop: 4 }}
                   onPress={() => {
                     const yk = activeTour.yedek_anahtar;
                     if (Platform.OS === 'web' && typeof navigator !== 'undefined' && navigator.clipboard) {
@@ -2189,10 +2189,10 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                   }}
                 >
                   <Ionicons name="key-outline" size={16} color={COLORS.primary} />
-                  <Text style={{ fontSize: 13, fontWeight: '700', color: '#141518' }}>
+                  <Text style={{ fontSize: 13, fontWeight: '700', color: colors.text }}>
                     Yedek Anahtar: <Text style={{ color: COLORS.primary }}>{activeTour.yedek_anahtar}</Text>
                   </Text>
-                  <Ionicons name="copy-outline" size={14} color="#64748B" />
+                  <Ionicons name="copy-outline" size={14} color={colors.textMuted} />
                 </TouchableOpacity>
               ) : null}
               {isLive && isBleSupported() ? (
@@ -2256,7 +2256,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                     }
                   }}
                 >
-                  <Ionicons name="copy-outline" size={16} color="#141518" />
+                  <Ionicons name="copy-outline" size={16} color={colors.text} />
                   <Text style={styles.lobbyFlatBtnText}>Kopyala</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
@@ -2287,9 +2287,9 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                     width: '100%',
                     height: 48,
                     borderRadius: 14,
-                    backgroundColor: '#F1F5F9',
+                    backgroundColor: colors.surface,
                     borderWidth: 1,
-                    borderColor: '#E2E8F0',
+                    borderColor: colors.border,
                     flexDirection: 'row',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -2298,7 +2298,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                   activeOpacity={0.85}
                   onPress={() => confirmAndEndBroadcast(false)}
                 >
-                  <Ionicons name="pause-circle-outline" size={18} color="#141518" />
+                  <Ionicons name="pause-circle-outline" size={18} color={colors.text} />
                   <Text style={styles.lobbyFlatBtnText}>Mola Ver / Yayını Duraklat</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
@@ -2312,7 +2312,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                   style={{ paddingVertical: 8, alignItems: 'center' }}
                   onPress={() => setConfirmEndOpen(false)}
                 >
-                  <Text style={{ fontSize: 13.5, fontWeight: '700', color: '#64748B' }}>Vazgeç</Text>
+                  <Text style={{ fontSize: 13.5, fontWeight: '700', color: colors.textMuted }}>Vazgeç</Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -2380,11 +2380,11 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
           <View style={styles.fullPanelOverlay}>
             <View style={styles.fullPanelHeader}>
               <TouchableOpacity style={styles.sheetIconBtn} onPress={() => setSettingsOpen(false)}>
-                <Ionicons name="chevron-back" size={20} color="#141518" />
+                <Ionicons name="chevron-back" size={20} color={colors.text} />
               </TouchableOpacity>
               <Text style={[styles.sheetTitle, { flex: 1 }]}>Yayın Ayarları &amp; Araçlar</Text>
               <TouchableOpacity style={styles.sheetIconBtn} onPress={() => setSettingsOpen(false)}>
-                <Ionicons name="close" size={18} color="#141518" />
+                <Ionicons name="close" size={18} color={colors.text} />
               </TouchableOpacity>
             </View>
 
@@ -2433,7 +2433,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                 <TextInput
                   style={styles.settingsInput}
                   placeholder="Buluşma notu (ör: Otobüs önü / B Kapısı)"
-                  placeholderTextColor="#94A3B8"
+                  placeholderTextColor={colors.textMuted}
                   value={timerLabel}
                   onChangeText={setTimerLabel}
                 />
@@ -2480,7 +2480,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                   <TextInput
                     style={[styles.settingsInput, styles.compactInput, { flex: 1 }]}
                     placeholder="Ör: Otobüs Plakası 34 DP 123 · Kapı B"
-                    placeholderTextColor="#94A3B8"
+                    placeholderTextColor={colors.textMuted}
                     value={pinnedDraft}
                     onChangeText={setPinnedDraft}
                     maxLength={110}
@@ -2516,7 +2516,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                 </View>
                 {!quickRepliesEnabled && (
                   <View style={styles.tplHintBox}>
-                    <Ionicons name="information-circle-outline" size={14} color="#64748B" />
+                    <Ionicons name="information-circle-outline" size={14} color={colors.textMuted} />
                     <Text style={styles.tplHintText}>
                       Sohbet kısayolları kapalı. Açtığınızda seçili şablonlar görünür.
                     </Text>
@@ -2526,7 +2526,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                   <TextInput
                     style={[styles.settingsInput, styles.compactInput, { flex: 1 }]}
                     placeholder="Ör: Kahvaltı 07:30'da başlıyor"
-                    placeholderTextColor="#94A3B8"
+                    placeholderTextColor={colors.textMuted}
                     value={templateDraft}
                     onChangeText={setTemplateDraft}
                     maxLength={80}
@@ -2577,14 +2577,14 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                             style={styles.tplDeleteBtn}
                             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                           >
-                            <Ionicons name="trash-outline" size={18} color="#64748B" />
+                            <Ionicons name="trash-outline" size={18} color={colors.textMuted} />
                           </TouchableOpacity>
                         </View>
                       </View>
                     ))}
                   </View>
                 ) : (
-                  <Text style={{ fontSize: 12, color: '#64748B', lineHeight: 17 }}>
+                  <Text style={{ fontSize: 12, color: colors.textMuted, lineHeight: 17 }}>
                     Aktif hızlı şablon bulunmuyor. Yukarıdan yeni ekleyebilir veya varsayılanları yükleyebilirsiniz.
                   </Text>
                 )}
@@ -2618,11 +2618,11 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
           <View style={styles.fullPanelOverlay}>
             <View style={styles.fullPanelHeader}>
               <TouchableOpacity style={styles.sheetIconBtn} onPress={() => setProgramOpen(false)}>
-                <Ionicons name="chevron-back" size={20} color="#141518" />
+                <Ionicons name="chevron-back" size={20} color={colors.text} />
               </TouchableOpacity>
               <Text style={[styles.sheetTitle, { flex: 1 }]}>Tur Programı</Text>
               <TouchableOpacity style={styles.sheetIconBtn} onPress={() => setProgramOpen(false)}>
-                <Ionicons name="close" size={18} color="#141518" />
+                <Ionicons name="close" size={18} color={colors.text} />
               </TouchableOpacity>
             </View>
             <ScrollView
@@ -2630,7 +2630,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
               showsVerticalScrollIndicator={false}
               contentContainerStyle={{ paddingBottom: 48, gap: 8 }}
             >
-              <Text style={{ fontSize: 16, fontWeight: '800', color: '#141518', marginBottom: 6 }}>
+              <Text style={{ fontSize: 16, fontWeight: '800', color: colors.text, marginBottom: 6 }}>
                 {activeTour?.baslik || 'Tur Programı'}
               </Text>
               {(activeTour?.program || 'Bu tur için detaylı program metni bulunmuyor.')
@@ -2678,7 +2678,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
           }
         }}
       >
-        <Ionicons name="arrow-back" size={24} color={COLORS.text} />
+        <Ionicons name="arrow-back" size={24} color={colors.text} />
       </TouchableOpacity>
 
       {step === 'mode' && (
@@ -2691,7 +2691,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
 
           {assignedTours.length > 0 ? (
             <View style={{ marginBottom: 18 }}>
-              <Text style={{ fontSize: 12, fontWeight: '700', color: '#64748B', marginBottom: 8 }}>
+              <Text style={{ fontSize: 12, fontWeight: '700', color: colors.textMuted, marginBottom: 8 }}>
                 YAYIN YAPILACAK TUR
               </Text>
               <View style={{ gap: 8 }}>
@@ -2718,10 +2718,10 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                       }}
                     >
                       <View style={{ flex: 1, paddingRight: 8 }}>
-                        <Text style={{ fontSize: 13.5, fontWeight: '700', color: '#141518' }} numberOfLines={1}>
+                        <Text style={{ fontSize: 13.5, fontWeight: '700', color: colors.text }} numberOfLines={1}>
                           {t.baslik}
                         </Text>
-                        <Text style={{ fontSize: 11.5, color: '#64748B', marginTop: 2 }}>
+                        <Text style={{ fontSize: 11.5, color: colors.textMuted, marginTop: 2 }}>
                           {t.tarih} · {t.grup_adi}
                         </Text>
                       </View>
@@ -2739,7 +2739,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
             <View
               style={{
                 marginBottom: 18,
-                backgroundColor: '#F8FAFC',
+                backgroundColor: colors.surface,
                 borderColor: '#E8ECF1',
                 borderWidth: 1,
                 borderRadius: 14,
@@ -2755,17 +2755,17 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                   width: 36,
                   height: 36,
                   borderRadius: 10,
-                  backgroundColor: '#FFFFFF',
+                  backgroundColor: colors.card,
                   borderWidth: 1,
                   borderColor: '#E8ECF1',
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}
               >
-                <Ionicons name="calendar-outline" size={18} color="#64748B" />
+                <Ionicons name="calendar-outline" size={18} color={colors.textMuted} />
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 13, fontWeight: '700', color: '#141518' }}>
+                <Text style={{ fontSize: 13, fontWeight: '700', color: colors.text }}>
                   Aktif veya yaklaşan atanmış turunuz bulunmuyor.
                 </Text>
               </View>
@@ -2801,14 +2801,14 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
             activeOpacity={0.85}
           >
             <View style={styles.btnInner}>
-              <Ionicons name="wifi-outline" size={18} color={COLORS.text} />
+              <Ionicons name="wifi-outline" size={18} color={colors.text} />
               <Text style={styles.secondaryBtnText}>Çevrimdışı (Hotspot)</Text>
             </View>
           </TouchableOpacity>
 
           {guideUser ? (
             <TouchableOpacity
-              style={[styles.secondaryBtn, { borderColor: COLORS.primary, backgroundColor: '#FFF5F5', marginTop: 2 }]}
+              style={[styles.secondaryBtn, { borderColor: COLORS.primary, backgroundColor: isDark ? 'rgba(225,29,72,0.14)' : '#FFF1F2', marginTop: 2 }]}
               onPress={() => setStep('instant_pick')}
               activeOpacity={0.85}
             >
@@ -2871,17 +2871,17 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
             }}
           >
             <View style={styles.btnInner}>
-              <Ionicons name="wifi-outline" size={18} color={COLORS.text} />
+              <Ionicons name="wifi-outline" size={18} color={colors.text} />
               <Text style={styles.secondaryBtnText}>Çevrimdışı (Hotspot) →</Text>
             </View>
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={[styles.secondaryBtn, { backgroundColor: '#FFFFFF', borderWidth: 0, marginTop: 4 }]}
+            style={[styles.secondaryBtn, { backgroundColor: colors.card, borderWidth: 0, marginTop: 4 }]}
             activeOpacity={0.75}
             onPress={() => setStep('lobby')}
           >
-            <Text style={[styles.secondaryBtnText, { color: '#64748B' }]}>← Geri Dön</Text>
+            <Text style={[styles.secondaryBtnText, { color: colors.textMuted }]}>← Geri Dön</Text>
           </TouchableOpacity>
         </View>
       )}
@@ -2899,11 +2899,11 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
           </Text>
 
           <View style={[styles.pillInputWrap, SHADOWS.card]}>
-            <Ionicons name="mail-outline" size={18} color={COLORS.textMuted} />
+            <Ionicons name="mail-outline" size={18} color={colors.textMuted} />
             <TextInput
               style={styles.pillInput}
               placeholder="Rehber E-Posta"
-              placeholderTextColor={COLORS.textMuted}
+              placeholderTextColor={colors.textMuted}
               value={email}
               onChangeText={setEmail}
               keyboardType="email-address"
@@ -2912,17 +2912,17 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
           </View>
 
           <View style={styles.pillInputWrap}>
-            <Ionicons name="lock-closed-outline" size={18} color={COLORS.textMuted} />
+            <Ionicons name="lock-closed-outline" size={18} color={colors.textMuted} />
             <TextInput
               style={styles.pillInput}
               placeholder="Şifre"
-              placeholderTextColor={COLORS.textMuted}
+              placeholderTextColor={colors.textMuted}
               value={password}
               onChangeText={setPassword}
               secureTextEntry={!showPass}
             />
             <TouchableOpacity onPress={() => setShowPass(!showPass)} style={{ padding: 4 }}>
-              <Ionicons name={showPass ? 'eye-off-outline' : 'eye-outline'} size={18} color={COLORS.textMuted} />
+              <Ionicons name={showPass ? 'eye-off-outline' : 'eye-outline'} size={18} color={colors.textMuted} />
             </TouchableOpacity>
           </View>
 
@@ -2990,13 +2990,13 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
           </Text>
 
           <View style={styles.pillInputWrap}>
-            <Ionicons name="mail-outline" size={18} color={COLORS.textMuted} />
+            <Ionicons name="mail-outline" size={18} color={colors.textMuted} />
             <TextInput
               style={styles.pillInput}
               value={email}
               onChangeText={setEmail}
               placeholder="Kayıtlı Rehber E-Posta Adresiniz"
-              placeholderTextColor={COLORS.textMuted}
+              placeholderTextColor={colors.textMuted}
               autoCapitalize="none"
               keyboardType="email-address"
             />
@@ -3124,39 +3124,39 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
           </Text>
 
           <View style={styles.pillInputWrap}>
-            <Ionicons name="person-outline" size={18} color={COLORS.textMuted} />
-            <TextInput style={styles.pillInput} placeholder="Ad Soyad *" placeholderTextColor={COLORS.textMuted} value={adSoyad} onChangeText={setAdSoyad} />
+            <Ionicons name="person-outline" size={18} color={colors.textMuted} />
+            <TextInput style={styles.pillInput} placeholder="Ad Soyad *" placeholderTextColor={colors.textMuted} value={adSoyad} onChangeText={setAdSoyad} />
           </View>
           <View style={styles.pillInputWrap}>
-            <Ionicons name="mail-outline" size={18} color={COLORS.textMuted} />
-            <TextInput style={styles.pillInput} placeholder="E-Posta Adresi *" placeholderTextColor={COLORS.textMuted} value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none" />
+            <Ionicons name="mail-outline" size={18} color={colors.textMuted} />
+            <TextInput style={styles.pillInput} placeholder="E-Posta Adresi *" placeholderTextColor={colors.textMuted} value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none" />
           </View>
           <View style={styles.pillInputWrap}>
-            <Ionicons name="call-outline" size={18} color={COLORS.textMuted} />
-            <TextInput style={styles.pillInput} placeholder="05XX XXX XX XX *" placeholderTextColor={COLORS.textMuted} value={telefon} onChangeText={formatPhone} keyboardType="phone-pad" maxLength={14} />
+            <Ionicons name="call-outline" size={18} color={colors.textMuted} />
+            <TextInput style={styles.pillInput} placeholder="05XX XXX XX XX *" placeholderTextColor={colors.textMuted} value={telefon} onChangeText={formatPhone} keyboardType="phone-pad" maxLength={14} />
           </View>
           <View style={styles.pillInputWrap}>
-            <Ionicons name="lock-closed-outline" size={18} color={COLORS.textMuted} />
-            <TextInput style={styles.pillInput} placeholder="Şifre (En az 6 karakter) *" placeholderTextColor={COLORS.textMuted} value={password} onChangeText={setPassword} secureTextEntry={!showPass} />
+            <Ionicons name="lock-closed-outline" size={18} color={colors.textMuted} />
+            <TextInput style={styles.pillInput} placeholder="Şifre (En az 6 karakter) *" placeholderTextColor={colors.textMuted} value={password} onChangeText={setPassword} secureTextEntry={!showPass} />
             <TouchableOpacity onPress={() => setShowPass(!showPass)} style={{ padding: 4 }}>
-              <Ionicons name={showPass ? 'eye-off-outline' : 'eye-outline'} size={18} color={COLORS.textMuted} />
+              <Ionicons name={showPass ? 'eye-off-outline' : 'eye-outline'} size={18} color={colors.textMuted} />
             </TouchableOpacity>
           </View>
           <View style={styles.pillInputWrap}>
-            <Ionicons name="location-outline" size={18} color={COLORS.textMuted} />
-            <TextInput style={styles.pillInput} placeholder="Şehir" placeholderTextColor={COLORS.textMuted} value={sehir} onChangeText={setSehir} />
+            <Ionicons name="location-outline" size={18} color={colors.textMuted} />
+            <TextInput style={styles.pillInput} placeholder="Şehir" placeholderTextColor={colors.textMuted} value={sehir} onChangeText={setSehir} />
           </View>
           <View style={styles.pillInputWrap}>
-            <Ionicons name="briefcase-outline" size={18} color={COLORS.textMuted} />
-            <TextInput style={styles.pillInput} placeholder="Deneyim (Yıl)" placeholderTextColor={COLORS.textMuted} value={deneyim} onChangeText={setDeneyim} keyboardType="number-pad" />
+            <Ionicons name="briefcase-outline" size={18} color={colors.textMuted} />
+            <TextInput style={styles.pillInput} placeholder="Deneyim (Yıl)" placeholderTextColor={colors.textMuted} value={deneyim} onChangeText={setDeneyim} keyboardType="number-pad" />
           </View>
           <View style={styles.pillInputWrap}>
-            <Ionicons name="language-outline" size={18} color={COLORS.textMuted} />
-            <TextInput style={styles.pillInput} placeholder="Bildiğiniz Diller (Örn: Türkçe, İngilizce)" placeholderTextColor={COLORS.textMuted} value={diller} onChangeText={setDiller} />
+            <Ionicons name="language-outline" size={18} color={colors.textMuted} />
+            <TextInput style={styles.pillInput} placeholder="Bildiğiniz Diller (Örn: Türkçe, İngilizce)" placeholderTextColor={colors.textMuted} value={diller} onChangeText={setDiller} />
           </View>
           <View style={styles.pillInputWrap}>
-            <Ionicons name="compass-outline" size={18} color={COLORS.textMuted} />
-            <TextInput style={styles.pillInput} placeholder="Uzmanlık Alanları / Bölgeler" placeholderTextColor={COLORS.textMuted} value={uzmanlik} onChangeText={setUzmanlik} />
+            <Ionicons name="compass-outline" size={18} color={colors.textMuted} />
+            <TextInput style={styles.pillInput} placeholder="Uzmanlık Alanları / Bölgeler" placeholderTextColor={colors.textMuted} value={uzmanlik} onChangeText={setUzmanlik} />
           </View>
 
           <TouchableOpacity style={styles.gCheckRow} onPress={() => setGKullanimOnay(!gKullanimOnay)}>
@@ -3203,7 +3203,7 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                       : 'Kullanım Koşulları'}
                   </Text>
                   <TouchableOpacity style={styles.sheetIconBtn} onPress={() => setGContractModal(null)}>
-                    <Ionicons name="close" size={18} color="#141518" />
+                    <Ionicons name="close" size={18} color={colors.text} />
                   </TouchableOpacity>
                 </View>
                 <ScrollView
@@ -3251,11 +3251,11 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
           <Text style={styles.subtitle}>Rehberinizden aldığınız oda kodunu girin.</Text>
 
           <View style={[styles.pillInputWrap, SHADOWS.card]}>
-            <Ionicons name="key-outline" size={18} color={COLORS.textMuted} />
+            <Ionicons name="key-outline" size={18} color={colors.textMuted} />
             <TextInput
               style={styles.pillInput}
               placeholder="Örn: DP-4829"
-              placeholderTextColor={COLORS.textMuted}
+              placeholderTextColor={colors.textMuted}
               value={roomCode}
               onChangeText={setRoomCode}
               autoCapitalize="characters"

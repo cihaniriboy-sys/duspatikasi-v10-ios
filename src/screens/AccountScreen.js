@@ -1,4 +1,4 @@
-import React, { useState, useEffect , useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import {
   View,
   Text,
@@ -621,7 +621,7 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
         <View style={styles.gpRoot}>
           <View style={styles.gpTopBar}>
             <TouchableOpacity style={styles.gpBackBtn} activeOpacity={0.7} onPress={() => setGuideSubPage(null)}>
-              <Ionicons name="chevron-back" size={22} color="#141518" />
+              <Ionicons name="chevron-back" size={22} color={colors.text} />
             </TouchableOpacity>
             <Text style={styles.gpHeaderTitle}>Cihazlarım</Text>
             <View style={styles.gpBackBtn} />
@@ -696,7 +696,7 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
         <View style={styles.gpRoot}>
           <View style={styles.gpTopBar}>
             <TouchableOpacity style={styles.gpBackBtn} activeOpacity={0.7} onPress={() => setGuideSubPage(null)}>
-              <Ionicons name="chevron-back" size={22} color="#141518" />
+              <Ionicons name="chevron-back" size={22} color={colors.text} />
             </TouchableOpacity>
             <Text style={styles.gpHeaderTitle}>{isPassPage ? 'Şifre Değiştir' : 'Kişisel Bilgilerim'}</Text>
             <View style={styles.gpBackBtn} />
@@ -719,43 +719,43 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
             {isPassPage ? (
               <View style={{ gap: 11 }}>
                 <View style={styles.gpPillInputWrap}>
-                  <Ionicons name="lock-closed-outline" size={18} color="#64748B" />
+                  <Ionicons name="lock-closed-outline" size={18} color={colors.textMuted} />
                   <TextInput
                     style={styles.gpPillInput}
                     value={gCurPass}
                     onChangeText={setGCurPass}
                     placeholder="Mevcut Şifre *"
-                    placeholderTextColor="#64748B"
+                    placeholderTextcolor={colors.textMuted}
                     secureTextEntry={!showCurPass}
                   />
                   <TouchableOpacity onPress={() => setShowCurPass((v) => !v)}>
-                    <Ionicons name={showCurPass ? 'eye-off-outline' : 'eye-outline'} size={18} color="#64748B" />
+                    <Ionicons name={showCurPass ? 'eye-off-outline' : 'eye-outline'} size={18} color={colors.textMuted} />
                   </TouchableOpacity>
                 </View>
 
                 <View style={styles.gpPillInputWrap}>
-                  <Ionicons name="key-outline" size={18} color="#64748B" />
+                  <Ionicons name="key-outline" size={18} color={colors.textMuted} />
                   <TextInput
                     style={styles.gpPillInput}
                     value={gNewPass}
                     onChangeText={setGNewPass}
                     placeholder="Yeni Şifre (En az 6 karakter) *"
-                    placeholderTextColor="#64748B"
+                    placeholderTextcolor={colors.textMuted}
                     secureTextEntry={!showNewPass}
                   />
                   <TouchableOpacity onPress={() => setShowNewPass((v) => !v)}>
-                    <Ionicons name={showNewPass ? 'eye-off-outline' : 'eye-outline'} size={18} color="#64748B" />
+                    <Ionicons name={showNewPass ? 'eye-off-outline' : 'eye-outline'} size={18} color={colors.textMuted} />
                   </TouchableOpacity>
                 </View>
 
                 <View style={styles.gpPillInputWrap}>
-                  <Ionicons name="key-outline" size={18} color="#64748B" />
+                  <Ionicons name="key-outline" size={18} color={colors.textMuted} />
                   <TextInput
                     style={styles.gpPillInput}
                     value={gNewPass2}
                     onChangeText={setGNewPass2}
                     placeholder="Yeni Şifre (Tekrar) *"
-                    placeholderTextColor="#64748B"
+                    placeholderTextcolor={colors.textMuted}
                     secureTextEntry={!showNewPass}
                   />
                 </View>
@@ -776,83 +776,83 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
             ) : (
               <View style={{ gap: 11 }}>
                 <View style={styles.gpPillInputWrap}>
-                  <Ionicons name="person-outline" size={18} color="#64748B" />
+                  <Ionicons name="person-outline" size={18} color={colors.textMuted} />
                   <TextInput
                     style={styles.gpPillInput}
                     value={gAdSoyad}
                     onChangeText={setGAdSoyad}
                     placeholder="Ad Soyad *"
-                    placeholderTextColor="#64748B"
+                    placeholderTextcolor={colors.textMuted}
                   />
                 </View>
 
                 <View style={styles.gpPillInputWrap}>
-                  <Ionicons name="mail-outline" size={18} color="#64748B" />
+                  <Ionicons name="mail-outline" size={18} color={colors.textMuted} />
                   <TextInput
                     style={styles.gpPillInput}
                     value={gEmail}
                     onChangeText={setGEmail}
                     placeholder="E-Posta Adresi *"
-                    placeholderTextColor="#64748B"
+                    placeholderTextcolor={colors.textMuted}
                     autoCapitalize="none"
                     keyboardType="email-address"
                   />
                 </View>
 
                 <View style={styles.gpPillInputWrap}>
-                  <Ionicons name="call-outline" size={18} color="#64748B" />
+                  <Ionicons name="call-outline" size={18} color={colors.textMuted} />
                   <TextInput
                     style={styles.gpPillInput}
                     value={gTelefon}
                     onChangeText={setGTelefon}
                     placeholder="05XX XXX XX XX *"
-                    placeholderTextColor="#64748B"
+                    placeholderTextcolor={colors.textMuted}
                     keyboardType="phone-pad"
                   />
                 </View>
 
                 <View style={styles.gpPillInputWrap}>
-                  <Ionicons name="location-outline" size={18} color="#64748B" />
+                  <Ionicons name="location-outline" size={18} color={colors.textMuted} />
                   <TextInput
                     style={styles.gpPillInput}
                     value={gSehir}
                     onChangeText={setGSehir}
                     placeholder="Şehir"
-                    placeholderTextColor="#64748B"
+                    placeholderTextcolor={colors.textMuted}
                   />
                 </View>
 
                 <View style={styles.gpPillInputWrap}>
-                  <Ionicons name="briefcase-outline" size={18} color="#64748B" />
+                  <Ionicons name="briefcase-outline" size={18} color={colors.textMuted} />
                   <TextInput
                     style={styles.gpPillInput}
                     value={gDeneyim}
                     onChangeText={setGDeneyim}
                     placeholder="Deneyim (Yıl)"
-                    placeholderTextColor="#64748B"
+                    placeholderTextcolor={colors.textMuted}
                     keyboardType="numeric"
                   />
                 </View>
 
                 <View style={styles.gpPillInputWrap}>
-                  <Ionicons name="language-outline" size={18} color="#64748B" />
+                  <Ionicons name="language-outline" size={18} color={colors.textMuted} />
                   <TextInput
                     style={styles.gpPillInput}
                     value={gDiller}
                     onChangeText={setGDiller}
                     placeholder="Bildiğiniz Diller (Örn: Türkçe, İngilizce)"
-                    placeholderTextColor="#64748B"
+                    placeholderTextcolor={colors.textMuted}
                   />
                 </View>
 
                 <View style={styles.gpPillInputWrap}>
-                  <Ionicons name="compass-outline" size={18} color="#64748B" />
+                  <Ionicons name="compass-outline" size={18} color={colors.textMuted} />
                   <TextInput
                     style={styles.gpPillInput}
                     value={gUzmanlik}
                     onChangeText={setGUzmanlik}
                     placeholder="Uzmanlık Alanları / Bölgeler"
-                    placeholderTextColor="#64748B"
+                    placeholderTextcolor={colors.textMuted}
                   />
                 </View>
 
@@ -880,19 +880,19 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
         <View style={styles.gpRoot}>
           <View style={styles.gpTopBar}>
             <TouchableOpacity style={styles.gpBackBtn} activeOpacity={0.7} onPress={onBack}>
-              <Ionicons name="chevron-back" size={22} color="#141518" />
+              <Ionicons name="chevron-back" size={22} color={colors.text} />
             </TouchableOpacity>
             <Text style={styles.gpHeaderTitle}>Profilim</Text>
             <View style={styles.gpBackBtn} />
           </View>
           <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 28, gap: 12 }}>
-            <View style={{ width: 64, height: 64, borderRadius: 20, backgroundColor: '#F1F5F9', alignItems: 'center', justifyContent: 'center' }}>
-              <Ionicons name="cloud-offline-outline" size={32} color="#64748B" />
+            <View style={{ width: 64, height: 64, borderRadius: 20, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' }}>
+              <Ionicons name="cloud-offline-outline" size={32} color={colors.textMuted} />
             </View>
-            <Text style={{ fontSize: 17, fontWeight: '800', color: '#141518', textAlign: 'center' }}>
+            <Text style={{ fontSize: 17, fontWeight: '800', color: colors.text, textAlign: 'center' }}>
               İnternet Bağlantınız Yok
             </Text>
-            <Text style={{ fontSize: 13.5, color: '#64748B', textAlign: 'center', lineHeight: 20 }}>
+            <Text style={{ fontSize: 13.5, color: colors.textMuted, textAlign: 'center', lineHeight: 20 }}>
               Hesap bilgilerinizi ve rezervasyonlarınızı görmek için internete bağlanın. Turdaysanız alt menüden Rehberim sekmesine geçip Wi-Fi ile dinleyebilirsiniz.
             </Text>
             <TouchableOpacity
@@ -944,7 +944,7 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
               onPress={openPersonalEdit}
             >
               <View style={styles.gpIconBox}>
-                <Ionicons name="person-outline" size={18} color="#141518" />
+                <Ionicons name="person-outline" size={18} color={colors.text} />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.gpRowTitle}>Kişisel Bilgilerim</Text>
@@ -961,7 +961,7 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
               onPress={openPasswordEdit}
             >
               <View style={styles.gpIconBox}>
-                <Ionicons name="lock-closed-outline" size={18} color="#141518" />
+                <Ionicons name="lock-closed-outline" size={18} color={colors.text} />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.gpRowTitle}>Şifre Değiştir</Text>
@@ -978,7 +978,7 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
               onPress={() => onGoSessions && onGoSessions()}
             >
               <View style={styles.gpIconBox}>
-                <Ionicons name="time-outline" size={18} color="#141518" />
+                <Ionicons name="time-outline" size={18} color={colors.text} />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.gpRowTitle}>Oturum Geçmişim</Text>
@@ -994,7 +994,7 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
           <View style={styles.gpGroupCard}>
             <View style={styles.gpRow}>
               <View style={styles.gpIconBox}>
-                <Ionicons name="mic-outline" size={18} color="#141518" />
+                <Ionicons name="mic-outline" size={18} color={colors.text} />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.gpRowTitle}>Sürekli Mikrofon (Varsayılan)</Text>
@@ -1019,7 +1019,7 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
 
             <View style={styles.gpRow}>
               <View style={styles.gpIconBox}>
-                <Ionicons name="ear-outline" size={18} color="#141518" />
+                <Ionicons name="ear-outline" size={18} color={colors.text} />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.gpRowTitle}>Dış Gürültü Engelleme (Online)</Text>
@@ -1065,7 +1065,7 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
               }}
             >
               <View style={styles.gpIconBox}>
-                <Ionicons name="wifi-outline" size={18} color="#141518" />
+                <Ionicons name="wifi-outline" size={18} color={colors.text} />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.gpRowTitle}>Çevrimdışı Yayın (Hotspot)</Text>
@@ -1086,7 +1086,7 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
               onPress={() => setGuideSubPage('devices')}
             >
               <View style={styles.gpIconBox}>
-                <Ionicons name="phone-portrait-outline" size={18} color="#141518" />
+                <Ionicons name="phone-portrait-outline" size={18} color={colors.text} />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.gpRowTitle}>Cihazlarım</Text>
@@ -1109,7 +1109,7 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
               onPress={() => setSupportModal({ open: true, mode: 'support' })}
             >
               <View style={styles.gpIconBox}>
-                <Ionicons name="headset-outline" size={18} color="#141518" />
+                <Ionicons name="headset-outline" size={18} color={colors.text} />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.gpRowTitle}>Destek & İletişim</Text>
@@ -1124,7 +1124,7 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
               onPress={() => setSupportModal({ open: true, mode: 'about' })}
             >
               <View style={styles.gpIconBox}>
-                <Ionicons name="document-text-outline" size={18} color="#141518" />
+                <Ionicons name="document-text-outline" size={18} color={colors.text} />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.gpRowTitle}>Hakkımızda & Sözleşmeler</Text>
@@ -1141,7 +1141,7 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
           <View style={styles.gpGroupCard}>
             <View style={styles.gpRow}>
               <View style={styles.gpIconBox}>
-                <Ionicons name="information-circle-outline" size={18} color="#141518" />
+                <Ionicons name="information-circle-outline" size={18} color={colors.text} />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.gpRowTitle}>Uygulama Sürümü</Text>
@@ -1282,7 +1282,7 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
           <View style={styles.gpRoot}>
             <View style={styles.gpTopBar}>
               <TouchableOpacity style={styles.gpBackBtn} activeOpacity={0.7} onPress={() => setSelectedRez(null)}>
-                <Ionicons name="chevron-back" size={22} color="#141518" />
+                <Ionicons name="chevron-back" size={22} color={colors.text} />
               </TouchableOpacity>
               <Text style={[styles.gpHeaderTitle, FONTS.bold]}>Rezervasyon Detayı</Text>
               <View style={styles.gpBackBtn} />
@@ -1290,10 +1290,10 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
 
             <ScrollView contentContainerStyle={styles.gpScroll} showsVerticalScrollIndicator={false}>
               {/* Tur Özeti Kartı */}
-              <View style={{ backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E8ECF1', borderRadius: 14, padding: 14, marginBottom: 14, gap: 12 }}>
+              <View style={{ backgroundColor: colors.card, borderWidth: 1, borderColor: '#E8ECF1', borderRadius: 14, padding: 14, marginBottom: 14, gap: 12 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <View style={{ backgroundColor: '#F8FAFC', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 8, paddingHorizontal: 10, paddingVertical: 4 }}>
-                    <Text style={[{ fontSize: 12, color: '#141518' }, FONTS.bold]}>
+                  <View style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 4 }}>
+                    <Text style={[{ fontSize: 12, color: colors.text }, FONTS.bold]}>
                       #{selectedRez.reservation_code}
                     </Text>
                   </View>
@@ -1305,11 +1305,11 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
                 <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
                   <Image
                     source={{ uri: selectedRez.tur_resim || DEFAULT_TOUR_IMAGE }}
-                    style={{ width: 68, height: 68, borderRadius: 12, backgroundColor: '#F1F5F9' }}
+                    style={{ width: 68, height: 68, borderRadius: 12, backgroundColor: colors.surface }}
                     resizeMode="cover"
                   />
                   <View style={{ flex: 1, gap: 4 }}>
-                    <Text style={[{ fontSize: 15, color: '#141518', lineHeight: 20 }, FONTS.bold]} numberOfLines={2}>
+                    <Text style={[{ fontSize: 15, color: colors.text, lineHeight: 20 }, FONTS.bold]} numberOfLines={2}>
                       {selectedRez.tur_adi || `Tur #${selectedRez.tur_id}`}
                     </Text>
                     <Text style={[{ fontSize: 15, color: COLORS.primary }, FONTS.bold]}>
@@ -1332,9 +1332,9 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
                   ['Kayıt Tarihi', selectedRez.rezervasyon_tarihi || '-'],
                   ...(selectedRez.notlar ? [['Rezervasyon Notu', selectedRez.notlar]] : []),
                 ].map(([k, v], i) => (
-                  <View key={k} style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 11, borderTopWidth: i > 0 ? 1 : 0, borderTopColor: '#F1F5F9', gap: 12 }}>
-                    <Text style={[{ fontSize: 13, color: '#64748B' }, FONTS.medium]}>{k}</Text>
-                    <Text style={[{ fontSize: 13, color: '#141518', flex: 1, textAlign: 'right' }, FONTS.bold]}>{v}</Text>
+                  <View key={k} style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 11, borderTopWidth: i > 0 ? 1 : 0, borderTopColor: colors.border, gap: 12 }}>
+                    <Text style={[{ fontSize: 13, color: colors.textMuted }, FONTS.medium]}>{k}</Text>
+                    <Text style={[{ fontSize: 13, color: colors.text, flex: 1, textAlign: 'right' }, FONTS.bold]}>{v}</Text>
                   </View>
                 ))}
               </View>
@@ -1349,9 +1349,9 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
                       ['Vergi / TC No', selectedRez.fatura_vergi_no || '-'],
                       ['Fatura Adresi', selectedRez.fatura_adres || '-'],
                     ].map(([k, v], i) => (
-                      <View key={k} style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 11, borderTopWidth: i > 0 ? 1 : 0, borderTopColor: '#F1F5F9', gap: 12 }}>
-                        <Text style={[{ fontSize: 13, color: '#64748B' }, FONTS.medium]}>{k}</Text>
-                        <Text style={[{ fontSize: 13, color: '#141518', flex: 1, textAlign: 'right' }, FONTS.bold]}>{v}</Text>
+                      <View key={k} style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 11, borderTopWidth: i > 0 ? 1 : 0, borderTopColor: colors.border, gap: 12 }}>
+                        <Text style={[{ fontSize: 13, color: colors.textMuted }, FONTS.medium]}>{k}</Text>
+                        <Text style={[{ fontSize: 13, color: colors.text, flex: 1, textAlign: 'right' }, FONTS.bold]}>{v}</Text>
                       </View>
                     ))}
                   </View>
@@ -1364,14 +1364,14 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
                   <Text style={[styles.gpSectionLabel, { marginBottom: 12 }, FONTS.bold]}>KATILIMCI BİLGİLERİ (ODADA KALANLAR)</Text>
                   <View style={{ gap: 10 }}>
                     {selectedRez.misafirler.map((m, mi) => (
-                      <View key={mi} style={{ backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E8ECF1', borderRadius: 14, padding: 14, gap: 8 }}>
+                      <View key={mi} style={{ backgroundColor: colors.card, borderWidth: 1, borderColor: '#E8ECF1', borderRadius: 14, padding: 14, gap: 8 }}>
                         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                          <Text style={[{ fontSize: 14, color: '#141518' }, FONTS.bold]}>
+                          <Text style={[{ fontSize: 14, color: colors.text }, FONTS.bold]}>
                             {mi + 1}. {m.adsoyad || 'Katılımcı'}
                           </Text>
                           <View style={{ flexDirection: 'row', gap: 6 }}>
-                            <View style={{ backgroundColor: '#F8FAFC', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 8, paddingHorizontal: 8, paddingVertical: 3 }}>
-                              <Text style={[{ fontSize: 11, color: '#475569' }, FONTS.bold]}>{m.oda ? `${m.oda}. Oda` : '1. Oda'}</Text>
+                            <View style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 3 }}>
+                              <Text style={[{ fontSize: 11, color: colors.textMuted }, FONTS.bold]}>{m.oda ? `${m.oda}. Oda` : '1. Oda'}</Text>
                             </View>
                             <View style={{ backgroundColor: '#FEF2F2', borderWidth: 1, borderColor: '#FECACA', borderRadius: 8, paddingHorizontal: 8, paddingVertical: 3 }}>
                               <Text style={[{ fontSize: 11, color: COLORS.primary }, FONTS.bold]}>{m.tip || 'Yetişkin'}</Text>
@@ -1379,10 +1379,10 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
                           </View>
                         </View>
                         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
-                          {m.telefon ? <Text style={[{ fontSize: 12.5, color: '#64748B' }, FONTS.regular]}>Tel: {m.telefon}</Text> : null}
-                          {m.tc ? <Text style={[{ fontSize: 12.5, color: '#64748B' }, FONTS.regular]}>TC: {m.tc}</Text> : null}
-                          {m.dogumtarihi ? <Text style={[{ fontSize: 12.5, color: '#64748B' }, FONTS.regular]}>Doğum: {m.dogumtarihi}</Text> : null}
-                          {m.binisyeri ? <Text style={[{ fontSize: 12.5, color: '#64748B' }, FONTS.regular]}>Biniş: {m.binisyeri}</Text> : null}
+                          {m.telefon ? <Text style={[{ fontSize: 12.5, color: colors.textMuted }, FONTS.regular]}>Tel: {m.telefon}</Text> : null}
+                          {m.tc ? <Text style={[{ fontSize: 12.5, color: colors.textMuted }, FONTS.regular]}>TC: {m.tc}</Text> : null}
+                          {m.dogumtarihi ? <Text style={[{ fontSize: 12.5, color: colors.textMuted }, FONTS.regular]}>Doğum: {m.dogumtarihi}</Text> : null}
+                          {m.binisyeri ? <Text style={[{ fontSize: 12.5, color: colors.textMuted }, FONTS.regular]}>Biniş: {m.binisyeri}</Text> : null}
                         </View>
                       </View>
                     ))}
@@ -1391,8 +1391,8 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
               ) : null}
 
               {selectedRez.notlar ? (
-                <View style={{ backgroundColor: '#F8FAFC', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 12, padding: 14, marginBottom: 14 }}>
-                  <Text style={[{ fontSize: 12, color: '#64748B', marginBottom: 4 }, FONTS.semibold]}>Notlar</Text>
+                <View style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 12, padding: 14, marginBottom: 14 }}>
+                  <Text style={[{ fontSize: 12, color: colors.textMuted, marginBottom: 4 }, FONTS.semibold]}>Notlar</Text>
                   <Text style={[{ fontSize: 13, color: '#334155', lineHeight: 19 }, FONTS.regular]}>{selectedRez.notlar}</Text>
                 </View>
               ) : null}
@@ -1405,16 +1405,16 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
                   gap: 8,
                   height: 48,
                   borderRadius: 14,
-                  backgroundColor: '#F8FAFC',
+                  backgroundColor: colors.surface,
                   borderWidth: 1,
-                  borderColor: '#E2E8F0',
+                  borderColor: colors.border,
                   marginTop: 4,
                 }}
                 activeOpacity={0.85}
                 onPress={() => setVoucherOpen(true)}
               >
-                <Ionicons name="document-text-outline" size={18} color="#141518" />
-                <Text style={[{ fontSize: 14, color: '#141518' }, FONTS.bold]}>Voucher Görüntüle</Text>
+                <Ionicons name="document-text-outline" size={18} color={colors.text} />
+                <Text style={[{ fontSize: 14, color: colors.text }, FONTS.bold]}>Voucher Görüntüle</Text>
               </TouchableOpacity>
             </ScrollView>
           </View>
@@ -1435,7 +1435,7 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
           <View style={styles.gpRoot}>
             <View style={styles.gpTopBar}>
               <TouchableOpacity style={styles.gpBackBtn} activeOpacity={0.7} onPress={() => setSelectedPayment(null)}>
-                <Ionicons name="chevron-back" size={22} color="#141518" />
+                <Ionicons name="chevron-back" size={22} color={colors.text} />
               </TouchableOpacity>
               <Text style={[styles.gpHeaderTitle, FONTS.bold]}>Ödeme Makbuzu</Text>
               <TouchableOpacity
@@ -1446,31 +1446,31 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
                   Share.share({ message: text }).catch(() => {});
                 }}
               >
-                <Ionicons name="share-outline" size={20} color="#141518" />
+                <Ionicons name="share-outline" size={20} color={colors.text} />
               </TouchableOpacity>
             </View>
 
             <ScrollView contentContainerStyle={styles.gpScroll} showsVerticalScrollIndicator={false}>
-              <View style={{ backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 18, overflow: 'hidden' }}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 16, backgroundColor: '#F8FAFC', borderBottomWidth: 1, borderBottomColor: '#F1F5F9' }}>
+              <View style={{ backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, borderRadius: 18, overflow: 'hidden' }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 16, backgroundColor: colors.surface, borderBottomWidth: 1, borderBottomColor: colors.border }}>
                   <Image source={{ uri: LOGO_URL }} style={{ width: 120, height: 32, resizeMode: 'contain' }} />
                   <View style={{ backgroundColor: bs.bg, borderRadius: 20, paddingHorizontal: 10, paddingVertical: 4 }}>
                     <Text style={[{ fontSize: 11.5, color: bs.fg }, FONTS.bold]}>{bs.label}</Text>
                   </View>
                 </View>
 
-                <View style={{ padding: 16, alignItems: 'center', borderBottomWidth: 1, borderStyle: 'dashed', borderBottomColor: '#CBD5E1', gap: 4 }}>
-                  <Text style={[{ fontSize: 11, color: '#64748B', letterSpacing: 0.6 }, FONTS.bold]}>TOPLAM ÖDEME TUTARI</Text>
+                <View style={{ padding: 16, alignItems: 'center', borderBottomWidth: 1, borderStyle: 'dashed', borderBottomColor: colors.border, gap: 4 }}>
+                  <Text style={[{ fontSize: 11, color: colors.textMuted, letterSpacing: 0.6 }, FONTS.bold]}>TOPLAM ÖDEME TUTARI</Text>
                   <Text style={[{ fontSize: 24, color: COLORS.primary }, FONTS.bold]}>
                     {selectedPayment.toplamtutar} {selectedPayment.para_amblem || 'TRY'}
                   </Text>
-                  <Text style={[{ fontSize: 12.5, color: '#475569' }, FONTS.semibold]}>
+                  <Text style={[{ fontSize: 12.5, color: colors.textMuted }, FONTS.semibold]}>
                     #{selectedPayment.reservation_code}
                   </Text>
                 </View>
 
-                <View style={{ padding: 16, gap: 10, borderBottomWidth: 1, borderBottomColor: '#F1F5F9' }}>
-                  <Text style={[{ fontSize: 11.5, color: '#64748B', letterSpacing: 0.4 }, FONTS.bold]}>İŞLEM DETAYLARI</Text>
+                <View style={{ padding: 16, gap: 10, borderBottomWidth: 1, borderBottomColor: colors.border }}>
+                  <Text style={[{ fontSize: 11.5, color: colors.textMuted, letterSpacing: 0.4 }, FONTS.bold]}>İŞLEM DETAYLARI</Text>
                   {[
                     ['Tur Adı', selectedPayment.tur_adi || '-'],
                     ['Tur Tarihi', selectedPayment.tur_tarihi || '-'],
@@ -1481,28 +1481,28 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
                     ...(selectedPayment.kullanilan_puan > 0 ? [['Kullanılan Puan', `${selectedPayment.kullanilan_puan} Puan (-${selectedPayment.puan_indirim})`]] : []),
                   ].map(([k, v]) => (
                     <View key={k} style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 12 }}>
-                      <Text style={[{ fontSize: 13, color: '#64748B' }, FONTS.medium]}>{k}</Text>
-                      <Text style={[{ fontSize: 13, color: '#141518', textAlign: 'right', flex: 1 }, FONTS.bold]}>{v}</Text>
+                      <Text style={[{ fontSize: 13, color: colors.textMuted }, FONTS.medium]}>{k}</Text>
+                      <Text style={[{ fontSize: 13, color: colors.text, textAlign: 'right', flex: 1 }, FONTS.bold]}>{v}</Text>
                     </View>
                   ))}
                 </View>
 
-                <View style={{ padding: 16, backgroundColor: '#F8FAFC', gap: 6 }}>
-                  <Text style={[{ fontSize: 11.5, color: '#64748B', letterSpacing: 0.4 }, FONTS.bold]}>FATURA & MÜŞTERİ BİLGİLERİ</Text>
+                <View style={{ padding: 16, backgroundColor: colors.surface, gap: 6 }}>
+                  <Text style={[{ fontSize: 11.5, color: colors.textMuted, letterSpacing: 0.4 }, FONTS.bold]}>FATURA & MÜŞTERİ BİLGİLERİ</Text>
                   {selectedPayment.fatura_farkli && selectedPayment.fatura_unvan ? (
                     <>
-                      <Text style={[{ fontSize: 13, color: '#141518' }, FONTS.bold]}>{selectedPayment.fatura_unvan}</Text>
-                      <Text style={[{ fontSize: 12.5, color: '#475569' }, FONTS.regular]}>
+                      <Text style={[{ fontSize: 13, color: colors.text }, FONTS.bold]}>{selectedPayment.fatura_unvan}</Text>
+                      <Text style={[{ fontSize: 12.5, color: colors.textMuted }, FONTS.regular]}>
                         Vergi Dairesi: {selectedPayment.fatura_vergi_dairesi || '-'} · VKN: {selectedPayment.fatura_vergi_no || '-'}
                       </Text>
                       {selectedPayment.fatura_adres ? (
-                        <Text style={[{ fontSize: 12, color: '#64748B' }, FONTS.regular]}>{selectedPayment.fatura_adres}</Text>
+                        <Text style={[{ fontSize: 12, color: colors.textMuted }, FONTS.regular]}>{selectedPayment.fatura_adres}</Text>
                       ) : null}
                     </>
                   ) : (
                     <>
-                      <Text style={[{ fontSize: 13, color: '#141518' }, FONTS.bold]}>{selectedPayment.adsoyad || '-'}</Text>
-                      <Text style={[{ fontSize: 12.5, color: '#475569' }, FONTS.regular]}>
+                      <Text style={[{ fontSize: 13, color: colors.text }, FONTS.bold]}>{selectedPayment.adsoyad || '-'}</Text>
+                      <Text style={[{ fontSize: 12.5, color: colors.textMuted }, FONTS.regular]}>
                         {selectedPayment.telefon || '-'} · {selectedPayment.email || '-'}
                       </Text>
                     </>
@@ -1519,12 +1519,12 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
         <View style={styles.gpRoot}>
           <View style={styles.gpTopBar}>
             <TouchableOpacity style={styles.gpBackBtn} activeOpacity={0.7} onPress={() => { setSelectedRez(null); setVoucherOpen(false); setSelectedPayment(null); setMemberTab('dashboard'); }}>
-              <Ionicons name="chevron-back" size={22} color="#141518" />
+              <Ionicons name="chevron-back" size={22} color={colors.text} />
             </TouchableOpacity>
             <Text style={[styles.gpHeaderTitle, FONTS.bold]}>{activeTitle}</Text>
             {['reservations', 'favorites', 'points', 'payments'].includes(memberTab) ? (
               <TouchableOpacity style={styles.gpBackBtn} activeOpacity={0.7} onPress={() => loadMemberTab(memberTab)}>
-                <Ionicons name="refresh-outline" size={20} color="#141518" />
+                <Ionicons name="refresh-outline" size={20} color={colors.text} />
               </TouchableOpacity>
             ) : (
               <View style={styles.gpBackBtn} />
@@ -1532,7 +1532,7 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
           </View>
 
           {memberLoading ? (
-            <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#FFFFFF' }}>
+            <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: colors.background }}>
               <ActivityIndicator size="large" color={COLORS.primary} />
             </View>
           ) : (
@@ -1612,10 +1612,10 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
                             paddingHorizontal: 13,
                             paddingVertical: 8,
                             borderRadius: 20,
-                            backgroundColor: active ? COLORS.primary : '#F1F5F9',
+                            backgroundColor: active ? COLORS.primary : colors.surface,
                           }}
                         >
-                          <Text style={{ fontSize: 12.5, fontWeight: '700', color: active ? '#FFFFFF' : '#475569' }}>
+                          <Text style={{ fontSize: 12.5, fontWeight: '700', color: active ? '#FFFFFF' : colors.textMuted }}>
                             {f.label}
                           </Text>
                         </TouchableOpacity>
@@ -1625,13 +1625,13 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
 
                   {/* Arama Kutusu */}
                   <View style={styles.gpPillInputWrap}>
-                    <Ionicons name="search-outline" size={18} color="#64748B" />
+                    <Ionicons name="search-outline" size={18} color={colors.textMuted} />
                     <TextInput
                       style={styles.gpPillInput}
                       value={rezSearch}
                       onChangeText={setRezSearch}
                       placeholder="Tur adı veya rezervasyon kodu ara..."
-                      placeholderTextColor="#94A3B8"
+                      placeholderTextColor={colors.textMuted}
                     />
                     {rezSearch ? (
                       <TouchableOpacity onPress={() => setRezSearch('')}>
@@ -1658,7 +1658,7 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
                           activeOpacity={0.85}
                           onPress={() => setSelectedRez(r)}
                           style={{
-                            backgroundColor: '#FFFFFF',
+                            backgroundColor: colors.card,
                             borderWidth: 1,
                             borderColor: '#E8ECF1',
                             borderRadius: 14,
@@ -1667,8 +1667,8 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
                           }}
                         >
                           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                            <View style={{ backgroundColor: '#F8FAFC', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 }}>
-                              <Text style={{ fontSize: 12, fontWeight: '700', color: '#141518' }}>
+                            <View style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 }}>
+                              <Text style={{ fontSize: 12, fontWeight: '700', color: colors.text }}>
                                 #{r.reservation_code}
                               </Text>
                             </View>
@@ -1680,40 +1680,40 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
                           <View style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
                             <Image
                               source={{ uri: r.tur_resim || DEFAULT_TOUR_IMAGE }}
-                              style={{ width: 68, height: 68, borderRadius: 12, backgroundColor: '#F1F5F9' }}
+                              style={{ width: 68, height: 68, borderRadius: 12, backgroundColor: colors.surface }}
                               resizeMode="cover"
                             />
                             <View style={{ flex: 1, gap: 4 }}>
-                              <Text style={{ fontSize: 14.5, fontWeight: '700', color: '#141518' }} numberOfLines={2}>
+                              <Text style={{ fontSize: 14.5, fontWeight: '700', color: colors.text }} numberOfLines={2}>
                                 {r.tur_adi || `Tur #${r.tur_id}`}
                               </Text>
                               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                                <Ionicons name="calendar-outline" size={13} color="#64748B" />
-                                <Text style={{ fontSize: 12.5, color: '#64748B' }}>
+                                <Ionicons name="calendar-outline" size={13} color={colors.textMuted} />
+                                <Text style={{ fontSize: 12.5, color: colors.textMuted }}>
                                   {r.tur_tarihi || r.rezervasyon_tarihi || '-'}
                                 </Text>
                               </View>
                               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                                <Ionicons name="people-outline" size={13} color="#64748B" />
-                                <Text style={{ fontSize: 12.5, color: '#64748B' }}>
+                                <Ionicons name="people-outline" size={13} color={colors.textMuted} />
+                                <Text style={{ fontSize: 12.5, color: colors.textMuted }}>
                                   {r.kisi_sayisi || 1} Kişi · {r.payment_gateway || 'Online'}
                                 </Text>
                               </View>
                             </View>
                           </View>
 
-                          <View style={{ height: 1, backgroundColor: '#F1F5F9' }} />
+                          <View style={{ height: 1, backgroundColor: colors.surface }} />
 
                           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
                             <View>
-                              <Text style={{ fontSize: 11, color: '#64748B' }}>Toplam Tutar</Text>
+                              <Text style={{ fontSize: 11, color: colors.textMuted }}>Toplam Tutar</Text>
                               <Text style={{ fontSize: 15.5, fontWeight: '800', color: COLORS.primary }}>
                                 {r.toplamtutar} {r.para_amblem || 'TRY'}
                               </Text>
                             </View>
-                            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#F8FAFC', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8 }}>
-                              <Text style={{ fontSize: 12.5, fontWeight: '700', color: '#141518' }}>Detaylar</Text>
-                              <Ionicons name="chevron-forward" size={14} color="#141518" />
+                            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8 }}>
+                              <Text style={{ fontSize: 12.5, fontWeight: '700', color: colors.text }}>Detaylar</Text>
+                              <Ionicons name="chevron-forward" size={14} color={colors.text} />
                             </View>
                           </View>
                         </TouchableOpacity>
@@ -1735,7 +1735,7 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
                     <View style={{ gap: 3 }}>
                       <Text style={[styles.memberPointsLabel, FONTS.bold]}>MEVCUT BAKİYE</Text>
                       <Text style={[styles.memberPointsVal, FONTS.bold]}>{balance} Puan</Text>
-                      <Text style={[{ fontSize: 12.5, color: '#64748B' }, FONTS.medium]}>
+                      <Text style={[{ fontSize: 12.5, color: colors.textMuted }, FONTS.medium]}>
                         TL Karşılığı: {memberData.tlValue || '0,00'} ₺
                       </Text>
                     </View>
@@ -1758,27 +1758,27 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
                       </View>
                       <View style={styles.tbStatDivider} />
                       <View style={styles.tbStatItem}>
-                        <Text style={[{ fontSize: 16, color: '#141518' }, FONTS.bold]}>{sum.kullanilan || 0}</Text>
+                        <Text style={[{ fontSize: 16, color: colors.text }, FONTS.bold]}>{sum.kullanilan || 0}</Text>
                         <Text style={[styles.tbStatLbl, FONTS.medium]}>Kullanılan</Text>
                       </View>
                     </View>
                   </View>
 
                   {/* Nasıl Kazanılır Rehberi */}
-                  <View style={{ backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E8ECF1', borderRadius: 14, padding: 14, gap: 10 }}>
-                    <Text style={[{ fontSize: 13.5, color: '#141518' }, FONTS.bold]}>Düş Puan Nasıl Kazanılır?</Text>
+                  <View style={{ backgroundColor: colors.card, borderWidth: 1, borderColor: '#E8ECF1', borderRadius: 14, padding: 14, gap: 10 }}>
+                    <Text style={[{ fontSize: 13.5, color: colors.text }, FONTS.bold]}>Düş Puan Nasıl Kazanılır?</Text>
                     {[
                       ['map-outline', '#1D4ED8', '1. Rezervasyon Yapın', 'Her tur rezervasyonunuzda seyahat bedelinden Düş Puan kazanın.'],
                       ['sparkles-outline', '#D97706', '2. Seyahate Katılın', 'Tur tamamlandığında puanlarınız hesabınıza anında yüklensin.'],
                       ['airplane-outline', COLORS.primary, '3. İndirimli Gezin', 'Biriken puanlarınızı sonraki tur ödemesinde indirim olarak kullanın.'],
                     ].map(([ic, col, ttl, desc]) => (
                       <View key={ttl} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}>
-                        <View style={{ width: 32, height: 32, borderRadius: 10, backgroundColor: '#F8FAFC', borderWidth: 1, borderColor: '#E2E8F0', alignItems: 'center', justifyContent: 'center' }}>
+                        <View style={{ width: 32, height: 32, borderRadius: 10, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' }}>
                           <Ionicons name={ic} size={16} color={col} />
                         </View>
                         <View style={{ flex: 1 }}>
-                          <Text style={[{ fontSize: 13, color: '#141518' }, FONTS.bold]}>{ttl}</Text>
-                          <Text style={[{ fontSize: 12, color: '#64748B', lineHeight: 17 }, FONTS.regular]}>{desc}</Text>
+                          <Text style={[{ fontSize: 13, color: colors.text }, FONTS.bold]}>{ttl}</Text>
+                          <Text style={[{ fontSize: 12, color: colors.textMuted, lineHeight: 17 }, FONTS.regular]}>{desc}</Text>
                         </View>
                       </View>
                     ))}
@@ -1803,10 +1803,10 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
                               paddingHorizontal: 13,
                               paddingVertical: 7,
                               borderRadius: 20,
-                              backgroundColor: active ? COLORS.primary : '#F1F5F9',
+                              backgroundColor: active ? COLORS.primary : colors.surface,
                             }}
                           >
-                            <Text style={[{ fontSize: 12, color: active ? '#FFFFFF' : '#475569' }, FONTS.bold]}>
+                            <Text style={[{ fontSize: 12, color: active ? '#FFFFFF' : colors.textMuted }, FONTS.bold]}>
                               {f.label}
                             </Text>
                           </TouchableOpacity>
@@ -1830,20 +1830,20 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
                         const badgeLbl = isPending ? 'Bekliyor' : isNeg ? 'Kullanıldı' : 'Kazanıldı';
                         const valText = `${isNeg ? '-' : '+'}${Math.abs(Number(p.puan || 0))} Puan`;
                         return (
-                          <View key={p.id || idx} style={{ backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E8ECF1', borderRadius: 14, padding: 14, gap: 8 }}>
+                          <View key={p.id || idx} style={{ backgroundColor: colors.card, borderWidth: 1, borderColor: '#E8ECF1', borderRadius: 14, padding: 14, gap: 8 }}>
                             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                              <Text style={[{ fontSize: 12, color: '#64748B' }, FONTS.medium]}>{p.tarih || '-'}</Text>
+                              <Text style={[{ fontSize: 12, color: colors.textMuted }, FONTS.medium]}>{p.tarih || '-'}</Text>
                               <View style={{ backgroundColor: badgeBg, borderRadius: 20, paddingHorizontal: 10, paddingVertical: 3 }}>
                                 <Text style={[{ fontSize: 11, color: badgeFg }, FONTS.bold]}>{badgeLbl}</Text>
                               </View>
                             </View>
-                            <Text style={[{ fontSize: 13.5, color: '#141518' }, FONTS.bold]}>
+                            <Text style={[{ fontSize: 13.5, color: colors.text }, FONTS.bold]}>
                               {p.aciklama || 'Puan Hareketi'}
                             </Text>
                             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
                               {p.rezervasyon_kodu ? (
-                                <View style={{ backgroundColor: '#F8FAFC', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 8, paddingHorizontal: 8, paddingVertical: 3 }}>
-                                  <Text style={[{ fontSize: 11.5, color: '#475569' }, FONTS.bold]}>#{p.rezervasyon_kodu}</Text>
+                                <View style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 3 }}>
+                                  <Text style={[{ fontSize: 11.5, color: colors.textMuted }, FONTS.bold]}>#{p.rezervasyon_kodu}</Text>
                                 </View>
                               ) : <View />}
                               <Text style={[{ fontSize: 14, color: badgeFg }, FONTS.bold]}>{valText}</Text>
@@ -1870,7 +1870,7 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
                     <View
                       key={f.id || idx}
                       style={{
-                        backgroundColor: '#FFFFFF',
+                        backgroundColor: colors.card,
                         borderWidth: 1,
                         borderColor: '#E8ECF1',
                         borderRadius: 14,
@@ -1885,14 +1885,14 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
                       >
                         <Image
                           source={{ uri: f.resim || DEFAULT_TOUR_IMAGE }}
-                          style={{ width: 70, height: 70, borderRadius: 12, backgroundColor: '#F1F5F9' }}
+                          style={{ width: 70, height: 70, borderRadius: 12, backgroundColor: colors.surface }}
                           resizeMode="cover"
                         />
                         <View style={{ flex: 1, gap: 4 }}>
-                          <Text style={[{ fontSize: 14.5, color: '#141518', lineHeight: 20 }, FONTS.bold]} numberOfLines={2}>
+                          <Text style={[{ fontSize: 14.5, color: colors.text, lineHeight: 20 }, FONTS.bold]} numberOfLines={2}>
                             {f.baslik}
                           </Text>
-                          <Text style={[{ fontSize: 12.5, color: '#64748B' }, FONTS.medium]}>
+                          <Text style={[{ fontSize: 12.5, color: colors.textMuted }, FONTS.medium]}>
                             {[f.gunkonaklama || 'Kültür Turu', f.ulasim].filter(Boolean).join(' · ')}
                           </Text>
                           <Text style={[{ fontSize: 14.5, color: COLORS.primary }, FONTS.bold]}>
@@ -1905,7 +1905,7 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
                         </View>
                       </TouchableOpacity>
 
-                      <View style={{ height: 1, backgroundColor: '#F1F5F9' }} />
+                      <View style={{ height: 1, backgroundColor: colors.surface }} />
 
                       <View style={{ flexDirection: 'row', gap: 8 }}>
                         <TouchableOpacity
@@ -1913,9 +1913,9 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
                             flex: 1,
                             height: 40,
                             borderRadius: 10,
-                            backgroundColor: '#F8FAFC',
+                            backgroundColor: colors.surface,
                             borderWidth: 1,
-                            borderColor: '#E2E8F0',
+                            borderColor: colors.border,
                             flexDirection: 'row',
                             alignItems: 'center',
                             justifyContent: 'center',
@@ -2014,10 +2014,10 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
                             paddingHorizontal: 13,
                             paddingVertical: 7,
                             borderRadius: 20,
-                            backgroundColor: active ? COLORS.primary : '#F1F5F9',
+                            backgroundColor: active ? COLORS.primary : colors.surface,
                           }}
                         >
-                          <Text style={[{ fontSize: 12, color: active ? '#FFFFFF' : '#475569' }, FONTS.bold]}>
+                          <Text style={[{ fontSize: 12, color: active ? '#FFFFFF' : colors.textMuted }, FONTS.bold]}>
                             {f.label}
                           </Text>
                         </TouchableOpacity>
@@ -2043,7 +2043,7 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
                             setVoucherOpen(true);
                           }}
                           style={{
-                            backgroundColor: '#FFFFFF',
+                            backgroundColor: colors.card,
                             borderWidth: 1,
                             borderColor: '#E8ECF1',
                             borderRadius: 14,
@@ -2052,33 +2052,33 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
                           }}
                         >
                           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                            <View style={{ backgroundColor: '#F8FAFC', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 }}>
-                              <Text style={[{ fontSize: 12, color: '#141518' }, FONTS.bold]}>#{p.reservation_code}</Text>
+                            <View style={{ backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 }}>
+                              <Text style={[{ fontSize: 12, color: colors.text }, FONTS.bold]}>#{p.reservation_code}</Text>
                             </View>
                             <View style={{ backgroundColor: bs.bg, borderRadius: 20, paddingHorizontal: 10, paddingVertical: 4 }}>
                               <Text style={[{ fontSize: 11.5, color: bs.fg }, FONTS.bold]}>{bs.label}</Text>
                             </View>
                           </View>
 
-                          <Text style={[{ fontSize: 14.5, color: '#141518' }, FONTS.bold]} numberOfLines={2}>
+                          <Text style={[{ fontSize: 14.5, color: colors.text }, FONTS.bold]} numberOfLines={2}>
                             {p.tur_adi || `Rezervasyon #${p.reservation_code}`}
                           </Text>
 
                           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-                            <Text style={[{ fontSize: 12.5, color: '#64748B' }, FONTS.medium]}>
+                            <Text style={[{ fontSize: 12.5, color: colors.textMuted }, FONTS.medium]}>
                               {p.tur_tarihi || '-'} · {p.payment_gateway || 'Online'}
                             </Text>
                           </View>
 
-                          <View style={{ height: 1, backgroundColor: '#F1F5F9' }} />
+                          <View style={{ height: 1, backgroundColor: colors.surface }} />
 
                           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
                             <Text style={[{ fontSize: 15.5, color: COLORS.primary }, FONTS.bold]}>
                               {p.toplamtutar} {p.para_amblem || 'TRY'}
                             </Text>
-                            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: '#F8FAFC', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 10, paddingHorizontal: 12, paddingVertical: 7 }}>
-                              <Ionicons name="document-text-outline" size={14} color="#141518" />
-                              <Text style={[{ fontSize: 12.5, color: '#141518' }, FONTS.bold]}>Voucher</Text>
+                            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 7 }}>
+                              <Ionicons name="document-text-outline" size={14} color={colors.text} />
+                              <Text style={[{ fontSize: 12.5, color: colors.text }, FONTS.bold]}>Voucher</Text>
                             </View>
                           </View>
                         </TouchableOpacity>
@@ -2104,29 +2104,29 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
 
                 <Text style={styles.gpSectionLabel}>KİŞİSEL BİLGİLER</Text>
                 <View style={styles.gpPillInputWrap}>
-                  <Ionicons name="person-outline" size={18} color="#64748B" />
-                  <TextInput style={styles.gpPillInput} value={mAd} onChangeText={setMAd} placeholder="Adınız *" placeholderTextColor="#64748B" />
+                  <Ionicons name="person-outline" size={18} color={colors.textMuted} />
+                  <TextInput style={styles.gpPillInput} value={mAd} onChangeText={setMAd} placeholder="Adınız *" placeholderTextcolor={colors.textMuted} />
                 </View>
                 <View style={styles.gpPillInputWrap}>
-                  <Ionicons name="person-outline" size={18} color="#64748B" />
-                  <TextInput style={styles.gpPillInput} value={mSoyad} onChangeText={setMSoyad} placeholder="Soyadınız" placeholderTextColor="#64748B" />
+                  <Ionicons name="person-outline" size={18} color={colors.textMuted} />
+                  <TextInput style={styles.gpPillInput} value={mSoyad} onChangeText={setMSoyad} placeholder="Soyadınız" placeholderTextcolor={colors.textMuted} />
                 </View>
                 <View style={styles.gpPillInputWrap}>
-                  <Ionicons name="mail-outline" size={18} color="#64748B" />
-                  <TextInput style={styles.gpPillInput} value={mEmail} onChangeText={setMEmail} placeholder="E-Posta Adresi *" placeholderTextColor="#64748B" autoCapitalize="none" keyboardType="email-address" />
+                  <Ionicons name="mail-outline" size={18} color={colors.textMuted} />
+                  <TextInput style={styles.gpPillInput} value={mEmail} onChangeText={setMEmail} placeholder="E-Posta Adresi *" placeholderTextcolor={colors.textMuted} autoCapitalize="none" keyboardType="email-address" />
                 </View>
                 <View style={styles.gpPillInputWrap}>
-                  <Ionicons name="call-outline" size={18} color="#64748B" />
-                  <TextInput style={styles.gpPillInput} value={mTelefon} onChangeText={setMTelefon} placeholder="Telefon Numarası" placeholderTextColor="#64748B" keyboardType="phone-pad" />
+                  <Ionicons name="call-outline" size={18} color={colors.textMuted} />
+                  <TextInput style={styles.gpPillInput} value={mTelefon} onChangeText={setMTelefon} placeholder="Telefon Numarası" placeholderTextcolor={colors.textMuted} keyboardType="phone-pad" />
                 </View>
                 <View style={styles.gpPillInputWrap}>
-                  <Ionicons name="card-outline" size={18} color="#64748B" />
+                  <Ionicons name="card-outline" size={18} color={colors.textMuted} />
                   <TextInput
                     style={styles.gpPillInput}
                     value={mTcno}
                     onChangeText={(t) => setMTcno(t.replace(/\D/g, '').slice(0, 11))}
                     placeholder="T.C. Kimlik Numarası (11 hane)"
-                    placeholderTextColor="#64748B"
+                    placeholderTextcolor={colors.textMuted}
                     keyboardType="number-pad"
                     maxLength={11}
                   />
@@ -2134,21 +2134,21 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
 
                 <Text style={[styles.gpSectionLabel, { marginTop: 6 }]}>ADRES VE İLETİŞİM</Text>
                 <View style={styles.gpPillInputWrap}>
-                  <Ionicons name="globe-outline" size={18} color="#64748B" />
-                  <TextInput style={styles.gpPillInput} value={mUlke} onChangeText={setMUlke} placeholder="Ülke" placeholderTextColor="#64748B" />
+                  <Ionicons name="globe-outline" size={18} color={colors.textMuted} />
+                  <TextInput style={styles.gpPillInput} value={mUlke} onChangeText={setMUlke} placeholder="Ülke" placeholderTextcolor={colors.textMuted} />
                 </View>
                 <View style={styles.gpPillInputWrap}>
-                  <Ionicons name="location-outline" size={18} color="#64748B" />
-                  <TextInput style={styles.gpPillInput} value={mSehir} onChangeText={setMSehir} placeholder="Şehir" placeholderTextColor="#64748B" />
+                  <Ionicons name="location-outline" size={18} color={colors.textMuted} />
+                  <TextInput style={styles.gpPillInput} value={mSehir} onChangeText={setMSehir} placeholder="Şehir" placeholderTextcolor={colors.textMuted} />
                 </View>
                 <View style={[styles.gpPillInputWrap, { height: 86, alignItems: 'flex-start', paddingTop: 12 }]}>
-                  <Ionicons name="home-outline" size={18} color="#64748B" style={{ marginTop: 2 }} />
+                  <Ionicons name="home-outline" size={18} color={colors.textMuted} style={{ marginTop: 2 }} />
                   <TextInput
                     style={[styles.gpPillInput, { height: 68, textAlignVertical: 'top' }]}
                     value={mAdres}
                     onChangeText={setMAdres}
                     placeholder="Açık Adres"
-                    placeholderTextColor="#64748B"
+                    placeholderTextcolor={colors.textMuted}
                     multiline
                   />
                 </View>
@@ -2179,16 +2179,16 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
 
                 <Text style={styles.gpSectionLabel}>ŞİFRE DEĞİŞTİR</Text>
                 <View style={styles.gpPillInputWrap}>
-                  <Ionicons name="lock-closed-outline" size={18} color="#64748B" />
-                  <TextInput style={styles.gpPillInput} value={mCurPass} onChangeText={setMCurPass} placeholder="Mevcut Şifre *" placeholderTextColor="#64748B" secureTextEntry />
+                  <Ionicons name="lock-closed-outline" size={18} color={colors.textMuted} />
+                  <TextInput style={styles.gpPillInput} value={mCurPass} onChangeText={setMCurPass} placeholder="Mevcut Şifre *" placeholderTextcolor={colors.textMuted} secureTextEntry />
                 </View>
                 <View style={styles.gpPillInputWrap}>
-                  <Ionicons name="key-outline" size={18} color="#64748B" />
-                  <TextInput style={styles.gpPillInput} value={mNewPass} onChangeText={setMNewPass} placeholder="Yeni Şifre (En az 6 karakter) *" placeholderTextColor="#64748B" secureTextEntry />
+                  <Ionicons name="key-outline" size={18} color={colors.textMuted} />
+                  <TextInput style={styles.gpPillInput} value={mNewPass} onChangeText={setMNewPass} placeholder="Yeni Şifre (En az 6 karakter) *" placeholderTextcolor={colors.textMuted} secureTextEntry />
                 </View>
                 <View style={styles.gpPillInputWrap}>
-                  <Ionicons name="key-outline" size={18} color="#64748B" />
-                  <TextInput style={styles.gpPillInput} value={mNewPass2} onChangeText={setMNewPass2} placeholder="Yeni Şifre (Tekrar) *" placeholderTextColor="#64748B" secureTextEntry />
+                  <Ionicons name="key-outline" size={18} color={colors.textMuted} />
+                  <TextInput style={styles.gpPillInput} value={mNewPass2} onChangeText={setMNewPass2} placeholder="Yeni Şifre (Tekrar) *" placeholderTextcolor={colors.textMuted} secureTextEntry />
                 </View>
 
                 <TouchableOpacity
@@ -2212,19 +2212,19 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
         <View style={styles.gpRoot}>
           <View style={styles.gpTopBar}>
             <TouchableOpacity style={styles.gpBackBtn} activeOpacity={0.7} onPress={onBack}>
-              <Ionicons name="chevron-back" size={22} color="#141518" />
+              <Ionicons name="chevron-back" size={22} color={colors.text} />
             </TouchableOpacity>
             <Text style={styles.gpHeaderTitle}>Profilim</Text>
             <View style={styles.gpBackBtn} />
           </View>
           <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 28, gap: 12 }}>
-            <View style={{ width: 64, height: 64, borderRadius: 20, backgroundColor: '#F1F5F9', alignItems: 'center', justifyContent: 'center' }}>
-              <Ionicons name="cloud-offline-outline" size={32} color="#64748B" />
+            <View style={{ width: 64, height: 64, borderRadius: 20, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' }}>
+              <Ionicons name="cloud-offline-outline" size={32} color={colors.textMuted} />
             </View>
-            <Text style={{ fontSize: 17, fontWeight: '800', color: '#141518', textAlign: 'center' }}>
+            <Text style={{ fontSize: 17, fontWeight: '800', color: colors.text, textAlign: 'center' }}>
               İnternet Bağlantınız Yok
             </Text>
-            <Text style={{ fontSize: 13.5, color: '#64748B', textAlign: 'center', lineHeight: 20 }}>
+            <Text style={{ fontSize: 13.5, color: colors.textMuted, textAlign: 'center', lineHeight: 20 }}>
               Hesap bilgilerinizi ve rezervasyonlarınızı görmek için internete bağlanın. Turdaysanız alt menüden Rehberim sekmesine geçip Wi-Fi ile dinleyebilirsiniz.
             </Text>
             <TouchableOpacity
@@ -2318,7 +2318,7 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
               onPress={() => setSupportModal({ open: true, mode: 'support' })}
             >
               <View style={styles.gpIconBox}>
-                <Ionicons name="headset-outline" size={18} color="#141518" />
+                <Ionicons name="headset-outline" size={18} color={colors.text} />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.gpRowTitle}>Destek & İletişim</Text>
@@ -2333,7 +2333,7 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
               onPress={() => setSupportModal({ open: true, mode: 'about' })}
             >
               <View style={styles.gpIconBox}>
-                <Ionicons name="document-text-outline" size={18} color="#141518" />
+                <Ionicons name="document-text-outline" size={18} color={colors.text} />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.gpRowTitle}>Hakkımızda & Sözleşmeler</Text>
@@ -2349,7 +2349,7 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
           <View style={styles.gpGroupCard}>
             <View style={styles.gpRow}>
               <View style={styles.gpIconBox}>
-                <Ionicons name="information-circle-outline" size={18} color="#141518" />
+                <Ionicons name="information-circle-outline" size={18} color={colors.text} />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.gpRowTitle}>Uygulama Sürümü</Text>
@@ -2388,7 +2388,7 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
           }
         }}
       >
-        <Ionicons name="arrow-back" size={24} color={COLORS.text} />
+        <Ionicons name="arrow-back" size={24} color={colors.text} />
       </TouchableOpacity>
       <Image source={{ uri: LOGO_URL }} style={styles.logo} />
 
@@ -2409,30 +2409,30 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
       {mode === 'login' && (
         <View style={styles.formWrap}>
           <View style={styles.pillInputWrap}>
-            <Ionicons name="mail-outline" size={18} color={COLORS.textMuted} />
+            <Ionicons name="mail-outline" size={18} color={colors.textMuted} />
             <TextInput
               style={styles.pillInput}
               value={email}
               onChangeText={setEmail}
               placeholder="E-Posta Adresi"
-              placeholderTextColor={COLORS.textMuted}
+              placeholderTextColor={colors.textMuted}
               autoCapitalize="none"
               keyboardType="email-address"
             />
           </View>
 
           <View style={styles.pillInputWrap}>
-            <Ionicons name="lock-closed-outline" size={18} color={COLORS.textMuted} />
+            <Ionicons name="lock-closed-outline" size={18} color={colors.textMuted} />
             <TextInput
               style={styles.pillInput}
               value={password}
               onChangeText={setPassword}
               placeholder="Şifre"
-              placeholderTextColor={COLORS.textMuted}
+              placeholderTextColor={colors.textMuted}
               secureTextEntry={!showPass}
             />
             <TouchableOpacity onPress={() => setShowPass(!showPass)} style={{ padding: 4 }}>
-              <Ionicons name={showPass ? 'eye-off-outline' : 'eye-outline'} size={18} color={COLORS.textMuted} />
+              <Ionicons name={showPass ? 'eye-off-outline' : 'eye-outline'} size={18} color={colors.textMuted} />
             </TouchableOpacity>
           </View>
 
@@ -2493,9 +2493,9 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.guideLink} onPress={onGuideLogin}>
-            <Ionicons name="mic-outline" size={15} color={COLORS.textMuted} />
+            <Ionicons name="mic-outline" size={15} color={colors.textMuted} />
             <Text style={styles.switchMuted}>
-              Tur rehberi misiniz? <Text style={{ color: COLORS.text, fontWeight: '700' }}>Giriş yapın</Text>
+              Tur rehberi misiniz? <Text style={{ color: colors.text, fontWeight: '700' }}>Giriş yapın</Text>
             </Text>
           </TouchableOpacity>
         </View>
@@ -2504,33 +2504,33 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
       {mode === 'register' && (
         <View style={styles.formWrap}>
           <View style={styles.pillInputWrap}>
-            <Ionicons name="person-outline" size={18} color={COLORS.textMuted} />
-            <TextInput style={styles.pillInput} value={ad} onChangeText={setAd} placeholder="Adınız *" placeholderTextColor={COLORS.textMuted} />
+            <Ionicons name="person-outline" size={18} color={colors.textMuted} />
+            <TextInput style={styles.pillInput} value={ad} onChangeText={setAd} placeholder="Adınız *" placeholderTextColor={colors.textMuted} />
           </View>
           <View style={styles.pillInputWrap}>
-            <Ionicons name="person-outline" size={18} color={COLORS.textMuted} />
-            <TextInput style={styles.pillInput} value={soyad} onChangeText={setSoyad} placeholder="Soyadınız *" placeholderTextColor={COLORS.textMuted} />
+            <Ionicons name="person-outline" size={18} color={colors.textMuted} />
+            <TextInput style={styles.pillInput} value={soyad} onChangeText={setSoyad} placeholder="Soyadınız *" placeholderTextColor={colors.textMuted} />
           </View>
           <View style={styles.pillInputWrap}>
-            <Ionicons name="mail-outline" size={18} color={COLORS.textMuted} />
-            <TextInput style={styles.pillInput} value={email} onChangeText={setEmail} placeholder="E-Posta Adresi *" placeholderTextColor={COLORS.textMuted} autoCapitalize="none" keyboardType="email-address" />
+            <Ionicons name="mail-outline" size={18} color={colors.textMuted} />
+            <TextInput style={styles.pillInput} value={email} onChangeText={setEmail} placeholder="E-Posta Adresi *" placeholderTextColor={colors.textMuted} autoCapitalize="none" keyboardType="email-address" />
           </View>
           <View style={styles.pillInputWrap}>
-            <Ionicons name="call-outline" size={18} color={COLORS.textMuted} />
-            <TextInput style={styles.pillInput} value={telefon} onChangeText={formatPhone} placeholder="05XX XXX XX XX *" placeholderTextColor={COLORS.textMuted} keyboardType="phone-pad" maxLength={14} />
+            <Ionicons name="call-outline" size={18} color={colors.textMuted} />
+            <TextInput style={styles.pillInput} value={telefon} onChangeText={formatPhone} placeholder="05XX XXX XX XX *" placeholderTextColor={colors.textMuted} keyboardType="phone-pad" maxLength={14} />
           </View>
           <View style={styles.pillInputWrap}>
-            <Ionicons name="lock-closed-outline" size={18} color={COLORS.textMuted} />
-            <TextInput style={styles.pillInput} value={password} onChangeText={setPassword} placeholder="Şifre (En az 6 karakter) *" placeholderTextColor={COLORS.textMuted} secureTextEntry={!showPass} />
+            <Ionicons name="lock-closed-outline" size={18} color={colors.textMuted} />
+            <TextInput style={styles.pillInput} value={password} onChangeText={setPassword} placeholder="Şifre (En az 6 karakter) *" placeholderTextColor={colors.textMuted} secureTextEntry={!showPass} />
             <TouchableOpacity onPress={() => setShowPass(!showPass)} style={{ padding: 4 }}>
-              <Ionicons name={showPass ? 'eye-off-outline' : 'eye-outline'} size={18} color={COLORS.textMuted} />
+              <Ionicons name={showPass ? 'eye-off-outline' : 'eye-outline'} size={18} color={colors.textMuted} />
             </TouchableOpacity>
           </View>
           <View style={styles.pillInputWrap}>
-            <Ionicons name="lock-closed-outline" size={18} color={COLORS.textMuted} />
-            <TextInput style={styles.pillInput} value={password2} onChangeText={setPassword2} placeholder="Şifre Tekrar *" placeholderTextColor={COLORS.textMuted} secureTextEntry={!showPass2} />
+            <Ionicons name="lock-closed-outline" size={18} color={colors.textMuted} />
+            <TextInput style={styles.pillInput} value={password2} onChangeText={setPassword2} placeholder="Şifre Tekrar *" placeholderTextColor={colors.textMuted} secureTextEntry={!showPass2} />
             <TouchableOpacity onPress={() => setShowPass2(!showPass2)} style={{ padding: 4 }}>
-              <Ionicons name={showPass2 ? 'eye-off-outline' : 'eye-outline'} size={18} color={COLORS.textMuted} />
+              <Ionicons name={showPass2 ? 'eye-off-outline' : 'eye-outline'} size={18} color={colors.textMuted} />
             </TouchableOpacity>
           </View>
 
@@ -2581,13 +2581,13 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
             {telefon || email} adresine gönderilen 5 haneli doğrulama kodunu giriniz.
           </Text>
           <View style={styles.pillInputWrap}>
-            <Ionicons name="shield-checkmark-outline" size={18} color={COLORS.textMuted} />
+            <Ionicons name="shield-checkmark-outline" size={18} color={colors.textMuted} />
             <TextInput
               style={[styles.pillInput, { textAlign: 'center', letterSpacing: 6, fontWeight: '700', fontSize: 17 }]}
               value={smsCode}
               onChangeText={setSmsCode}
               placeholder="12345"
-              placeholderTextColor={COLORS.textMuted}
+              placeholderTextColor={colors.textMuted}
               keyboardType="number-pad"
               maxLength={5}
             />
@@ -2600,13 +2600,13 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
 
       {mode === 'forgot_sent' && (
         <View style={{ alignItems: 'center', paddingVertical: 32, paddingHorizontal: 12, gap: 16 }}>
-          <Text style={{ fontFamily: 'PlusJakartaSans_700Bold', fontSize: 22, fontWeight: '800', color: COLORS.text, textAlign: 'center' }}>
+          <Text style={{ fontFamily: 'PlusJakartaSans_700Bold', fontSize: 22, fontWeight: '800', color: colors.text, textAlign: 'center' }}>
             E-Postanızı Kontrol Edin
           </Text>
           <View style={{ width: 72, height: 72, borderRadius: 36, backgroundColor: COLORS.primary, justifyContent: 'center', alignItems: 'center', marginVertical: 6 }}>
             <Ionicons name="checkmark" size={38} color="#FFFFFF" />
           </View>
-          <Text style={{ fontFamily: 'PlusJakartaSans_400Regular', fontSize: 14, color: COLORS.textMuted, textAlign: 'center', lineHeight: 21 }}>
+          <Text style={{ fontFamily: 'PlusJakartaSans_400Regular', fontSize: 14, color: colors.textMuted, textAlign: 'center', lineHeight: 21 }}>
             Şifre sıfırlama bağlantısı e-posta adresinize gönderildi. Bağlantı 10 dakika geçerlidir.
           </Text>
           <TouchableOpacity
@@ -2622,13 +2622,13 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
       {mode === 'forgot' && (
         <View style={styles.formWrap}>
           <View style={styles.pillInputWrap}>
-            <Ionicons name="mail-outline" size={18} color={COLORS.textMuted} />
+            <Ionicons name="mail-outline" size={18} color={colors.textMuted} />
             <TextInput
               style={styles.pillInput}
               value={email}
               onChangeText={setEmail}
               placeholder="Kayıtlı E-Posta Adresiniz"
-              placeholderTextColor={COLORS.textMuted}
+              placeholderTextColor={colors.textMuted}
               autoCapitalize="none"
               keyboardType="email-address"
             />
@@ -2748,13 +2748,13 @@ export default function AccountScreen({ user, onAuthSuccess, onUserUpdate, onLog
       {mode === 'query' && (
         <View style={styles.formWrap}>
           <View style={styles.pillInputWrap}>
-            <Ionicons name="ticket-outline" size={18} color={COLORS.textMuted} />
+            <Ionicons name="ticket-outline" size={18} color={colors.textMuted} />
             <TextInput
               style={styles.pillInput}
               value={rezCode}
               onChangeText={setRezCode}
               placeholder="Rezervasyon Kodu (Örn: DP-...)"
-              placeholderTextColor={COLORS.textMuted}
+              placeholderTextColor={colors.textMuted}
               autoCapitalize="characters"
             />
           </View>

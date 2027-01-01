@@ -236,7 +236,7 @@ export default function ToursScreen({ initialCategory, initialQuery, filterTrigg
           <TextInput
             style={[styles.input, { color: colors.text }]}
             placeholder="Tur ara..."
-            placeholderTextColor={COLORS.textMuted}
+            placeholderTextColor={colors.textMuted}
             value={q}
             onChangeText={setQ}
             onSubmitEditing={() => loadTours(q, initialCategory?.id || 0)}
@@ -246,7 +246,7 @@ export default function ToursScreen({ initialCategory, initialQuery, filterTrigg
             style={styles.filterBtn}
             onPress={openFilterSheet}
           >
-            <Ionicons name="options-outline" size={19} color={COLORS.text} />
+            <Ionicons name="options-outline" size={19} color={colors.text} />
           </TouchableOpacity>
         </View>
       </View>
@@ -271,10 +271,10 @@ export default function ToursScreen({ initialCategory, initialQuery, filterTrigg
           }
           ListEmptyComponent={
             isOffline ? (
-              <View style={{ margin: 16, backgroundColor: '#FFFFFF', borderRadius: 16, borderWidth: 1, borderColor: '#E2E8F0', padding: 24, alignItems: 'center', gap: 10 }}>
+              <View style={{ margin: 16, backgroundColor: colors.card, borderRadius: 16, borderWidth: 1, borderColor: colors.border, padding: 24, alignItems: 'center', gap: 10 }}>
                 <Ionicons name="cloud-offline-outline" size={32} color="#94A3B8" />
-                <Text style={{ fontSize: 15.5, fontWeight: '800', color: '#141518', textAlign: 'center' }}>İnternet Bağlantınız Yok</Text>
-                <Text style={{ fontSize: 13, color: '#64748B', textAlign: 'center', lineHeight: 19 }}>
+                <Text style={{ fontSize: 15.5, fontWeight: '800', color: colors.text, textAlign: 'center' }}>İnternet Bağlantınız Yok</Text>
+                <Text style={{ fontSize: 13, color: colors.textMuted, textAlign: 'center', lineHeight: 19 }}>
                   Turları listelemek için internete bağlanın. Turdaysanız Rehberim sekmesinden Wi-Fi ile bağlanabilirsiniz.
                 </Text>
                 <TouchableOpacity
@@ -353,7 +353,7 @@ export default function ToursScreen({ initialCategory, initialQuery, filterTrigg
               <View style={styles.sheetHeader}>
                 <Text style={styles.sheetTitle}>Sırala & Filtrele</Text>
                 <TouchableOpacity onPress={closeFilterSheet}>
-                  <Ionicons name="close" size={22} color={COLORS.text} />
+                  <Ionicons name="close" size={22} color={colors.text} />
                 </TouchableOpacity>
               </View>
             </View>
@@ -368,11 +368,11 @@ export default function ToursScreen({ initialCategory, initialQuery, filterTrigg
               <TextInput
                 style={styles.modalSearchInput}
                 placeholder="Bölge veya Tur Ara..."
-                placeholderTextColor={COLORS.textMuted}
+                placeholderTextColor={colors.textMuted}
                 value={q}
                 onChangeText={setQ}
               />
-              <Ionicons name="search-outline" size={18} color={COLORS.textMuted} />
+              <Ionicons name="search-outline" size={18} color={colors.textMuted} />
             </View>
 
             <Text style={styles.sheetLabel}>Sıralama</Text>
@@ -397,16 +397,16 @@ export default function ToursScreen({ initialCategory, initialQuery, filterTrigg
               <TextInput
                 style={styles.priceInput}
                 placeholder="Min Tutar"
-                placeholderTextColor={COLORS.textMuted}
+                placeholderTextColor={colors.textMuted}
                 value={minPrice}
                 onChangeText={setMinPrice}
                 keyboardType="number-pad"
               />
-              <Text style={{ color: COLORS.textMuted }}>—</Text>
+              <Text style={{ color: colors.textMuted }}>—</Text>
               <TextInput
                 style={styles.priceInput}
                 placeholder="Max Tutar"
-                placeholderTextColor={COLORS.textMuted}
+                placeholderTextColor={colors.textMuted}
                 value={maxPrice}
                 onChangeText={setMaxPrice}
                 keyboardType="number-pad"
@@ -580,7 +580,7 @@ const createStyles = (colors, isDark) => StyleSheet.create({
     top: 6,
     left: 6,
     maxWidth: 100,
-    backgroundColor: 'rgba(255,255,255,0.94)',
+    backgroundColor: isDark ? 'rgba(15,23,42,0.88)' : 'rgba(255,255,255,0.94)',
     paddingHorizontal: 7,
     paddingVertical: 3,
     borderRadius: 6,
@@ -627,7 +627,7 @@ const createStyles = (colors, isDark) => StyleSheet.create({
   priceInput: { flex: 1, minWidth: 0, height: 44, borderWidth: 1, borderColor: colors.border, borderRadius: 10, paddingHorizontal: 12, backgroundColor: colors.surface, color: colors.text, outlineStyle: 'none' },
   sliderWrap: { marginBottom: 16 },
   sliderTrackWrap: { position: 'relative', justifyContent: 'center', height: 34, marginBottom: 6 },
-  sliderTrack: { height: 6, backgroundColor: '#E2E8F0', borderRadius: 3, overflow: 'hidden' },
+  sliderTrack: { height: 6, backgroundColor: colors.border, borderRadius: 3, overflow: 'hidden' },
   sliderFill: { position: 'absolute', height: '100%', backgroundColor: COLORS.primary, borderRadius: 3 },
   sliderThumb: {
     position: 'absolute',
