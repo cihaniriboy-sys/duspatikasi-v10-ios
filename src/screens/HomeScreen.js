@@ -374,6 +374,7 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
             horizontal
             showsHorizontalScrollIndicator={false}
             snapToInterval={SNAP_INTERVAL}
+            disableIntervalMomentum={true}
             decelerationRate="fast"
             snapToAlignment="start"
             contentContainerStyle={styles.sliderRow}
