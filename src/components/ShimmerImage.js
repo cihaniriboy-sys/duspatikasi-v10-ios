@@ -40,7 +40,7 @@ export default function ShimmerImage({ source, style, resizeMode = 'cover' }) {
   };
 
   return (
-    <View style={[style, { overflow: 'hidden', backgroundColor: '#E8EDF3' }]}>
+    <View style={[style, { overflow: 'hidden', backgroundColor: loaded ? 'transparent' : '#E8EDF3' }]}>
       {!loaded ? (
         <Animated.View
           pointerEvents="none"

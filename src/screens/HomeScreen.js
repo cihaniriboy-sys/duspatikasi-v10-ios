@@ -24,7 +24,7 @@ import { getStoredItem, setStoredItem } from '../storage';
 import ShimmerImage from '../components/ShimmerImage';
 
 const { width } = Dimensions.get('window');
-const SLIDE_W = Math.round(width * 0.84);
+const SLIDE_W = Math.round(width * 0.76);
 const SLIDE_GAP = 12;
 const SNAP_INTERVAL = SLIDE_W + SLIDE_GAP;
 
@@ -353,7 +353,7 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
                   }}
                 >
                   <TouchableOpacity
-                    style={[styles.sliderCard, { borderWidth: 1, borderColor: colors.border }]}
+                    style={styles.sliderCard}
                     activeOpacity={s.link ? 0.88 : 1}
                     onPress={() => {
                       if (s.link && /^https?:\/\//i.test(s.link)) {
@@ -582,9 +582,9 @@ const createStyles = (colors, isDark) => StyleSheet.create({
     aspectRatio: 16 / 10,
     borderRadius: 16,
     overflow: 'hidden',
-    backgroundColor: colors.card,
+    backgroundColor: 'transparent',
   },
-  sliderImg: { width: '100%', height: '100%', backgroundColor: colors.card },
+  sliderImg: { width: '100%', height: '100%', backgroundColor: 'transparent' },
   sliderDotsRow: {
     flexDirection: 'row',
     justifyContent: 'center',
