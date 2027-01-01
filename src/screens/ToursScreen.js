@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef , useMemo } from 'react';
+import React, { useEffect, useState, useRef, useMemo } from 'react';
 import {
   View,
   Text,
@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
   TextInput,
   ActivityIndicator,
+  RefreshControl,
   Pressable,
   PanResponder,
   Animated,
@@ -27,6 +28,7 @@ export default function ToursScreen({ initialCategory, initialQuery, filterTrigg
   const styles = useMemo(() => createStyles(colors, isDark), [colors, isDark]);
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
   const [hasMore, setHasMore] = useState(true);
   const [page, setPage] = useState(1);
   const [tours, setTours] = useState([]);
@@ -173,6 +175,7 @@ export default function ToursScreen({ initialCategory, initialQuery, filterTrigg
 
   const loadTours = (queryStr = q, catId = initialCategory?.id || 0, pageNum = 1, append = false, opts = {}) => {
     if (append) setLoadingMore(true);
+    else if (opts.refresh) setRefreshing(true);
     else setLoading(true);
     const useSort  = opts.sort ?? sort;
     const useMonth = opts.month ?? month;
@@ -210,6 +213,7 @@ export default function ToursScreen({ initialCategory, initialQuery, filterTrigg
       .finally(() => {
         setLoading(false);
         setLoadingMore(false);
+        setRefreshing(false);
       });
   };
 
@@ -260,6 +264,14 @@ export default function ToursScreen({ initialCategory, initialQuery, filterTrigg
           data={tours}
           keyExtractor={(item) => String(item.id)}
           contentContainerStyle={styles.list}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={() => loadTours(q, initialCategory?.id || 0, 1, false, { refresh: true })}
+              colors={[COLORS.primary]}
+              tintColor={COLORS.primary}
+            />
+          }
           onEndReachedThreshold={0.4}
           onEndReached={() => {
             if (!loadingMore && hasMore) {

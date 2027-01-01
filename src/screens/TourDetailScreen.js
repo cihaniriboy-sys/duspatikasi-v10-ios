@@ -1,4 +1,4 @@
-import React, { useEffect, useState , useMemo } from 'react';
+import React, { useCallback, useEffect, useState, useMemo } from 'react';
 import {
   View,
   Text,
@@ -6,6 +6,8 @@ import {
   Image,
   TouchableOpacity,
   ActivityIndicator,
+  RefreshControl,
+  AppState,
   StyleSheet,
   Dimensions,
   Share,
@@ -83,22 +85,26 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
   const [selectedDateIdx, setSelectedDateIdx] = useState(0);
   const [selectedHotelIdx, setSelectedHotelIdx] = useState(0);
   const [roomList, setRoomList] = useState([{ adults: 2, child06: 0, child712: 0 }]);
+  const [refreshing, setRefreshing] = useState(false);
 
-  useEffect(() => {
-    setLoading(true);
+  const fetchTourDetail = useCallback((isRefresh = false) => {
+    if (isRefresh) setRefreshing(true);
+    else setLoading(true);
     api
       .tourDetail(tourId)
       .then((res) => {
-        if (res?.ok) {
+        if (res?.ok && res.tour) {
           setTour(res.tour);
           setIsOfflineCache(false);
           setStoredItem(`dp_tour_detail_${tourId}`, res.tour);
-          setSelectedDateIdx(0);
-          setSelectedHotelIdx(0);
+          if (!isRefresh) {
+            setSelectedDateIdx(0);
+            setSelectedHotelIdx(0);
+          }
         }
       })
       .catch(async () => {
-        if (user?.isGuide) {
+        if (!isRefresh && user?.isGuide) {
           const cached = await getStoredItem(`dp_tour_detail_${tourId}`);
           if (cached) {
             setTour(cached);
@@ -108,7 +114,14 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
           }
         }
       })
-      .finally(() => setLoading(false));
+      .finally(() => {
+        setLoading(false);
+        setRefreshing(false);
+      });
+  }, [tourId, user?.isGuide]);
+
+  useEffect(() => {
+    fetchTourDetail(false);
 
     if (user?.token && !user?.isGuide) {
       api.memberFavorites(user.token).then((res) => {
@@ -119,7 +132,16 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
     } else {
       setIsFav(false);
     }
-  }, [tourId, user?.token, user?.isGuide]);
+  }, [tourId, user?.token, user?.isGuide, fetchTourDetail]);
+
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (nextState) => {
+      if (nextState === 'active') {
+        fetchTourDetail(true);
+      }
+    });
+    return () => sub.remove();
+  }, [fetchTourDetail]);
 
   const showFavBanner = (msg) => {
     setFavNotice(msg);
@@ -225,7 +247,18 @@ export default function TourDetailScreen({ tourId, user, onRequireAuth, onBack, 
 
   return (
     <View style={styles.root}>
-      <ScrollView style={styles.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        style={styles.scroll}
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={() => fetchTourDetail(true)}
+            colors={[COLORS.primary]}
+            tintColor={COLORS.primary}
+          />
+        }
+      >
         {/* Gallery */}
         <View style={styles.galleryWrap}>
           <ScrollView
