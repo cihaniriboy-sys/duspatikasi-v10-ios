@@ -426,7 +426,7 @@ export default function HomeScreen({ onSelectCategory, onSelectTour, onSearch, o
                     }}
                   >
                     {s.resim ? (
-                      <ShimmerImage source={{ uri: s.resim }} style={styles.sliderImg} />
+                      <ShimmerImage source={{ uri: s.resim }} style={styles.sliderImg} resizeMode="contain" />
                     ) : null}
                   </TouchableOpacity>
                 </Animated.View>
@@ -577,12 +577,12 @@ const createStyles = (colors, isDark) => StyleSheet.create({
   sliderRow: { paddingHorizontal: 16, paddingVertical: 4 },
   sliderCard: {
     width: '100%',
-    aspectRatio: 18 / 9,
+    aspectRatio: 16 / 10,
     borderRadius: 16,
     overflow: 'hidden',
     backgroundColor: colors.card,
   },
-  sliderImg: { width: '100%', height: '100%', resizeMode: 'cover' },
+  sliderImg: { width: '100%', height: '100%', backgroundColor: colors.card },
   sliderDotsRow: {
     flexDirection: 'row',
     justifyContent: 'center',
