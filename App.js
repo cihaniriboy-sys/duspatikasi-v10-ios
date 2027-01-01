@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { SafeAreaView, StatusBar, View, TouchableOpacity, Text, TextInput, StyleSheet, Alert, Platform, AppState, NativeModules } from 'react-native';
+import { SafeAreaView, StatusBar, View, TouchableOpacity, Text, TextInput, StyleSheet, Alert, Platform, AppState, NativeModules, BackHandler } from 'react-native';
 
 if (Platform.OS === 'web') {
   Text.defaultProps = Text.defaultProps || {};
@@ -189,6 +189,27 @@ export default function App() {
     return () => cancelAnimationFrame(id);
   }, [authReady]);
 
+  useEffect(() => {
+    if (Platform.OS !== 'android' || !authReady || showWelcome) return undefined;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (bookingTour) {
+        setBookingTour(null);
+        return true;
+      }
+      if (activeTourId) {
+        setActiveTourId(null);
+        return true;
+      }
+      const homeTab = user?.isGuide ? 'guide_home' : 'home';
+      if (tab !== homeTab) {
+        setTab(homeTab);
+        return true;
+      }
+      return false;
+    });
+    return () => sub.remove();
+  }, [authReady, showWelcome, bookingTour, activeTourId, tab, user?.isGuide]);
+
   if (!authReady) {
     return null;
   }
@@ -208,42 +229,6 @@ export default function App() {
             setShowWelcome(false);
             setTab(guideFlag ? 'guide_home' : 'home');
           }}
-        />
-      </SafeAreaView>
-    );
-  }
-
-  if (bookingTour) {
-    return (
-      <SafeAreaView style={styles.root}>
-        <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" translucent={false} />
-        <ReservationScreen
-          tour={bookingTour}
-          user={user}
-          onBack={() => setBookingTour(null)}
-          onComplete={(res, targetTab) => {
-            setBookingTour(null);
-            setActiveTourId(null);
-            setTab(targetTab === 'account' ? 'account' : 'home');
-          }}
-        />
-      </SafeAreaView>
-    );
-  }
-
-  if (activeTourId) {
-    return (
-      <SafeAreaView style={styles.root}>
-        <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" translucent={false} />
-        <TourDetailScreen
-          tourId={activeTourId}
-          user={user}
-          onRequireAuth={() => {
-            setActiveTourId(null);
-            setTab('account');
-          }}
-          onBack={() => setActiveTourId(null)}
-          onBook={(tour) => setBookingTour(tour)}
         />
       </SafeAreaView>
     );
@@ -480,6 +465,35 @@ export default function App() {
           );
         })}
       </View>
+      {activeTourId && (
+        <View style={[StyleSheet.absoluteFill, { zIndex: 40, backgroundColor: '#FFFFFF' }]}>
+          <TourDetailScreen
+            tourId={activeTourId}
+            user={user}
+            onRequireAuth={() => {
+              setActiveTourId(null);
+              setTab('account');
+            }}
+            onBack={() => setActiveTourId(null)}
+            onBook={(tour) => setBookingTour(tour)}
+          />
+        </View>
+      )}
+
+      {bookingTour && (
+        <View style={[StyleSheet.absoluteFill, { zIndex: 50, backgroundColor: '#FFFFFF' }]}>
+          <ReservationScreen
+            tour={bookingTour}
+            user={user}
+            onBack={() => setBookingTour(null)}
+            onComplete={(res, targetTab) => {
+              setBookingTour(null);
+              setActiveTourId(null);
+              setTab(targetTab === 'account' ? 'account' : 'home');
+            }}
+          />
+        </View>
+      )}
     </SafeAreaView>
   );
 }

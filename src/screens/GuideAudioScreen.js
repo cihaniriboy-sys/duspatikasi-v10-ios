@@ -1697,12 +1697,27 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                   </Text>
                 </View>
 
-                {handRequests.length > 0 && (
-                  <View style={styles.handBadge}>
-                    <Ionicons name="hand-left-outline" size={13} color="#B45309" />
-                    <Text style={styles.handBadgeText}>{handRequests.length} Söz İstiyor</Text>
-                  </View>
-                )}
+                {(() => {
+                  const pendingCnt = handRequests.filter((x) => !x.granted).length;
+                  const activeSpeakersCnt = roomParticipants.filter((p) => p.canPublish).length;
+                  if (pendingCnt > 0) {
+                    return (
+                      <View style={styles.handBadge}>
+                        <Ionicons name="hand-left-outline" size={13} color="#B45309" />
+                        <Text style={styles.handBadgeText}>{pendingCnt} Söz İstiyor</Text>
+                      </View>
+                    );
+                  }
+                  if (activeSpeakersCnt > 0) {
+                    return (
+                      <View style={[styles.handBadge, { backgroundColor: '#ECFDF5', borderColor: '#A7F3D0' }]}>
+                        <Ionicons name="mic-outline" size={13} color="#15804E" />
+                        <Text style={[styles.handBadgeText, { color: '#15804E' }]}>{activeSpeakersCnt} Konuşuyor</Text>
+                      </View>
+                    );
+                  }
+                  return null;
+                })()}
 
                 <Ionicons name="chevron-forward" size={18} color="#94A3B8" />
               </TouchableOpacity>
