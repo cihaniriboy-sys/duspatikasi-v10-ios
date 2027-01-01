@@ -2012,6 +2012,13 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                             : p.connectionQuality === 'poor'
                             ? 'Bağlantı zayıf'
                             : 'Ses net';
+                        const sigBars =
+                          p.connectionQuality === 'lost'
+                            ? 1
+                            : p.connectionQuality === 'poor'
+                            ? 2
+                            : 4;
+                        const sigEmptyColor = isDark ? 'rgba(148,163,184,0.28)' : '#CBD5E1';
                         return listenersViewMode === 'grid' ? (
                           <View style={styles.gridItem}>
                             <View
@@ -2029,7 +2036,19 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                                 {p.initials}
                               </Text>
                               <View style={styles.signalMiniBadge}>
-                                <Ionicons name="cellular" size={11} color={sigColor} />
+                                <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 1.5, height: 10 }}>
+                                  {[1, 2, 3, 4].map((b) => (
+                                    <View
+                                      key={b}
+                                      style={{
+                                        width: 2,
+                                        height: 2 + b * 2,
+                                        borderRadius: 1,
+                                        backgroundColor: b <= sigBars ? sigColor : sigEmptyColor,
+                                      }}
+                                    />
+                                  ))}
+                                </View>
                               </View>
                             </View>
                             <Text style={styles.gridName} numberOfLines={1}>{p.name}</Text>
@@ -2060,7 +2079,19 @@ export default function GuideAudioScreen({ user, selectedTour, resumeSession, in
                                 {p.canPublish ? 'Konuşmacı · Ses aktif' : `Dinleyici · ${sigText}`}
                               </Text>
                             </View>
-                            <Ionicons name="cellular" size={16} color={sigColor} />
+                            <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 2, height: 14, paddingHorizontal: 2 }}>
+                              {[1, 2, 3, 4].map((b) => (
+                                <View
+                                  key={b}
+                                  style={{
+                                    width: 2.5,
+                                    height: 3 + b * 2.5,
+                                    borderRadius: 1,
+                                    backgroundColor: b <= sigBars ? sigColor : sigEmptyColor,
+                                  }}
+                                />
+                              ))}
+                            </View>
                           </View>
                         );
                       }}
