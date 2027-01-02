@@ -123,6 +123,9 @@ function AppContent() {
       } else if (t === 'reservation_status') {
         setTab('account');
       } else if (t === 'campaign') {
+        if (Number(data?.campaign_id) > 0) {
+          api.trackPushClick(Number(data.campaign_id)).catch(() => {});
+        }
         setShowWelcome(false);
         const act = String(data?.action || 'home');
         if (act === 'tour' && Number(data?.tur_id) > 0) {

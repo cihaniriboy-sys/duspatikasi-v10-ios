@@ -270,4 +270,9 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(payload),
     }),
+  trackPushClick: (campaignId) =>
+    request('/api/push/click', {
+      method: 'POST',
+      body: JSON.stringify({ campaign_id: campaignId }),
+    }),
 };
