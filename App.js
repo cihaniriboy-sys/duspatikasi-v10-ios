@@ -122,6 +122,18 @@ function AppContent() {
         setTab('guide_tours');
       } else if (t === 'reservation_status') {
         setTab('account');
+      } else if (t === 'campaign') {
+        setShowWelcome(false);
+        const act = String(data?.action || 'home');
+        if (act === 'tour' && Number(data?.tur_id) > 0) {
+          setActiveTourId(Number(data.tur_id));
+        } else if (act === 'tours') {
+          setTab('tours');
+        } else if (act === 'live') {
+          setTab('live');
+        } else {
+          setTab('home');
+        }
       }
     });
   }, []);
